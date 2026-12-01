@@ -1,0 +1,12 @@
+# Tarifs en euros par million de tokens, par nom de modèle tel que l'API le renvoie
+# (champ "model" de la réponse). Renseigne-les depuis la page de tarifs officielle de chaque
+# fournisseur, convertis en euros, et note la date : les prix changent souvent.
+#
+# exemple-de-modele:
+#   entree: 3.0          # tokens d'entrée hors cache
+#   sortie: 15.0
+#   cache_lecture: 0.3   # facultatif ; par défaut = entree
+#   cache_ecriture: 3.75 # facultatif ; par défaut = entree
+#
+# Un modèle open-weights servi chez toi ne coûte pas de tokens, mais du matériel et de l'énergie :
+# mets 0 et note le coût horaire de la machine à côté.

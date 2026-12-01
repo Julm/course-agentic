@@ -7,4 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - run: uv sync
+      - run: uv run python -m brenor.erp.seed
+      # L'environnement Brenor ; ajoute les modules que tu as validés, par exemple :
+      # uv run pytest modules/m00-mise-en-place modules/m01-le-llm-comme-composant
       - run: uv run pytest

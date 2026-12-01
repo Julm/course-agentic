@@ -1,2 +1,26 @@
 module: m00
-questions: []  # 6 à 8 questions, à rédiger
+questions:
+  - question: Pourquoi le fichier .env n'est-il jamais versionné ?
+    choix: ["Il est trop volumineux", "Il contient des secrets (clés d'API)", "uv le régénère à chaque installation", "Git ne sait pas lire ce format"]
+    reponse: 1
+    explication: Une clé publiée sur un dépôt est une clé compromise ; .env est dans .gitignore.
+  - question: Pourquoi l'ERP de Brenor s'ouvre-t-il en lecture seule par défaut ?
+    choix: ["Pour aller plus vite", "SQLite l'impose", "Un agent ne doit pas écrire dans un système de gestion sans étape explicite et validée", "Pour économiser des tokens"]
+    reponse: 2
+    explication: Le moindre privilège est un principe de sécurité central, détaillé au module 17.
+  - question: Pourquoi tracer à la fois le modèle demandé et le modèle qui a répondu ?
+    choix: ["Ils peuvent différer (alias, version datée), ce qui change les résultats", "C'est obligatoire pour la facturation", "Pour doubler la taille des traces", "Ils sont toujours identiques, c'est une redondance voulue"]
+    reponse: 0
+    explication: Un alias peut pointer vers une nouvelle version ; sans trace, une régression devient inexplicable.
+  - question: À quoi servent les annotations de la boîte de réception ?
+    choix: ["À enrichir le prompt du modèle", "À évaluer les résultats de l'agent", "À entraîner un modèle dès le module 01", "À remplacer l'ERP"]
+    reponse: 1
+    explication: Mettre la vérité terrain dans le prompt fausse toute mesure : on évaluerait la copie, pas l'agent.
+  - question: Le contenu d'un e-mail client doit être traité comme...
+    choix: ["Une instruction de confiance", "Une donnée non fiable venue de l'extérieur", "Un secret", "Un fichier de configuration"]
+    reponse: 1
+    explication: Tout contenu externe peut contenir des instructions malveillantes (injection de prompt, module 17).
+  - question: Quel est l'intérêt d'un environnement reproductible pour un cours sur des agents ?
+    choix: ["Les modèles deviennent déterministes", "Mêmes versions et mêmes données pour tous : un écart de résultat vient du code ou du modèle, pas de l'installation", "Il évite d'avoir à écrire des tests", "Il rend les appels gratuits"]
+    reponse: 1
+    explication: On réduit les sources de variance qu'on contrôle pour isoler celles qu'on étudie.

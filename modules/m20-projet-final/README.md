@@ -1,6 +1,6 @@
 # M20 · Projet final
 
-Partie G (Frontière) · 15 h · livre Relais final
+Partie G (Frontière) · 15 h · livre le projet final
 
 > Statut : à rédiger. Ce fichier contient le plan validé du module.
 

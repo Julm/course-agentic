@@ -1,3 +1,2 @@
 module: m01
-seuil: null  # à définir à la rédaction du lab
-cas: cases.jsonl
+seuil: null  # module de mesure : pas de seuil de qualité, les expériences produisent des chiffres à commenter

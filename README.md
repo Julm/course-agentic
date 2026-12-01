@@ -1,17 +1,19 @@
 # Développement agentique, de zéro à l'état de l'art
 
-Cours Lighteed pour développeurs : 21 modules, 104 h, en ligne (12 semaines) ou en bootcamp (2 semaines + avant/après).
+Cours Lighteed pour développeurs : 24 modules, 119 h, en ligne (12 semaines) ou en bootcamp (2 semaines + avant/après).
 
 Fil rouge : **Relais**, l'agent de la boîte de réception partagée de **Brenor**, ETI fictive de négoce B2B.
 
 ## Installation
 
 ```bash
-uv sync
-cp .env.example .env   # renseigner les clés API
-uv run python -m brenor.erp.seed
-uv run pytest
+uv sync                               # Python 3.12+ et dépendances
+cp .env.example .env                  # renseigner au moins un fournisseur de modèle
+uv run python -m brenor.erp.seed      # génère l'ERP de Brenor
+uv run pytest                         # vérifie l'environnement
 ```
+
+Commence par le [module 00](modules/m00-mise-en-place/README.md). Un module se valide avec `uv run pytest modules/<dossier-du-module>`.
 
 ## Parcours
 
@@ -57,6 +59,12 @@ uv run pytest
 - [M19 Optimiser et entraîner les agents](modules/m19-optimiser-et-entrainer/README.md) (5 h)
 - [M20 Projet final](modules/m20-projet-final/README.md) (15 h)
 
+### Partie H. Pilotage financier
+
+- [M21 Agents et chiffres](modules/m21-agents-et-chiffres/README.md) (5 h)
+- [M22 Imputation et engagements](modules/m22-imputation-et-engagements/README.md) (5 h)
+- [M23 Pilotage continu](modules/m23-pilotage-continu/README.md) (5 h)
+
 ## Validation
 
-Un module est validé quand ses tests passent, que son seuil d'éval est atteint et que son quiz est réussi. Le certificat demande tous les labs validés et le projet final soutenu.
+Un module est validé quand ses tests passent, que son seuil d'éval est atteint (s'il en a un) et que son quiz est réussi. Les mesures et décisions de chaque module se notent dans `notes/`. Le certificat demande tous les labs validés et le projet final soutenu.

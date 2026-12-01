@@ -1,3 +1,2 @@
 module: m00
-seuil: null  # à définir à la rédaction du lab
-cas: cases.jsonl
+seuil: null  # pas d’évaluation de modèle dans ce module
