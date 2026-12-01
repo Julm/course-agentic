@@ -1,0 +1,3 @@
+module: m13
+seuil: null  # à définir à la rédaction du lab
+cas: cases.jsonl
