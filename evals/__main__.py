@@ -29,6 +29,9 @@ def verifier(module: str) -> bool:
     contexte, metriques = rapport.get("contexte", {}), rapport["metriques"]
     print(f"{module} : rapport du {contexte.get('date')} ({contexte.get('modele')}, prompt {contexte.get('prompt')}, "
           f"jeu {contexte.get('jeu')}, {contexte.get('essais')} essai(s))")
+    if contexte.get("prompt") in config.get("refuser", []):
+        print(f"  {contexte.get('prompt')} est la version de départ fournie par le cours : mesure ta propre version.")
+        return False
     if config.get("jeu") and contexte.get("jeu") != config["jeu"]:
         print(f"  attention : le seuil se mesure sur le jeu « {config['jeu']} »")
         return False

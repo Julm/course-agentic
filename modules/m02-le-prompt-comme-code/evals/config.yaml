@@ -1,6 +1,7 @@
 module: m02
 rapport: runs/m02/rapport-test.json
 jeu: test
+refuser: [tri_v1]   # la version de départ ne valide pas le module
 # Calibrés le 3 déc. 2026 sur le prompt corrigé avec un modèle open-weights local (ministral-3:8b),
 # 1 essai : catégorie 1,00 ; F1 des références 0,94 (deux erreurs d'annotation corrigées depuis) ;
 # champs 1,00 ; urgence 0,90. Un bon prompt atteint ces seuils même avec un petit modèle.

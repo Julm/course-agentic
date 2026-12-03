@@ -1,8 +1,11 @@
 module: m03
 rapport: runs/m03/rapport-test.json
 jeu: test
-# Seuils provisoires, à recalibrer avec la première mesure réelle (modèle local et descriptions corrigées).
+refuser: [descriptions/v1]   # la version de départ ne valide pas le module
+# Calibrés le 3 déc. 2026 avec ministral-3:8b en local : descriptions naïves et corrigées à 0,938 sur
+# les trois critères (16 questions × 3 essais), l'unique erreur étant une demande à deux tours d'outils,
+# déplacée depuis vers le module 04. Une erreur au plus sur les 16 questions de test.
 seuils:
-  outils_exactitude: 0.90
-  arguments_exactitude: 0.85
-  reponse_exactitude: 0.80
+  outils_exactitude: 0.93
+  arguments_exactitude: 0.93
+  reponse_exactitude: 0.93

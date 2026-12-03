@@ -60,7 +60,15 @@ Le jeu d'évaluation contient 41 demandes de l'équipe de Brenor, de treize type
 
 La consigne système (`lab/systeme.md`) et le code restent fixes : seules les descriptions changent d'une version à l'autre.
 
-Ce que la mise au point du cours a montré, avec un modèle local de 8 milliards de paramètres : les descriptions naïves obtenaient déjà 0,875 sur le jeu de test. Des noms clairs (`rechercher_catalogue`, `requete`, `agence`) portent l'essentiel, et le nom fait partie de l'interface au même titre que la description. Les erreurs restantes venaient d'ailleurs : une remise calculée de tête (corrigé en faisant calculer l'outil), une frontière floue entre deux services (corrigée par la description) et un appel d'outil au JSON invalide, que le serveur local a refusé avec une erreur 500. Ce dernier cas arrive en production : il se compte comme un échec, et le code ne doit pas tomber pour autant. Attends-toi donc à un écart modeste entre v1 et v2 avec un bon modèle, et plus marqué avec un modèle plus petit.
+Ce que la mise au point du cours a montré, avec un modèle local de 8 milliards de paramètres :
+
+- **Des noms clairs portent l'essentiel.** Les descriptions naïves obtenaient déjà 0,875 sur le jeu de test. `rechercher_catalogue`, `requete`, `agence` se comprennent seuls : le nom fait partie de l'interface au même titre que la description.
+- **La conception de l'outil compte plus que sa description.** Une remise calculée de tête était fausse ; une fois le prix net calculé par l'outil, même les descriptions naïves ont réussi (0,938).
+- **Les frontières métier doivent être écrites.** « Il manque des articles sur ma commande » : ADV ou SAV ? Seule la description pouvait trancher.
+- **Le serveur peut refuser un appel mal formé.** Un appel d'outil au JSON invalide a été rejeté par le serveur local avec une erreur 500. Ça arrive aussi en production : on le compte comme un échec, sans faire tomber le programme.
+- **Un tour ne suffit pas toujours.** « Le client conteste sa facture, fais le nécessaire » : le modèle a consulté la commande et le client, puis voulait créer la tâche, mais le tour était fini. Vérifier puis agir demande d'enchaîner les tours : c'est la boucle d'agent du module 04.
+
+Attends-toi donc à un écart modeste entre v1 et v2 avec un bon modèle, plus marqué avec un modèle plus petit. Pour valider le module, le rapport doit porter sur ta propre version : `evals` refuse la version de départ.
 
 ## Lab
 
@@ -91,7 +99,7 @@ Pour aller plus loin : demande à ton agent de code de proposer une v3 de tes de
 ## Critères de validation
 
 - [ ] `uv run pytest modules/m03-tool-use` passe
-- [ ] `uv run python -m evals m03` atteint les seuils sur le jeu test (provisoires, recalibrés après la première mesure réelle)
+- [ ] `uv run python -m evals m03` atteint les seuils sur le jeu test avec ta version des descriptions : 0,93 sur les trois critères, soit une erreur au plus sur 16 questions
 - [ ] Quiz réussi : `uv run python -m evals.quiz m03`
 
 ## Lectures de référence
