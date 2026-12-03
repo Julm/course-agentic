@@ -22,6 +22,36 @@ cp .env.example .env          # puis renseigne au moins un fournisseur de modèl
 
 Le fichier `.env` contient tes clés : il est ignoré par git, ne le versionne jamais. Les noms de modèles changent souvent ; prends-les dans la documentation de chaque fournisseur. N'importe quel serveur compatible avec l'API Chat Completions d'OpenAI fonctionne, y compris un modèle open-weights servi en local avec Ollama ou vLLM.
 
+### Sans budget API : un modèle local
+
+Tout le cours peut se suivre sans crédits API, avec un modèle open-weights qui tourne sur ta machine. C'est ainsi qu'il a été validé : les seuils du module 02 sont atteints avec un modèle de 8 milliards de paramètres sur un MacBook Air.
+
+1. **Installe Ollama depuis ollama.com/download**, l'application officielle. Évite les gestionnaires de paquets (Homebrew…), souvent en retard : une version trop ancienne refuse les modèles récents avec une erreur de chargement (« mmproj », « wrong number of tensors »).
+2. **Monte la longueur de contexte à 8 192 tokens au moins** dans les réglages de l'application. Les prompts du cours, avec un schéma et une pièce jointe, dépassent la valeur par défaut.
+3. **Télécharge un modèle** et vérifie qu'il répond :
+
+   ```bash
+   ollama pull ministral-3:8b
+   ollama run ministral-3:8b "Réponds juste : ok"
+   ```
+
+4. **Renseigne `.env`** :
+
+   ```bash
+   OPEN_WEIGHTS_BASE_URL=http://localhost:11434/v1
+   OPEN_WEIGHTS_MODEL=ministral-3:8b
+   ```
+
+| Mémoire de ta machine | Modèle conseillé | Remarque |
+| --- | --- | --- |
+| 16 Go ou plus | `ministral-3:8b` | Celui qui a servi à valider le cours |
+| 8 Go | `ministral-3:3b` | Plus rapide, moins précis : attends-toi à des scores plus bas |
+| Pour comparer | `gemma4:e4b`, `qwen3.5:9b` | Ils écrivent une réflexion avant de répondre ; le client du cours l'ignore |
+
+Repères mesurés pendant la mise au point : environ 1,4 seconde par e-mail à trier, et un premier appel plus lent (chargement du modèle). Lance les évaluations avec `--paralleles 1` : en local, les requêtes passent une par une.
+
+Si tu peux acheter quelques crédits, compare aussi avec un modèle commercial : c'est l'un des exercices du module 01. Par exemple, la mesure finale du module 02 (93 appels) revient à environ 0,70 $ avec Claude Sonnet 5.5 et à quelques centimes avec Claude Haiku 5.5, aux tarifs publiés en décembre 2026. Les abonnements grand public des assistants ne donnent pas de crédits API : ils s'achètent à part, sur la console développeur du fournisseur.
+
 ## 2. Faire tourner Brenor
 
 Brenor est l'ETI fictive qui sert de terrain à tout le cours : un distributeur B2B de fournitures techniques, 240 salariés, trois agences. Lis [brenor/docs/presentation.md](../../brenor/docs/presentation.md) avant de continuer.

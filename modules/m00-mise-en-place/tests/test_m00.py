@@ -1,4 +1,9 @@
 """Validation du module 00. Lance : uv run pytest modules/m00-mise-en-place"""
+
+from evals.labo import preparer
+
+preparer(__file__)
+
 import json
 import sys
 

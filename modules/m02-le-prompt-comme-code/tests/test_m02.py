@@ -3,6 +3,11 @@
 Ce module s'appuie sur ton llm.py du module 01 (structurer). La mesure réelle de ton prompt
 se fait avec lab/evaluer.py puis : uv run python -m evals m02
 """
+
+from evals.labo import preparer
+
+preparer(__file__, "m01-le-llm-comme-composant")
+
 import json
 import re
 

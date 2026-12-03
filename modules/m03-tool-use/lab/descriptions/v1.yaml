@@ -1,0 +1,13 @@
+# Descriptions naïves : le point de départ du lab. Ne les modifie pas : écris descriptions/v2.yaml.
+rechercher_catalogue:
+  description: Recherche.
+  parametres:
+    requete: Texte.
+compte_client:
+  description: Client.
+commande:
+  description: Commande.
+  parametres:
+    numero: Numéro.
+creer_tache:
+  description: Crée une tâche.

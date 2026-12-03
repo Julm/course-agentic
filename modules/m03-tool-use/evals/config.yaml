@@ -1,3 +1,8 @@
 module: m03
-seuil: null  # à définir à la rédaction du lab
-cas: cases.jsonl
+rapport: runs/m03/rapport-test.json
+jeu: test
+# Seuils provisoires, à recalibrer avec la première mesure réelle (modèle local et descriptions corrigées).
+seuils:
+  outils_exactitude: 0.90
+  arguments_exactitude: 0.85
+  reponse_exactitude: 0.80

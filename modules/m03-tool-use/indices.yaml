@@ -1,0 +1,129 @@
+module: m03
+todos:
+  - todo: 1
+    titre: rechercher_catalogue
+    fichier: lab/outils.py
+    indices:
+      - |
+        Le catalogue tient en mémoire : self._catalogue() renvoie les articles actifs, chacun avec une
+        clé "_cle" déjà normalisée (référence + désignation). Normalise la requête de la même façon,
+        découpe-la en mots, et garde les articles qui contiennent tous les mots.
+      - |
+        - Trouvés vides : renvoie tout de suite {"resultats": [], "message": ...} avec une suggestion
+          concrète (moins de mots, sans la marque, une référence au format ELE-12345).
+        - Ne garde que les args.limite premiers, mais calcule le total sur tous les trouvés.
+        - Stock : table stock (article_id, agence_id, quantite). AGENCES donne l'identifiant d'une
+          agence à partir de son code. Avec une agence, un entier ; sans agence, un dictionnaire
+          {code: quantité} pour les trois agences (jointure avec la table agences).
+        - Plus de trouvés que la limite : ajoute un "message" qui cite le total.
+      - |
+        mots = normaliser(args.requete).split()
+        trouves = [a for a in self._catalogue() if all(m in a["_cle"] for m in mots)]
+        if not trouves:
+            return {"resultats": [], "message": ...}
+        sortie = []
+        for a in trouves[:args.limite]:
+            if args.agence:
+                stock = self.cnx.execute("SELECT quantite FROM stock WHERE article_id = ? AND agence_id = ?",
+                                         (a["id"], AGENCES[args.agence])).fetchone()[0]
+            else:
+                stock = {code: q for code, q in self.cnx.execute(...)}
+            sortie.append({"ref": a["ref"], ..., "stock": stock})
+        resultat = {"resultats": sortie, "total": len(trouves)}
+        # message si len(trouves) > args.limite
+        return resultat
+  - todo: 2
+    titre: executer
+    fichier: lab/outils.py
+    indices:
+      - |
+        Trois étapes, trois façons d'échouer : retrouver le modèle d'arguments de l'outil (ARGUMENTS),
+        valider les arguments, appeler la méthode du même nom. Chaque échec devient un ResultatOutil
+        avec erreur=True ; aucune exception ne sort de executer.
+      - |
+        - Outil inconnu : ARGUMENTS.get(appel.nom) vaut None ; le message liste les outils disponibles.
+        - Arguments : modele.model_validate(appel.arguments) lève ValidationError ; e.errors() donne,
+          pour chaque erreur, le champ ("loc") et le problème ("msg"). Mets-les dans le message.
+        - Exécution : getattr(self, appel.nom)(args), dans un try/except Exception.
+        - Succès : contenu = json.dumps(resultat, ensure_ascii=False).
+        Le ResultatOutil garde toujours l'id de l'appel : c'est lui qui relie le résultat à la demande.
+      - |
+        modele = ARGUMENTS.get(appel.nom)
+        if modele is None:
+            return ResultatOutil(appel.id, f"Outil inconnu : ... Outils disponibles : {', '.join(ARGUMENTS)}.", erreur=True)
+        try:
+            args = modele.model_validate(appel.arguments)
+        except ValidationError as e:
+            details = "; ".join(f"{...err['loc']...} : {err['msg']}" for err in e.errors(include_url=False))
+            return ResultatOutil(appel.id, f"Arguments invalides pour {appel.nom} : {details}", erreur=True)
+        try:
+            resultat = getattr(self, appel.nom)(args)
+        except Exception as e:
+            return ResultatOutil(...)
+        return ResultatOutil(appel.id, json.dumps(resultat, ensure_ascii=False))
+  - todo: 3
+    titre: descriptions/v2.yaml
+    fichier: lab/descriptions/v2.yaml
+    indices:
+      - |
+        Pars de v1.yaml, même structure (un bloc par outil : description, puis parametres). Écris
+        comme pour un collègue qui découvre l'ERP : à quoi sert l'outil, quand l'utiliser, ce qu'il
+        renvoie, ce qu'il ne fait pas.
+      - |
+        - Pour chaque outil : ce qu'il renvoie, dans quels cas l'utiliser, et un cas où ne pas
+          l'utiliser (creer_tache seulement quand une action humaine est nécessaire).
+        - Pour chaque paramètre : le format exact avec un exemple (CMD-26-00123, BC-12345, C0123,
+          LYO/GRE/STE) et le comportement par défaut.
+        - rechercher_catalogue : tous les mots doivent figurer dans l'article. Dis au modèle de
+          préférer quelques mots discriminants, sans la marque et au singulier.
+        - commande : pour plusieurs commandes, un appel par commande.
+        - Lis les erreurs du jeu dev : chacune pointe souvent une phrase qui manque.
+      - |
+        commande:
+          description: |
+            Renvoie une commande client : statut (confirmee, preparee, expediee, livree, annulee),
+            dates, lignes et facture. À utiliser pour toute question de suivi, de retard ou de
+            réclamation. Pour plusieurs commandes, appelle l'outil une fois par commande.
+          parametres:
+            numero: |
+              Le numéro Brenor (CMD-26-00123) ou la référence du client (BC-12345, PO-12345,
+              CDE-12345), tels qu'écrits dans la demande.
+        # même démarche pour rechercher_catalogue, compte_client et creer_tache
+  - todo: 4
+    titre: un_tour_openai et format_openai
+    fichier: lab/tour_outils.py
+    indices:
+      - |
+        Suis un_tour_anthropic ligne à ligne : même structure (un premier appel, l'exécution des
+        outils demandés, un second appel). Seuls changent les formats du tableau de la section 1
+        du cours : définitions, appels demandés, messages de résultat.
+      - |
+        - format_openai : {"type": "function", "function": {"name", "description", "parameters"}}.
+        - Premier message système s'il y en a un, puis la question.
+        - Les appels sont dans choices[0].message.tool_calls ; chaque appel a un id, un nom
+          (function.name) et des arguments en CHAÎNE JSON (function.arguments) : json.loads, et
+          en cas de JSONDecodeError un ResultatOutil en erreur, sans exécuter l'outil.
+        - Certains serveurs n'envoient pas d'id : fabriques-en un et remets-le dans l'appel.
+        - Historique : le message assistant avec ses tool_calls, puis un {"role": "tool",
+          "tool_call_id": id, "content": contenu} par résultat, dans l'ordre.
+        - Les tokens sont dans usage.prompt_tokens et usage.completion_tokens.
+      - |
+        msg = appeler()                       # renvoie choices[0]["message"]
+        appels_bruts = msg.get("tool_calls") or []
+        if not appels_bruts:
+            tour.texte = msg.get("content") or ""
+            return tour
+        for k, c in enumerate(appels_bruts):
+            ident = c.get("id") or f"appel_{k}"
+            c["id"] = ident
+            try:
+                args = json.loads(c["function"].get("arguments") or "{}")
+            except json.JSONDecodeError:
+                ...                           # ResultatOutil en erreur, puis continue
+            appel = AppelOutil(ident, c["function"]["name"], args)
+            tour.appels.append(appel)
+            tour.resultats.append(executer(appel))
+        messages.append({"role": "assistant", "content": msg.get("content"), "tool_calls": appels_bruts})
+        messages += [{"role": "tool", "tool_call_id": r.id, "content": r.contenu} for r in tour.resultats]
+        msg = appeler()
+        ...

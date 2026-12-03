@@ -1,2 +1,34 @@
 module: m03
-questions: []  # 6 à 8 questions, à rédiger
+questions:
+  - question: "Qui exécute un outil lors d'un appel de fonction ?"
+    choix: ["Le modèle, sur les serveurs du fournisseur", "Ton code, après que le modèle a demandé l'appel", "Le navigateur de l'utilisateur", "Le framework, automatiquement"]
+    reponse: 1
+    explication: "Le modèle ne fait que demander ; ton code valide, exécute et renvoie le résultat."
+  - question: "Le modèle demande deux appels dans la même réponse. Comment chaque résultat est-il rattaché à son appel ?"
+    choix: ["Par l'ordre des messages seulement", "Par l'identifiant de l'appel (tool_use_id, tool_call_id)", "Par le nom de l'outil", "On ne renvoie que le premier résultat"]
+    reponse: 1
+    explication: "Chaque résultat porte l'identifiant de l'appel qu'il satisfait."
+  - question: "Un outil lève une exception de base de données. Que doit faire executer ?"
+    choix: ["Laisser remonter l'exception pour arrêter l'agent", "Renvoyer un résultat en erreur, lisible par le modèle", "Relancer indéfiniment", "Renvoyer un résultat vide sans erreur"]
+    reponse: 1
+    explication: "Une erreur lisible permet au modèle de s'adapter ; une exception fait tomber l'agent."
+  - question: "Quelle réponse d'outil aide le plus le modèle quand une commande est introuvable ?"
+    choix: ["\"Error 404\"", "Une liste vide", "« Aucune commande CMD-26-532 ; un numéro Brenor a le format CMD-26-00123 »", "Une exception"]
+    reponse: 2
+    explication: "Le message dit ce qui ne va pas et comment corriger l'appel."
+  - question: "Pourquoi préférer un outil commande(numero) complet à trois outils get_order, get_order_lines et get_invoice ?"
+    choix: ["C'est plus rapide à coder", "Moins d'appels à enchaîner, moins d'occasions de se tromper pour le modèle", "Les API limitent le nombre d'outils à un", "Pour économiser la base de données"]
+    reponse: 1
+    explication: "On conçoit des outils orientés tâche, pas des miroirs d'API."
+  - question: "Pourquoi valider les arguments envoyés par le modèle ?"
+    choix: ["Ils sont toujours justes, c'est une formalité", "Ils viennent d'un modèle : ils peuvent être faux, incomplets ou malveillants", "Pour réduire la latence", "Parce que JSON l'impose"]
+    reponse: 1
+    explication: "Les arguments sont une entrée non fiable, comme une saisie utilisateur."
+  - question: "Pour une demande de traduction, le modèle appelle rechercher_catalogue. Qu'indique cette erreur ?"
+    choix: ["Que l'outil est mal codé", "Que les descriptions ne disent pas assez quand NE PAS utiliser les outils", "Que la température est trop basse", "Rien, c'est normal"]
+    reponse: 1
+    explication: "Une description dit quand utiliser l'outil, et aussi quand il ne sert à rien."
+  - question: "Au-delà d'une dizaine d'outils, quelle technique limite le coût et la confusion des définitions ?"
+    choix: ["Supprimer les descriptions", "La recherche d'outils : charger seulement les définitions utiles", "Augmenter max_tokens", "Mettre tous les outils dans un seul"]
+    reponse: 1
+    explication: "Le modèle cherche l'outil dont il a besoin au lieu de recevoir toutes les définitions."

@@ -2,6 +2,11 @@
 
     uv run pytest modules/m01-le-llm-comme-composant
 """
+
+from evals.labo import preparer
+
+preparer(__file__)
+
 import json
 
 import httpx
