@@ -209,4 +209,4 @@ def test_noter_et_jeux():
     assert n["outils_ok"] and n["arguments_ok"] and n["reponse_ok"]
     assert not noter(q, Tour(texte="Livrée", appels=[]))["outils_ok"]
     dev, test = {q["id"] for q in jeu("dev")}, {q["id"] for q in jeu("test")}
-    assert not dev & test and len(dev | test) == 32
+    assert not dev & test and len(dev | test) == 41

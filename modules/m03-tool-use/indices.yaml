@@ -77,6 +77,8 @@ todos:
         - rechercher_catalogue : tous les mots doivent figurer dans l'article. Dis au modèle de
           préférer quelques mots discriminants, sans la marque et au singulier.
         - commande : pour plusieurs commandes, un appel par commande.
+        - Ce que le modèle ne peut pas deviner doit être écrit : le prix renvoyé est-il avant ou
+          après la remise du client ? Quel service traite quoi ? Quand une priorité est-elle haute ?
         - Lis les erreurs du jeu dev : chacune pointe souvent une phrase qui manque.
       - |
         commande:

@@ -49,11 +49,11 @@ Quand les outils se multiplient, trois techniques vont plus loin : des **exemple
 
 `descriptions/v1.yaml` contient des descriptions naïves (« Recherche. », « Client. »). Tu vas écrire `descriptions/v2.yaml` et mesurer la différence. Comme au module 02 : un fichier par version, un changement à la fois, des mesures sur le jeu dev, la mesure finale sur le jeu test.
 
-Le jeu d'évaluation contient 32 demandes de l'équipe de Brenor, de dix types : prix et stock d'une référence, recherche par désignation, suivi par numéro Brenor ou par référence client, encours et remise d'un client, création de tâche, demandes parallèles, et demandes qui ne demandent **aucun** outil (une reformulation, une traduction). Pour chacune, trois questions :
+Le jeu d'évaluation contient 41 demandes de l'équipe de Brenor, de treize types. Les unes sont simples : prix ou stock d'une référence, suivi d'une commande, encours d'un client, deux commandes à la fois, et des demandes qui n'appellent **aucun** outil. Les autres ne se réussissent qu'avec de bonnes descriptions : un prix net pour un client (deux outils et sa remise), un stock toutes agences, une recherche en langage courant (« des casques de chantier bleus »), le bon service et la bonne priorité pour une tâche, et des demandes où il ne faut **pas** créer de tâche. Pour chacune, trois questions :
 
 | Critère | Question |
 | --- | --- |
-| Outils | A-t-il appelé exactement les bons outils, ni plus ni moins ? |
+| Outils | A-t-il appelé les outils nécessaires, et aucun outil hors de propos ? |
 | Arguments | Avec les bons arguments (numéro exact, bonne agence, bon service) ? |
 | Réponse | Sa réponse finale contient-elle le bon prix, le bon stock, le bon statut ? |
 

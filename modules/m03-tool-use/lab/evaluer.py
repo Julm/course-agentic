@@ -1,4 +1,4 @@
-"""Évalue un jeu de descriptions d'outils sur 32 questions de l'équipe de Brenor. Fourni.
+"""Évalue un jeu de descriptions d'outils sur 41 demandes de l'équipe de Brenor. Fourni.
 
     uv run python modules/m03-tool-use/lab/evaluer.py v1 --fournisseur open_weights --paralleles 1
     uv run python modules/m03-tool-use/lab/evaluer.py v2 --fournisseur open_weights --jeu test --essais 3 --paralleles 1
@@ -38,11 +38,11 @@ def charger_questions() -> list[dict]:
 
 
 def jeu(nom: str) -> list[dict]:
-    """Découpage stratifié et stable : dans chaque intention, une question sur trois va au jeu de test."""
+    """Découpage stratifié et stable : dans chaque intention, la 1re, la 4e… question vont au jeu de test."""
     par_intention = defaultdict(list)
     for q in charger_questions():
         par_intention[q["intention"]].append(q)
-    test = {q["id"] for qs in par_intention.values() for k, q in enumerate(qs) if k % 3 == 2}
+    test = {q["id"] for qs in par_intention.values() for k, q in enumerate(qs) if k % 3 == 0}
     tous = charger_questions()
     return {"dev": [q for q in tous if q["id"] not in test], "test": [q for q in tous if q["id"] in test],
             "tous": tous}[nom]
@@ -84,7 +84,8 @@ def noter(q: dict, tour: Tour) -> dict:
     texte = tour.texte or ""
     reponse_ok = all(trouve(a, texte) for a in q["attendu_tous"]) and \
         (not q["attendu_un_de"] or any(trouve(a, texte) for a in q["attendu_un_de"]))
-    return {"outils_ok": noms == set(q["outils"]),
+    requis, permis = set(q["outils"]), set(q["outils"]) | set(q.get("outils_autorises", []))
+    return {"outils_ok": requis <= noms <= permis,  # les outils requis, et rien d'autre que les outils permis
             "arguments_ok": all(any(appel_conforme(c, a) for a in tour.appels) for c in q["args"]),
             "reponse_ok": reponse_ok, "nb_appels": len(tour.appels),
             "erreurs_outil": sum(r.erreur for r in tour.resultats), "redemande": tour.redemande_outils,
