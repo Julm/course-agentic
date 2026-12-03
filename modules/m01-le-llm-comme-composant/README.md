@@ -38,6 +38,8 @@ Tout se compte en tokens :
 - **le coût** : facturé séparément pour l'entrée et pour la sortie, la sortie étant plusieurs fois plus chère ;
 - **la latence** : elle dépend surtout du nombre de tokens générés, produits un par un.
 
+Tous les tokens ne viennent pas de toi. Le gabarit de conversation du modèle ajoute des balises et parfois une consigne système par défaut : lors de la mise au point du cours, une question d'une ligne posée à un modèle open-weights local a été comptée 570 tokens d'entrée. On mesure, on ne suppose pas.
+
 Une fenêtre immense ne veut pas dire une attention égale partout : la qualité se dégrade quand le contexte s'allonge et se remplit de bruit. On le mesurera au module 06.
 
 ## 3. Échantillonnage : le même appel ne donne pas la même réponse
@@ -74,6 +76,10 @@ Un agent n'utilise presque jamais une réponse en texte libre : il lui faut des 
 
 1. **Consigne + validation + réparation.** On demande du JSON conforme à un schéma, on valide avec Pydantic, et en cas d'échec on renvoie l'erreur au modèle pour qu'il corrige. Ça marche partout, y compris en open-weights. C'est ce que tu implémentes.
 2. **Décodage contraint.** Plusieurs fournisseurs proposent un mode où le serveur garantit un JSON conforme au schéma. Plus fiable sur la forme ; à utiliser quand il existe, mais garder la validation : un JSON bien formé peut être faux sur le fond.
+
+Un piège fréquent avec les petits modèles : montrer le schéma JSON brut et recevoir… le schéma recopié (`{"$defs": …, "properties": …}`) au lieu d'un objet rempli. C'est arrivé sur 3 e-mails sur 31 lors des mesures du cours, avec un prompt naïf. Parades : dire explicitement qu'on attend une instance et non le schéma, et donner un exemple rempli dans le prompt.
+
+Même sans schéma, un format « simple » n'est pas respecté à coup sûr : à la consigne « réponds par le seul mot de la catégorie », un modèle a répondu `**devis**`, en gras.
 
 Le schéma Pydantic est un **contrat** entre le modèle et ton code. Il se versionne et se teste comme une API.
 
@@ -123,7 +129,7 @@ Tout se passe dans `lab/llm.py`. `CompatibleOpenAI` est fourni comme implémenta
 3. **TODO 3, `avec_relances`** : relancer sur les erreurs transitoires seulement, avec backoff exponentiel, aléa et respect de `Retry-After`.
 4. **TODO 4, `structurer`** : obtenir un objet Pydantic valide, avec une boucle de réparation.
 
-Les tests simulent les API : aucun appel réseau, aucune clé nécessaire.
+Les tests simulent les API : aucun appel réseau, aucune clé nécessaire. Bloqué sur un TODO ? `uv run python -m evals.indice m01 <numéro>` ouvre un indice à la fois.
 
 ```bash
 uv run pytest modules/m01-le-llm-comme-composant
@@ -136,6 +142,8 @@ uv run python modules/m01-le-llm-comme-composant/lab/experiences.py variance   #
 uv run python modules/m01-le-llm-comme-composant/lab/experiences.py comparer   # même tri, plusieurs fournisseurs
 uv run python modules/m01-le-llm-comme-composant/lab/experiences.py cache      # le préfixe est-il relu en cache ?
 ```
+
+Quand tu mesures une latence, écarte le premier appel : il inclut un temps de chauffe (chargement du modèle, connexion). En local, on a mesuré 3 secondes pour le premier appel, puis environ 1,2 seconde pour les suivants.
 
 Pour chaque expérience, écris en trois lignes ce que tu as mesuré et la décision que tu en tires pour Relais. Exemple attendu : « Sur le tri de 5 e-mails, le modèle rapide est d'accord avec le modèle frontière 5 fois sur 5, pour un coût 12 fois moindre : on part sur le modèle rapide, à confirmer sur 100 e-mails au module 02. »
 

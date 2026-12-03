@@ -18,6 +18,18 @@ Brenor distribue des fournitures techniques aux professionnels : électricité, 
 | SAV | Réclamations, retours | Accusé de réception sous 24 h |
 | Comptabilité fournisseurs | Factures fournisseurs | Contrôle avant échéance |
 
+## Niveaux d'urgence
+
+Le niveau d'urgence décide de l'ordre de traitement. Il suit une règle écrite, pas une impression :
+
+| Niveau | Quand | Exemples |
+| --- | --- | --- |
+| Haute | Mention explicite d'urgence ou de priorité, chantier ou équipe bloqués, client sur place, échéance de 48 heures ou moins ; ou un fournisseur qui exige un paiement rapide ou un changement de coordonnées bancaires | « Urgent svp, client sur place », « on est bloqués », « besoin impératif avant jeudi » |
+| Normale | Toute demande client sans ces signaux, y compris une relance, un retard constaté ou un souhait de rapidité sans échéance | « Toujours rien reçu », « un remplacement rapide », « elle devait arriver le 5 mars » |
+| Basse | Ce qui ne relève d'aucun service : prospection, newsletter, candidature, réponse automatique | |
+
+Un retard, même important, ne rend pas une demande urgente à lui seul : c'est au client de signaler qu'il est bloqué.
+
 ## Règles qui engagent l'entreprise
 
 Seul un humain habilité peut valider :

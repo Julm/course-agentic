@@ -66,6 +66,16 @@ uv run python modules/m00-mise-en-place/lab/premiere_trace.py
 cat traces/m00.jsonl
 ```
 
+## 4. Comment travailler un lab
+
+Chaque trou à compléter est marqué `TODO`, avec son contrat (ce que la fonction doit faire) et ses tests. Si tu bloques, ouvre un indice à la fois : une piste, puis la démarche, puis un squelette de code.
+
+```bash
+uv run python -m evals.indice m00 1
+```
+
+Le détail est dans le [README du dépôt](../../README.md#comment-travailler-un-lab).
+
 ## Critères de validation
 
 - [ ] `uv run pytest modules/m00-mise-en-place` passe (le test réseau est ignoré si aucune clé n'est configurée)

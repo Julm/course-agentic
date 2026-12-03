@@ -108,13 +108,15 @@ La métrique dit combien ; seules les erreurs disent pourquoi. À chaque itérat
 3. corrige la cause la plus fréquente, et elle seule ;
 4. remesure. Si une autre catégorie se dégrade, ta correction était trop large.
 
+Quand le modèle et l'annotation divergent, vérifie d'abord la définition, avant d'accuser le modèle. Lors de la mise au point du cours, un modèle jugeait urgents « Toujours rien reçu » et « un remplacement rapide », l'annotation non. Aucun des deux n'avait tort : la règle n'était écrite nulle part. Elle l'est maintenant dans [la présentation de Brenor](../../brenor/docs/presentation.md), et ton prompt doit s'y conformer. Dans une vraie entreprise, c'est souvent la première découverte d'un projet d'agent : les règles métier sont implicites, et il faut les écrire.
+
 ## Lab
 
 Prérequis : ton `llm.py` du module 01 est complet ; Relais l'utilise pour appeler le modèle et valider sa sortie.
 
 1. **TODO 1, `relais_v0.preparer_entree`** : mettre l'e-mail en forme, pièces jointes PDF comprises, avec neutralisation des balises.
 2. **TODO 2 et 3, `metriques.py`** : précision, rappel, F1 ; matrice de confusion et scores par classe.
-3. Vérifie : `uv run pytest modules/m02-le-prompt-comme-code` (sans réseau).
+3. Vérifie : `uv run pytest modules/m02-le-prompt-comme-code` (sans réseau). Bloqué ? `uv run python -m evals.indice m02 <numéro>`.
 4. **Mesure la ligne de base** : le prompt naïf `tri_v1` sur le jeu dev.
 
    ```bash

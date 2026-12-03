@@ -1,0 +1,22 @@
+module: m00
+todos:
+  - todo: 1
+    titre: appeler_avec_trace
+    fichier: lab/premiere_trace.py
+    indices:
+      - |
+        Un span est une étiquette posée sur une opération. On y attache des attributs (clé, valeur)
+        avec span.set_attribute(nom, valeur), un appel par attribut, une fois que l'appel au
+        modèle a répondu.
+      - |
+        Toutes les valeurs sont déjà à portée de main :
+        - le dictionnaire resultat contient fournisseur, modele, tokens_entree, tokens_sortie ;
+        - latence_ms est calculée juste avant le TODO ;
+        - le nom du span est déjà posé par start_as_current_span.
+        Supprime la ligne raise NotImplementedError, et n'oublie pas de renvoyer resultat.
+      - |
+        span.set_attribute("gen_ai.operation.name", "chat")
+        span.set_attribute("gen_ai.provider.name", resultat["fournisseur"])
+        span.set_attribute("gen_ai.response.model", ...)
+        # ... les deux compteurs de tokens, puis cours.latence_ms
+        return resultat

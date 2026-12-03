@@ -65,6 +65,23 @@ Commence par le [module 00](modules/m00-mise-en-place/README.md). Un module se v
 - [M22 Imputation et engagements](modules/m22-imputation-et-engagements/README.md) (5 h)
 - [M23 Pilotage continu](modules/m23-pilotage-continu/README.md) (5 h)
 
+## Comment travailler un lab
+
+Chaque lab contient des trous marqués `TODO`. Pour chacun, tu as le **contrat** (la docstring : ce que la fonction doit faire) et les **tests** (ce qui sera vérifié). Ça doit suffire la plupart du temps.
+
+1. Lis le contrat et les tests du TODO.
+2. Écris ta solution, lance les tests du module, recommence.
+3. Bloqué ? Ouvre un indice, un seul à la fois :
+
+   ```bash
+   uv run python -m evals.indice m01        # les TODO et les indices déjà ouverts
+   uv run python -m evals.indice m01 3      # l'indice suivant du TODO 3
+   ```
+
+   Trois niveaux par TODO : une **piste** (le concept à mobiliser), la **démarche** (les étapes et les pièges), puis un **squelette** de code à compléter. Le corrigé complet n'est jamais dans le dépôt.
+
+Les indices ouverts sont notés dans `runs/<module>/indices.json`, pour toi et ton formateur ; ils ne comptent pas dans la validation. Au fil du cours, le code fourni diminue : dans les premiers modules, une grande partie est écrite pour toi ; dans les derniers, tu pars d'une page presque blanche, avec les mêmes indices en filet.
+
 ## Validation
 
 Un module est validé quand ses tests passent, que son seuil d'éval est atteint (s'il en a un) et que son quiz est réussi. Les mesures et décisions de chaque module se notent dans `notes/`. Le certificat demande tous les labs validés et le projet final soutenu.

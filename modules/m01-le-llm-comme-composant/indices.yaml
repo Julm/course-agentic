@@ -1,0 +1,111 @@
+module: m01
+todos:
+  - todo: 1
+    titre: Anthropic.completer
+    fichier: lab/llm.py
+    indices:
+      - |
+        Lis CompatibleOpenAI, juste en dessous : il fait la même chose pour une autre API, en trois
+        temps. Construire le corps de la requête, l'envoyer en mesurant le temps, analyser la
+        réponse avec _verifier(). Ta version suit le même plan ; seuls les noms de champs changent.
+        La documentation de l'API Messages d'Anthropic donne ces noms.
+      - |
+        Requête : POST self.url, en-têtes x-api-key, anthropic-version (VERSION_API_ANTHROPIC)
+        et content-type: application/json.
+        Corps : model, max_tokens, messages. La consigne système va dans "system", sous forme de
+        liste de blocs [{"type": "text", "text": ...}] ; ajoute au bloc
+        "cache_control": {"type": "ephemeral"} si cache_systeme. N'envoie temperature que si elle
+        est fournie.
+        Réponse : le texte est la concaténation des blocs de "content" dont le type est "text".
+        Les tokens sont dans "usage" : input_tokens, output_tokens, cache_read_input_tokens,
+        cache_creation_input_tokens. Les deux derniers peuvent être absents ou null : prévois 0.
+      - |
+        corps = {"model": self.modele, "max_tokens": max_tokens, "messages": messages}
+        if systeme:
+            bloc = {"type": "text", "text": systeme}
+            if cache_systeme:
+                bloc["cache_control"] = ...
+            corps["system"] = [bloc]
+        # temperature si fournie
+        debut = time.perf_counter()
+        r = self.client.post(self.url, json=corps, headers={...})
+        latence = ...
+        d = _verifier(r)
+        u = d.get("usage", {})
+        texte = "".join(...)
+        return Reponse(texte=texte, fournisseur=self.fournisseur, modele=d.get("model", self.modele),
+                       tokens_entree=..., tokens_sortie=..., tokens_cache_lus=u.get(...) or 0, ...)
+  - todo: 2
+    titre: cout
+    fichier: lab/llm.py
+    indices:
+      - |
+        Les tarifs sont exprimés par million de tokens. Chaque catégorie de tokens a son prix :
+        on multiplie, on additionne, on divise par un million.
+      - |
+        Commence par le cas « modèle absent des tarifs » (renvoie None). Pour les deux tarifs de
+        cache, facultatifs, prends le tarif d'entrée par défaut : dict.get(clé, défaut) fait
+        exactement ça.
+      - |
+        t = tarifs.get(r.modele)
+        if t is None:
+            return None
+        entree = t["entree"]
+        total = (r.tokens_entree * entree + r.tokens_sortie * t["sortie"]
+                 + r.tokens_cache_lus * t.get("cache_lecture", entree)
+                 + ...)
+        return total / 1_000_000
+  - todo: 3
+    titre: avec_relances
+    fichier: lab/llm.py
+    indices:
+      - |
+        Une boucle sur le nombre d'essais, un try autour de appel(). Deux familles d'erreurs à
+        attraper séparément : ErreurAPI (qui porte un statut et parfois un Retry-After), et les
+        erreurs réseau de httpx (TimeoutException, TransportError).
+      - |
+        - ErreurAPI dont le statut n'est pas dans RELANCABLES : on relève l'erreur tout de suite.
+        - Dernière tentative : on relève l'erreur, quelle qu'elle soit.
+        - Sinon on attend : min(plafond_s, base_s * 2 ** tentative) * random.uniform(0.5, 1),
+          et au moins e.retry_after s'il est fourni.
+        - Attends avec dormir(attente), jamais time.sleep : les tests remplacent dormir.
+        L'aléa évite que tous les clients relancent au même instant.
+      - |
+        for tentative in range(essais):
+            try:
+                return appel()
+            except ErreurAPI as e:
+                if e.statut not in RELANCABLES or tentative == essais - 1:
+                    raise
+                attente = max(e.retry_after or 0, ...)
+            except (httpx.TimeoutException, httpx.TransportError):
+                ...
+            dormir(attente)
+  - todo: 4
+    titre: structurer
+    fichier: lab/llm.py
+    indices:
+      - |
+        Trois étapes : demander du JSON en donnant le schéma, valider la réponse avec Pydantic,
+        et si la validation échoue, montrer l'erreur au modèle pour qu'il corrige.
+      - |
+        - Le schéma s'obtient avec schema.model_json_schema() ; mets-le dans la consigne avec
+          json.dumps. Précise qu'on attend un objet rempli, pas le schéma : les petits modèles
+          recopient volontiers le schéma.
+        - Appelle le modèle à température 0. Valide avec
+          schema.model_validate_json(_extraire_json(r.texte)).
+        - En cas de ValidationError : ajoute aux messages la réponse fautive (rôle assistant) puis
+          l'erreur (rôle user), et recommence. Au plus 1 + reparations appels ; au-delà, laisse
+          remonter l'erreur.
+      - |
+        schema_json = json.dumps(schema.model_json_schema(), ensure_ascii=False)
+        messages = [{"role": "user", "content": f"{consigne}\n\n... {schema_json}"}]
+        for tentative in range(reparations + 1):
+            r = modele.completer(messages, systeme=systeme, temperature=0)
+            try:
+                return schema.model_validate_json(_extraire_json(r.texte))
+            except ValidationError as e:
+                if tentative == reparations:
+                    raise
+                messages += [{"role": "assistant", "content": r.texte},
+                             {"role": "user", "content": ...}]

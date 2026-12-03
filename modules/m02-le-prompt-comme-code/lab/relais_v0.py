@@ -37,16 +37,10 @@ def neutraliser(texte: str) -> str:
 
 def preparer_entree(mail: dict) -> str:
     """Met l'e-mail en forme pour le modèle : en-têtes, corps et texte des pièces jointes, délimités par des balises."""
-    # TODO 1. Construis le texte, dans cet ordre, une balise par élément :
-    #   <email>
-    #   <expediteur>Nom (adresse)</expediteur>, <destinataire>, <date>, <objet>
-    #   <corps> … </corps>
-    #   pour chaque pièce jointe : <piece_jointe nom="…"> texte … </piece_jointe>
-    #     - PDF (type application/pdf) : texte_pdf(contenu), tronqué à LIMITE_PJ caractères
-    #       avec la mention « [… tronqué] » ; autre type : « [pièce jointe <type> non lue] »
-    #   </email>
-    # Passe TOUT contenu venu de l'e-mail par neutraliser() : un expéditeur malveillant ne doit
-    # pas pouvoir fermer tes balises et écrire hors de la zone de données.
+    # TODO 1. Contrat : un texte qui commence par <email> et finit par </email>, avec une balise par
+    # élément (expediteur, destinataire, date, objet, corps, piece_jointe nom="…") ; le texte des PDF,
+    # tronqué à LIMITE_PJ caractères ; tout contenu venu de l'e-mail passé par neutraliser().
+    # Bloqué ? uv run python -m evals.indice m02 1
     raise NotImplementedError("TODO 1 : preparer_entree")
 
 

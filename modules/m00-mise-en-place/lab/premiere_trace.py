@@ -90,8 +90,9 @@ def appeler_avec_trace(tracer: trace.Tracer, question: str, appel=appel_minimal)
         debut = time.perf_counter()
         resultat = appel(question)
         latence_ms = (time.perf_counter() - debut) * 1000
-        # TODO : renseigne les attributs du span avec span.set_attribute(nom, valeur)
-        raise NotImplementedError("Renseigne les attributs du span (voir la docstring)")
+        # TODO 1 : renseigne les attributs du span (voir la docstring).
+        # Bloqué ? uv run python -m evals.indice m00 1
+        raise NotImplementedError("TODO 1 : attributs du span")
         return resultat
 
 

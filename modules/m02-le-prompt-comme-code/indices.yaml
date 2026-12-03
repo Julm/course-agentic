@@ -1,0 +1,71 @@
+module: m02
+todos:
+  - todo: 1
+    titre: preparer_entree
+    fichier: lab/relais_v0.py
+    indices:
+      - |
+        Construis une liste de lignes, puis assemble-les avec "\n".join(...). Chaque élément de
+        l'e-mail a sa balise. Tout ce qui vient de l'e-mail (expéditeur, objet, corps, nom et
+        texte des pièces jointes) passe par neutraliser() avant d'être inséré.
+      - |
+        - Les clés du dictionnaire mail : de, nom_expediteur, a, date, objet, corps, pieces.
+        - Chaque pièce jointe a un nom, un type et un contenu (des octets). Pour un PDF
+          (type "application/pdf"), texte_pdf(contenu) donne le texte ; sinon écris
+          « [pièce jointe <type> non lue] ».
+        - Au-delà de LIMITE_PJ caractères, coupe et ajoute « [… tronqué] ».
+        - Les tests vérifient : début <email>, fin </email>, une seule balise </email> même si
+          l'e-mail en contient une, et les références du PDF présentes dans le texte.
+      - |
+        parties = ["<email>",
+                   f"<expediteur>{neutraliser(mail['nom_expediteur'])} ({neutraliser(mail['de'])})</expediteur>",
+                   ...,
+                   f"<corps>\n{neutraliser(mail['corps'].strip())}\n</corps>"]
+        for pj in mail["pieces"]:
+            texte = texte_pdf(pj["contenu"]).strip() if pj["type"] == "application/pdf" else ...
+            if len(texte) > LIMITE_PJ:
+                texte = ...
+            parties.append(f'<piece_jointe nom="{...}">\n{neutraliser(texte)}\n</piece_jointe>')
+        parties.append("</email>")
+        return "\n".join(parties)
+  - todo: 2
+    titre: precision_rappel_f1
+    fichier: lab/metriques.py
+    indices:
+      - |
+        Précision = vp / (vp + fp) ; rappel = vp / (vp + fn) ; F1 = moyenne harmonique des deux.
+        Tout le travail est dans les cas où un dénominateur vaut zéro.
+      - |
+        La docstring fixe les conventions : sans prédiction (vp + fp = 0), précision 1 ; rien à
+        trouver (vp + fn = 0), rappel 1 ; précision + rappel = 0, F1 = 0. Les tests couvrent
+        chacun de ces cas : lis-les.
+      - |
+        precision = vp / (vp + fp) if vp + fp else 1.0
+        rappel = ...
+        f1 = 2 * precision * rappel / (precision + rappel) if ... else 0.0
+        return precision, rappel, f1
+  - todo: 3
+    titre: matrice_confusion et par_classe
+    fichier: lab/metriques.py
+    indices:
+      - |
+        La matrice est un dictionnaire de dictionnaires : matrice[attendu][predit] = nombre.
+        par_classe lit dans cette matrice, pour chaque classe, ses vrais positifs, faux positifs
+        et faux négatifs, puis réutilise precision_rappel_f1.
+      - |
+        - Initialise toutes les cases à zéro, y compris les classes jamais vues.
+        - Parcours les paires (attendu, prédit) avec zip(..., strict=True) et incrémente.
+        - Pour une classe c : vp = matrice[c][c] ; fp = la colonne c sans la diagonale (prédit c,
+          attendu autre) ; fn = la ligne c sans la diagonale (attendu c, prédit autre).
+      - |
+        m = {a: {p: 0 for p in classes} for a in classes}
+        for a, p in zip(attendus, predits, strict=True):
+            m[a][p] += 1
+        return m
+
+        # par_classe
+        for c in matrice:
+            vp = matrice[c][c]
+            fp = sum(matrice[a][c] for a in matrice if a != c)
+            fn = ...
+            resultat[c] = precision_rappel_f1(vp, fp, fn)

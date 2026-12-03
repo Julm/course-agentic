@@ -93,14 +93,20 @@ def afficher(rap: dict) -> None:
     if not rap["erreurs"]:
         print("\nAucune erreur.")
         return
-    print(f"\n{len(rap['erreurs'])} e-mails avec au moins une erreur (catégorie, références, champs ou urgence). Les 15 premiers :")
-    for e in rap["erreurs"][:15]:
+    regroupees: dict[str, list] = {}
+    for e in rap["erreurs"]:  # une ligne par erreur distincte, avec le nombre d'essais concernés
+        cle = json.dumps({k: v for k, v in e.items()}, sort_keys=True, ensure_ascii=False)
+        regroupees.setdefault(cle, [e, 0])[1] += 1
+    nb_mails = len({e["id"] for e in rap["erreurs"]})
+    print(f"\n{nb_mails} e-mails avec au moins une erreur (catégorie, références, champs ou urgence). Les 15 premières :")
+    for e, n in list(regroupees.values())[:15]:
         details = [f"refs vp/fp/fn {e['refs_vp_fp_fn']}"]
         if e["champs_faux"]:
             details.append("champs faux : " + ", ".join(e["champs_faux"]))
         if e["urgence"]:
             details.append(f"urgence {e['urgence']}")
-        print(f"  {e['id']}  attendu {e['attendu']:<20} prédit {e['predit']:<20} {'  '.join(details)}")
+        print(f"  {e['id']}  attendu {e['attendu']:<20} prédit {e['predit']:<20} {'  '.join(details)}"
+              + (f"  (×{n} essais)" if n > 1 else ""))
 
 
 def main() -> None:

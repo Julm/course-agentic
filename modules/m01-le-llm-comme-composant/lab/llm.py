@@ -73,16 +73,12 @@ class Anthropic:
     fournisseur: str = "anthropic"
 
     def completer(self, messages, systeme=None, max_tokens=1024, temperature=None, cache_systeme=False):
-        """TODO 1. Appelle l'API Messages et renvoie une Reponse.
+        """TODO 1. Appelle l'API Messages d'Anthropic et renvoie une Reponse complète.
 
-        Requête : POST self.url, en-têtes x-api-key, anthropic-version (VERSION_API_ANTHROPIC),
-        content-type. Corps : model, max_tokens, messages ; system sous forme de liste de blocs
-        [{"type": "text", "text": ...}] avec "cache_control": {"type": "ephemeral"} si cache_systeme ;
-        temperature seulement si elle est fournie.
-        Réponse : passe-la à _verifier() (qui lève ErreurAPI si besoin). Le texte est la concaténation
-        des blocs de type "text" de "content". Les tokens sont dans "usage" : input_tokens,
-        output_tokens, cache_read_input_tokens, cache_creation_input_tokens (parfois absents ou null).
-        Mesure la latence avec time.perf_counter(). Inspire-toi de CompatibleOpenAI, plus bas.
+        Contrat, vérifié par les tests : en-têtes d'authentification et de version de l'API ;
+        consigne système mise en cache si cache_systeme ; température envoyée seulement si elle
+        est fournie ; texte, tokens (cache compris), raison d'arrêt et latence renseignés ;
+        erreur HTTP levée en ErreurAPI. Bloqué ? uv run python -m evals.indice m01 1
         """
         raise NotImplementedError("TODO 1 : Anthropic.completer")
 
@@ -150,6 +146,7 @@ def cout(r: Reponse, tarifs: dict) -> float | None:
     tarifs[modele] = {"entree": .., "sortie": .., "cache_lecture": .., "cache_ecriture": ..}
     Les deux clés de cache sont facultatives (par défaut : tarif d'entrée). Modèle absent : None.
     """
+    # TODO 2. Bloqué ? uv run python -m evals.indice m01 2
     raise NotImplementedError("TODO 2 : cout")
 
 
@@ -166,9 +163,7 @@ def avec_relances(appel: Callable[[], T], essais: int = 4, base_s: float = 0.5, 
     - Ne relance pas : les autres erreurs (requête invalide, clé refusée...) : elles ne passeront pas mieux.
     - Si le serveur indique Retry-After, on attend au moins ce délai.
     """
-    # TODO 3 : implémente la boucle de relance. Calcule le délai avec base_s * 2 ** tentative,
-    # plafonné à plafond_s et multiplié par un aléa entre 0,5 et 1 (pourquoi ? voir le cours).
-    # Utilise dormir(attente), jamais time.sleep directement : les tests le remplacent.
+    # TODO 3. Bloqué ? uv run python -m evals.indice m01 3
     raise NotImplementedError("TODO 3 : avec_relances")
 
 
@@ -195,8 +190,5 @@ def structurer(modele: Modele, consigne: str, schema: type[M], systeme: str | No
     En cas de JSON invalide ou non conforme, on renvoie l'erreur au modèle et on redemande,
     au plus `reparations` fois. Au-delà, l'erreur de validation remonte.
     """
-    # TODO 4 : construis la consigne (avec le schéma JSON : schema.model_json_schema()), appelle le
-    # modèle à température 0, valide avec schema.model_validate_json(_extraire_json(texte)).
-    # En cas de ValidationError : ajoute la réponse fautive (rôle assistant) puis l'erreur (rôle user)
-    # aux messages, et redemande. Au-delà de `reparations` tentatives, laisse remonter l'erreur.
+    # TODO 4. Bloqué ? uv run python -m evals.indice m01 4
     raise NotImplementedError("TODO 4 : structurer")
