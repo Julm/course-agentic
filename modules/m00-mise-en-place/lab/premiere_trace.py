@@ -63,8 +63,9 @@ def appel_minimal(question: str) -> dict:
         fournisseur, base, modele = "open_weights", os.environ["OPEN_WEIGHTS_BASE_URL"], os.environ["OPEN_WEIGHTS_MODEL"]
     else:
         raise SystemExit("Aucun modèle configuré dans .env (voir .env.example).")
+    cle = os.environ.get("OPENAI_API_KEY") if fournisseur == "openai" else None
     r = httpx.post(f"{base.rstrip('/')}/chat/completions", timeout=120,
-                   headers={"Authorization": f"Bearer {os.environ.get('OPENAI_API_KEY', '')}"},
+                   headers={"Authorization": f"Bearer {cle}"} if cle else {},  # pas de clé : pas d'en-tête
                    json={"model": modele, "messages": [{"role": "user", "content": question}]})
     r.raise_for_status()
     d = r.json()
