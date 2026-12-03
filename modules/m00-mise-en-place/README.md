@@ -74,7 +74,15 @@ Chaque trou à compléter est marqué `TODO`, avec son contrat (ce que la foncti
 uv run python -m evals.indice m00 1
 ```
 
-Le détail est dans le [README du dépôt](../../README.md#comment-travailler-un-lab).
+## 5. Ton agent de code
+
+Ouvre le dépôt avec ton agent de code habituel (Claude Code, Codex, Cursor…). Il lit `AGENTS.md` à la racine, puis celui du module où tu travailles, qui fixe son rôle :
+
+- **modules 00 à 05, tuteur** : il t'explique, te questionne et relit ton code, mais il n'écrit pas les TODO à ta place ;
+- **modules 06 à 11, binôme** : il propose du code, tu décides et tu mesures ;
+- **modules 12 à 23, délégataire** : il implémente à partir de ta spécification, tu écris les tests et tu relis.
+
+Essaie dès maintenant : demande-lui d'écrire ta première trace à ta place. Il doit refuser poliment et te proposer de t'aider à la comprendre. S'il l'écrit quand même, vérifie qu'il a bien lu `AGENTS.md`. Le détail est dans le [README du dépôt](../../README.md#travailler-avec-un-agent-de-code).
 
 ## Critères de validation
 

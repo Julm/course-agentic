@@ -80,7 +80,19 @@ Chaque lab contient des trous marqués `TODO`. Pour chacun, tu as le **contrat**
 
    Trois niveaux par TODO : une **piste** (le concept à mobiliser), la **démarche** (les étapes et les pièges), puis un **squelette** de code à compléter. Le corrigé complet n'est jamais dans le dépôt.
 
-Les indices ouverts sont notés dans `runs/<module>/indices.json`, pour toi et ton formateur ; ils ne comptent pas dans la validation. Au fil du cours, le code fourni diminue : dans les premiers modules, une grande partie est écrite pour toi ; dans les derniers, tu pars d'une page presque blanche, avec les mêmes indices en filet.
+Les indices ouverts sont notés dans `runs/<module>/indices.json`, pour toi et ton formateur ; ils ne comptent pas dans la validation.
+
+## Travailler avec un agent de code
+
+Tu peux, et tu dois, travailler avec un agent de code (Claude Code, Codex, Cursor ou un autre) : c'est ainsi qu'on développe aujourd'hui. Ce qui change au fil du cours, c'est le rôle que tu lui confies. Chaque module le précise dans son fichier `AGENTS.md`, que l'agent lit avant de travailler.
+
+| Parties | Rôle de l'agent | Ton rôle | Pourquoi |
+| --- | --- | --- | --- |
+| A, B (modules 00 à 05) | **Tuteur** : il explique, questionne, donne des indices, relit ; il n'écrit pas la solution des TODO | Écrire le code des primitives | On ne dirige bien que ce qu'on comprend : appel, outils, boucle d'agent |
+| C, D (modules 06 à 11) | **Binôme** : il propose du code, tu choisis, tu testes, tu corriges | Concevoir et décider | Les choix (contexte, recherche, mémoire, protocoles) se mesurent, ils ne se recopient pas |
+| E à H (modules 12 à 23) | **Délégataire** : il implémente à partir de ta spécification | Spécifier, écrire les tests et les évals, relire, mesurer | C'est le métier de développeur agentique : diriger, vérifier, répondre du résultat |
+
+Dans tous les cas, **tu réponds du code** : tu dois pouvoir l'expliquer, le défendre et le corriger. La validation le vérifie (quiz, notes de mesure, revue de code en bootcamp, soutenance du projet final).
 
 ## Validation
 
