@@ -1,34 +1,34 @@
 module: m01
 questions:
-  - question: Une conversation de 20 échanges avec un modèle, c'est...
+  - question: "Une conversation de 20 échanges avec un modèle, c'est..."
     choix: ["Une connexion ouverte qui garde l'historique côté serveur", "20 requêtes, chacune renvoyant tout l'historique", "Une requête unique envoyée à la fin", "20 requêtes indépendantes sans historique"]
     reponse: 1
-    explication: L'API est sans état ; l'historique est renvoyé à chaque appel, et c'est ton code qui le gère.
-  - question: Pourquoi évaluer un agent sur plusieurs essais plutôt qu'un seul ?
+    explication: "L'API est sans état ; l'historique est renvoyé à chaque appel, et c'est ton code qui le gère."
+  - question: "Pourquoi évaluer un agent sur plusieurs essais plutôt qu'un seul ?"
     choix: ["Pour réduire le coût", "Parce que la sortie varie même à température 0", "Parce que l'API l'impose", "Pour remplir le cache"]
     reponse: 1
-    explication: Regroupement côté serveur, virgule flottante, alias de modèle : la variance est une propriété du composant.
-  - question: Quel statut HTTP ne faut-il PAS relancer ?
+    explication: "Regroupement côté serveur, virgule flottante, alias de modèle : la variance est une propriété du composant."
+  - question: "Quel statut HTTP ne faut-il PAS relancer ?"
     choix: ["429", "529", "503", "401"]
     reponse: 3
-    explication: Une clé refusée ne le sera pas moins à la tentative suivante ; on corrige la configuration.
-  - question: Pourquoi ajouter une part d'aléa au délai de relance ?
+    explication: "Une clé refusée ne le sera pas moins à la tentative suivante ; on corrige la configuration."
+  - question: "Pourquoi ajouter une part d'aléa au délai de relance ?"
     choix: ["Pour éviter que tous les clients relancent au même instant", "Pour contourner la limite de débit", "Pour rendre les tests non déterministes", "Parce que Retry-After est souvent faux"]
     reponse: 0
-    explication: Sans aléa, les relances synchronisées recréent le pic qui a causé l'erreur.
-  - question: Un horodatage placé au tout début du prompt système...
+    explication: "Sans aléa, les relances synchronisées recréent le pic qui a causé l'erreur."
+  - question: "Un horodatage placé au tout début du prompt système..."
     choix: ["Améliore la précision du modèle", "Casse le cache de préfixe à chaque appel", "Est ignoré par le modèle", "Réduit la latence"]
     reponse: 1
-    explication: Le cache porte sur un préfixe identique ; ce qui varie se place à la fin.
-  - question: Les tokens de réflexion d'un modèle de raisonnement sont généralement facturés comme...
+    explication: "Le cache porte sur un préfixe identique ; ce qui varie se place à la fin."
+  - question: "Les tokens de réflexion d'un modèle de raisonnement sont généralement facturés comme..."
     choix: ["Des tokens d'entrée", "Des tokens de sortie", "Des tokens en cache", "Ils sont gratuits"]
     reponse: 1
-    explication: La réflexion est générée par le modèle ; elle coûte et prend du temps comme de la sortie.
-  - question: Le décodage contraint garantit un JSON conforme au schéma. Faut-il quand même valider ?
+    explication: "La réflexion est générée par le modèle ; elle coûte et prend du temps comme de la sortie."
+  - question: "Le décodage contraint garantit un JSON conforme au schéma. Faut-il quand même valider ?"
     choix: ["Non, c'est redondant", "Oui : un JSON bien formé peut être faux sur le fond", "Seulement en open-weights", "Seulement si la température est élevée"]
     reponse: 1
-    explication: La forme est garantie, pas l'exactitude : une référence inventée reste une référence inventée.
-  - question: Relancer automatiquement l'appel qui crée une commande dans l'ERP est...
+    explication: "La forme est garantie, pas l'exactitude : une référence inventée reste une référence inventée."
+  - question: "Relancer automatiquement l'appel qui crée une commande dans l'ERP est..."
     choix: ["Sans risque, comme un appel au modèle", "Risqué : l'action peut être dupliquée sans mécanisme d'idempotence", "Interdit par HTTP", "Nécessaire pour la fiabilité"]
     reponse: 1
-    explication: Un appel au modèle se relance ; une action à effet de bord demande une clé d'idempotence (module 18).
+    explication: "Un appel au modèle se relance ; une action à effet de bord demande une clé d'idempotence (module 18)."

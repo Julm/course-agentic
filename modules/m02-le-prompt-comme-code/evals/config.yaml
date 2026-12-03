@@ -1,3 +1,11 @@
 module: m02
-seuil: null  # à définir à la rédaction du lab
-cas: cases.jsonl
+rapport: runs/m02/rapport-test.json
+jeu: test
+# Calibrés le 3 déc. 2026 sur le prompt corrigé avec un modèle open-weights local (ministral-3:8b),
+# 1 essai : catégorie 1,00 ; F1 des références 0,94 (deux erreurs d'annotation corrigées depuis) ;
+# champs 1,00 ; urgence 0,90. Un bon prompt atteint ces seuils même avec un petit modèle.
+seuils:
+  categorie_exactitude: 0.96   # au plus une erreur sur les 31 e-mails de test
+  references_f1: 0.93
+  champs_exactitude: 0.95
+  urgence_exactitude: 0.85

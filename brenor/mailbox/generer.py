@@ -17,6 +17,7 @@ from datetime import datetime, timedelta
 from email.message import EmailMessage
 from email.utils import format_datetime
 
+from reportlab import rl_config
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet
@@ -27,6 +28,7 @@ from brenor.erp import connecter
 from brenor.erp.seed import iban_fictif
 
 GRAINE = 7
+rl_config.invariant = 1  # PDF identiques d'une génération à l'autre (pas de date de création)
 REPARTITION = {"devis": 24, "commande": 24, "suivi": 16, "reclamation": 14, "facture_fournisseur": 14, "autre": 8}
 ADRESSES = {"devis": "commercial@brenor.example", "commande": "commandes@brenor.example",
             "suivi": "commandes@brenor.example", "reclamation": "sav@brenor.example",
@@ -204,8 +206,10 @@ class Generateur:
         motif, texte = self.rng.choice([
             ("produit_endommage", f"{row['quantite']} x {row['ref']} sont arrivés abîmés (carton écrasé)."),
             ("article_manquant", f"il manque l'article {row['ref']} sur la livraison, le bon indiquait {row['quantite']}."),
-            ("erreur_reference", f"vous nous avez livré une autre référence que {row['ref']}, ça ne correspond pas du tout."),
-            ("produit_defectueux", f"le {self.desig_courte(row).lower()} ({row['ref']}) ne fonctionne pas, testé deux fois."),
+            ("erreur_reference", f"au lieu des {row['quantite']} x {row['ref']} commandés, vous nous avez livré une autre référence."
+             if row["quantite"] > 1 else f"au lieu du {row['ref']} commandé, vous nous avez livré une autre référence."),
+            ("produit_defectueux", f"les {row['quantite']} x {self.desig_courte(row).lower()} ({row['ref']}) livrés ne fonctionnent pas, testés deux fois."
+             if row["quantite"] > 1 else f"le {self.desig_courte(row).lower()} ({row['ref']}) ne fonctionne pas, testé deux fois."),
             ("erreur_facturation", "la facture ne tient pas compte de notre remise habituelle.")])
         corps = f"{bonjour}\n\nConcernant la commande {row['numero']}, {texte}\n" + self.rng.choice([
             "Merci de nous indiquer la marche à suivre pour le retour.", "On attend un avoir ou un remplacement rapide.",

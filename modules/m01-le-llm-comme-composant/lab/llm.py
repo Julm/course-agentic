@@ -122,6 +122,11 @@ class CompatibleOpenAI:
 def depuis_env(nom: str) -> Modele:
     """Construit un modèle à partir du fichier .env : "anthropic", "openai" ou "open_weights"."""
     load_dotenv()
+    requis = {"anthropic": ["ANTHROPIC_API_KEY", "ANTHROPIC_MODEL"], "openai": ["OPENAI_MODEL"],
+              "open_weights": ["OPEN_WEIGHTS_BASE_URL", "OPEN_WEIGHTS_MODEL"]}.get(nom, [])
+    manquants = [v for v in requis if not os.environ.get(v)]
+    if manquants:
+        raise SystemExit(f"Renseigne {', '.join(manquants)} dans .env (modèle : .env.example).")
     if nom == "anthropic":
         return Anthropic(modele=os.environ["ANTHROPIC_MODEL"], cle_api=os.environ["ANTHROPIC_API_KEY"])
     if nom == "openai":
@@ -173,8 +178,10 @@ M = TypeVar("M", bound=BaseModel)
 
 
 def _extraire_json(texte: str) -> str:
-    """Retire un éventuel bloc ```json ... ``` autour de la réponse."""
+    """Retire un éventuel raisonnement <think>…</think> et un bloc ```json ... ``` autour de la réponse."""
     t = texte.strip()
+    if "</think>" in t:  # certains modèles open-weights écrivent leur réflexion dans la réponse
+        t = t.rsplit("</think>", 1)[1].strip()
     if t.startswith("```"):
         t = t.split("\n", 1)[1] if "\n" in t else ""
         t = t.rsplit("```", 1)[0]

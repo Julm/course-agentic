@@ -6,3 +6,9 @@ __pycache__/
 .ruff_cache/
 traces/
 brenor/data/
+runs/**/cache.jsonl
+
+# Hors dépôt : copie locale du mini-site (la version de référence est l’artifact publié) et sorties de l’app Claude
+site/
+Claude outputs/
+.DS_Store

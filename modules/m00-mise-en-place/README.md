@@ -70,7 +70,7 @@ cat traces/m00.jsonl
 
 - [ ] `uv run pytest modules/m00-mise-en-place` passe (le test réseau est ignoré si aucune clé n'est configurée)
 - [ ] Une trace réelle figure dans `traces/m00.jsonl`
-- [ ] Quiz réussi (`quiz.yaml`)
+- [ ] Quiz réussi : `uv run python -m evals.quiz m00`
 
 ## Lectures de référence
 

@@ -193,3 +193,8 @@ def test_structurer_abandonne():
     m = ModeleScenarise(["n'importe quoi", "toujours pas"])
     with pytest.raises(Exception):
         structurer(m, "Classe cet e-mail", Tri, reparations=1)
+
+
+def test_structurer_ignore_la_reflexion():
+    m = ModeleScenarise(['<think>Il demande un prix, donc devis.</think>\n{"categorie": "devis", "urgent": false}'])
+    assert structurer(m, "Classe cet e-mail", Tri).categorie == "devis"

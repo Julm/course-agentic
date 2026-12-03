@@ -149,7 +149,7 @@ Pour chaque expérience, écris en trois lignes ce que tu as mesuré et la déci
 
 - [ ] `uv run pytest modules/m01-le-llm-comme-composant` passe
 - [ ] Les trois expériences ont tourné sur au moins un fournisseur réel, deux si possible
-- [ ] Quiz réussi (`quiz.yaml`)
+- [ ] Quiz réussi : `uv run python -m evals.quiz m01`
 
 ## Lectures de référence
 
