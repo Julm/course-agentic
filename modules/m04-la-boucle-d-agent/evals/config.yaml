@@ -1,3 +1,11 @@
 module: m04
-seuil: null  # à définir à la rédaction du lab
-cas: cases.jsonl
+rapport: runs/m04/rapport-test.json
+jeu: test
+refuser: [relais_v1_depart]   # la consigne de départ ne valide pas le module
+# Seuils provisoires, à calibrer sur les mesures avec ministral-3:8b en local (14 cas de test × 3 essais).
+seuils:
+  taches_exactitude: 0.85
+  priorite_exactitude: 0.85
+  client_exactitude: 0.90
+  references_rappel: 0.85
+  arret_fin_taux: 0.95

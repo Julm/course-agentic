@@ -21,6 +21,8 @@ formateur = ["reportlab>=4"]
 pythonpath = ["."]
 testpaths = ["brenor/tests"]  # un module se valide avec : uv run pytest modules/mXX-...
 addopts = "-q"
+# exercices/ : les exercices du nano-agent (module 04) ont des tests cassés exprès
+norecursedirs = [".*", "*.egg", "build", "dist", "node_modules", "venv", "exercices"]
 markers = ["reseau: test qui appelle une vraie API de modèle (ignoré sans clé)"]
 
 [tool.ruff]

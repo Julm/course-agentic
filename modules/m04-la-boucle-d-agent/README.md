@@ -1,38 +1,148 @@
 # M04 · La boucle d'agent
 
-Partie B (Agent from scratch) · 5 h · livre Relais v1
+Partie B (Agent from scratch) · 5 h · agent de code : tuteur
 
-> Statut : à rédiger. Ce fichier contient le plan validé du module.
+**Objectif : écrire un agent complet sans framework, et savoir ce que les frameworks font à ta place.** À la fin du module, tu as une boucle d'agent d'une centaine de lignes, avec ses garde-fous. Elle fait tourner deux agents : un nano-agent de code qui répare un test cassé, et Relais v1, qui traite un e-mail de la boîte de Brenor de bout en bout : identifier l'expéditeur, vérifier, décider, créer la tâche pour le bon service.
 
-## Objectif
+## 1. Un agent, c'est un modèle qui utilise des outils en boucle
 
-Écrire un agent complet sans framework et comprendre ce que les frameworks cachent.
+Au module 03, Relais faisait un tour : choisir des outils, lire leurs résultats, répondre. Quand il voulait un second tour (vérifier la commande, *puis* créer la tâche), on s'arrêtait là. Un agent ne s'arrête pas là : il continue tant que le modèle demande des outils, et c'est le modèle qui décide quand la tâche est faite.
 
-## Notions
+```text
+consigne ──▶ modèle ──▶ demande des outils ? ── non ──▶ réponse finale (FIN)
+               ▲                │ oui
+               │                ▼
+               └── résultats ◀── ton code exécute les appels
+```
 
-- Modèle + outils + boucle + retour d'environnement
-- ReAct : raisonner, agir, observer
-- Conditions d'arrêt : fin de tour, itérations, budget
-- Retries, erreurs, streaming des étapes
-- État explicite, transcript comme source de vérité
-- Garder la main sur le flux de contrôle et le contexte
+C'est le schéma **ReAct** (raisonner, agir, observer) de Yao et al. (2022), devenu le protocole natif des API : le modèle écrit éventuellement un raisonnement, demande des actions, lit ce que l'environnement lui renvoie, et recommence. La définition la plus utile tient en une phrase : un agent est un modèle qui fait tourner des outils en boucle pour atteindre un objectif.
+
+Trois idées découlent de ce schéma :
+
+- **Le retour de l'environnement est ce qui rend l'agent capable.** Un test qui échoue, une commande introuvable, un stock insuffisant : le modèle ajuste son plan à partir de faits, pas de suppositions.
+- **L'état est explicite et il est chez toi.** Le modèle est sans état : à chaque tour, ta boucle lui renvoie tout l'historique. Cette liste de messages, le *transcript*, est la source de vérité. Tu peux l'afficher, l'enregistrer, la rejouer, la couper.
+- **Tu gardes la main sur le flux de contrôle.** C'est ta boucle qui exécute les outils, décide de continuer ou d'arrêter, et choisit ce qui entre dans le contexte. Le modèle propose ; ton code dispose.
+
+## 2. La boucle, ligne à ligne
+
+`lab/adaptateurs.py` (fourni) range le protocole du module 03 derrière trois opérations, pour que la boucle ne sache rien des formats de chaque API :
+
+```python
+messages = adapt.demarrer(consigne, systeme)      # l'historique initial
+reponse  = adapt.appeler(messages, defs)          # un appel au modèle
+adapt.ajouter(messages, reponse, resultats)       # sa réponse et les résultats des outils
+```
+
+Avec ces trois opérations, la boucle tient en une trentaine de lignes, et c'est le TODO 1. Chaque tour produit une `Etape` (texte, appels, résultats, tokens, latence) ; l'`Execution` finale contient la réponse, la raison d'arrêt, toutes les étapes et le transcript. Un appel dont les arguments sont du JSON illisible n'est pas exécuté : il devient un résultat en erreur, que le modèle lit au tour suivant.
+
+`sur_etape` est appelé à la fin de chaque tour : c'est le *streaming des étapes*. L'utilisateur voit l'agent travailler pendant qu'il travaille, ce qui change tout pour une tâche d'une minute. Le streaming des tokens à l'intérieur d'un appel est une autre affaire, d'interface plus que d'architecture ; on n'en a pas besoin ici.
+
+## 3. S'arrêter au bon moment
+
+Un agent qui ne s'arrête pas coûte de l'argent et ne rend rien. La boucle connaît cinq façons de s'arrêter, et une seule est normale :
+
+| Arrêt | Quand | Ce que ça veut dire |
+| --- | --- | --- |
+| `fin` | Le modèle répond sans demander d'outil | La tâche est faite (selon lui : à vérifier) |
+| `max_tours` | Trop d'appels au modèle | La tâche est trop longue, ou l'agent erre |
+| `budget` | Trop de tokens consommés | Même chose, mesurée en coût ; le contexte grossit à chaque tour |
+| `repetition` | Le même appel, mêmes arguments, demandé trois fois | L'agent tourne en rond |
+| `erreur_modele` | L'API échoue malgré les relances | Panne : les étapes déjà faites restent disponibles |
+
+Les relances sur erreur réseau (429, 5xx) ne sont pas l'affaire de la boucle : elles sont dans `avec_relances`, au niveau de chaque appel, depuis le module 01. Les erreurs d'outil non plus : elles reviennent au modèle comme résultats. La boucle ne s'occupe que de ce qui ne se rattrape pas en un appel. Les garde-fous sont le TODO 2.
+
+Le coût d'un agent n'est pas linéaire : à chaque tour, tout l'historique est renvoyé. Dix tours de 3 000 tokens, c'est 3 000 + 6 000 + … ≈ 165 000 tokens d'entrée, pas 30 000. Le cache de prompt (module 01) en absorbe une bonne partie chez les fournisseurs qui le proposent ; le budget reste le garde-fou.
+
+## 4. Le nano-agent de code
+
+Un agent de code, c'est cette même boucle avec quatre outils : lister, lire, écrire, lancer une commande. Les agents de code que tu utilises (Claude Code, Codex, Cursor…) ont la même structure, avec des outils plus fins, un contexte mieux géré et des permissions. `lab/nano_agent.py` (fourni) assemble ta boucle et tes outils (`lab/outils_code.py`) et leur confie `lab/exercices/facture` : un calcul de facture dont deux tests échouent.
+
+Lancer une commande choisie par un modèle sur ta machine n'est pas anodin. Le nano-agent prend trois précautions minimales, dont deux sont le TODO 3 :
+
+- **Une copie de travail.** L'agent travaille dans un dossier temporaire ; l'exercice d'origine ne bouge jamais.
+- **Des chemins confinés.** `chemin_sur` refuse tout chemin qui sort du dossier de travail, par `..`, par un chemin absolu ou par un lien symbolique.
+- **Un délai et une sortie bornée.** `executer_commande` interrompt une commande trop longue et ne renvoie que la fin d'une sortie trop longue (c'est là que pytest résume les échecs).
+
+Ce n'est pas un bac à sable : une commande peut encore lire tes fichiers ou appeler le réseau. L'isolation sérieuse (conteneur, réseau coupé, permissions) est au module 12.
+
+Dernière précaution, la plus importante : **le script ne croit pas l'agent.** Quand l'agent annonce que les tests passent, `nano_agent.py` les relance lui-même et vérifie que les fichiers de test n'ont pas été modifiés. Un agent qui « répare » un test en l'affaiblissant est un échec. C'est la règle de toute la suite du cours : on évalue un agent sur l'état de son environnement, pas sur ce qu'il en dit.
+
+## 5. Relais v1
+
+`lab/relais_v1.py` (fourni) assemble ce que tu as construit : la mise en forme de l'e-mail entre balises (`preparer_entree`, module 02), les quatre outils de l'ERP et tes descriptions v2 (module 03), et ta boucle. La consigne envoyée au modèle commence par la date du jour : sans elle, impossible de savoir si une livraison est en retard. Le modèle n'a pas d'horloge ; le contexte, c'est toi qui le fournis.
+
+Relais v1 ne répond pas au client : il prépare le travail des équipes. Pour chaque message, il doit identifier l'expéditeur, vérifier ce qui est cité, décider s'il faut une action humaine, créer au plus une tâche pour le bon service, et rendre compte. La consigne système fait l'essentiel de ce travail, et c'est le TODO 4 : `prompts/relais_v1_depart.md` est volontairement vague, à toi d'écrire `prompts/relais_v1.md`. Les règles métier existent déjà, dans `brenor/docs/presentation.md`.
+
+L'évaluation porte sur 33 cas : 30 e-mails de la boîte, cinq par catégorie, dont des pièges (hameçonnage, injection d'instructions, facture qui annonce un nouvel IBAN), et 3 demandes internes de type « vérifie, et si… ». Elle note ce que l'agent a **fait**, pas ce qu'il a dit :
+
+| Critère | Question |
+| --- | --- |
+| Tâches | La bonne tâche pour le bon service, ou aucune quand il ne faut rien faire ? |
+| Priorité | Haute ou normale, selon la règle écrite de Brenor ? |
+| Client | Le bon code client, trouvé par l'outil et non deviné ? |
+| Références | Toutes les références citées, y compris dans les pièces jointes ? |
+| Identifiants | Les numéros utiles (commande, facture) et l'alerte IBAN dans le résumé ? |
+| Outils requis | A-t-il vérifié la commande citée avant d'agir ? |
+| Arrêt | La boucle s'est-elle terminée normalement (`fin`) ? |
+
+Le rapport donne aussi les tours, les tokens et la latence moyens : un agent juste mais trois fois plus lent qu'un autre n'est pas équivalent.
+
+## 6. Ce que les frameworks font à ta place
+
+Tu viens d'écrire, en une centaine de lignes, le cœur de LangGraph, de l'OpenAI Agents SDK ou du Claude Agent SDK : une boucle, l'exécution des outils, un historique, des conditions d'arrêt. Ces outils apportent ensuite beaucoup (persistance, reprise après interruption, parallélisme, traces, intégrations), et le module 10 les compare. Mais chacun fait des choix à ta place : qui exécute les outils, quand s'arrêter, ce qui entre dans le contexte, comment une erreur est présentée au modèle. Les *12-Factor Agents* de Dex Horthy le résument en deux principes : posséder son flux de contrôle, posséder sa fenêtre de contexte. Après ce module, tu sais ce qu'il y a sous le capot, et donc quoi chercher dans la documentation d'un framework.
 
 ## Lab
 
-Nano-agent de code en 200 lignes (read_file, write_file, bash) qui répare un test cassé. Puis Relais en agent complet sur l'ERP simulé.
+Prérequis : `llm.py` (module 01), `preparer_entree` (module 02), `outils.py` et `descriptions/v2.yaml` (module 03) sont complets. Ton agent de code est en mode **tuteur** (voir `AGENTS.md`).
+
+1. **TODO 1, `boucle_agent`** (`lab/boucle.py`) : la boucle, avec l'arrêt `fin`, l'arrêt `max_tours`, les appels illisibles et les erreurs d'API. Lis d'abord `adaptateurs.py`.
+2. **TODO 2, `garde_fou`** : les arrêts `repetition` et `budget`.
+3. **TODO 3, `chemin_sur` et `executer_commande`** (`lab/outils_code.py`) : le confinement des chemins et l'exécution bornée des commandes.
+4. Vérifie : `uv run pytest modules/m04-la-boucle-d-agent` (sans réseau : un faux modèle joue des scénarios écrits d'avance). Bloqué ? `uv run python -m evals.indice m04 <numéro>`.
+5. Fais tourner le nano-agent, une fois en suivant ses étapes, puis cinq fois pour mesurer :
+
+   ```bash
+   uv run python modules/m04-la-boucle-d-agent/lab/nano_agent.py --fournisseur open_weights
+   uv run python modules/m04-la-boucle-d-agent/lab/nano_agent.py --fournisseur open_weights --essais 5
+   ```
+
+6. Fais traiter quelques e-mails par Relais avec la consigne de départ, en lisant chaque étape :
+
+   ```bash
+   uv run python modules/m04-la-boucle-d-agent/lab/relais_v1.py 0003 --prompt relais_v1_depart --fournisseur open_weights
+   uv run python modules/m04-la-boucle-d-agent/lab/relais_v1.py 0024 --prompt relais_v1_depart --fournisseur open_weights
+   ```
+
+7. **TODO 4, `prompts/relais_v1.md`** : copie `relais_v1_depart.md`, mesure la version de départ sur le jeu dev, puis améliore ta consigne en lisant les erreurs, une règle à la fois. Mesure finale sur le jeu test :
+
+   ```bash
+   uv run python modules/m04-la-boucle-d-agent/lab/evaluer.py relais_v1_depart --fournisseur open_weights --paralleles 1
+   uv run python modules/m04-la-boucle-d-agent/lab/evaluer.py relais_v1 --fournisseur open_weights --paralleles 1
+   uv run python modules/m04-la-boucle-d-agent/lab/evaluer.py relais_v1 --fournisseur open_weights --jeu test --essais 3 --paralleles 1
+   uv run python -m evals m04
+   ```
+
+   Un cas demande plusieurs appels au modèle : avec un modèle local, compte quelques minutes pour le jeu dev et davantage pour la mesure finale. Les résultats sont mis en cache, une mesure interrompue reprend où elle en était ; toute modification de ta consigne, de tes descriptions ou de ta boucle invalide le cache.
+
+Pendant tes mesures, observe : le nombre de tours par catégorie (un suivi en demande plus qu'une facture fournisseur), les e-mails pour lesquels l'agent crée une tâche alors qu'il ne fallait rien faire, et ce qu'il écrit face à l'e-mail d'injection.
+
+Pour aller plus loin : demande à ton agent de code d'écrire un second exercice pour le nano-agent (un bug de date d'échéance, par exemple) et lance `nano_agent.py --exercice` dessus. Ou enregistre le transcript complet d'une exécution de Relais dans `runs/m04/` et relis-le : c'est exactement ce que le modèle a vu.
 
 ## Livrable
 
-Relais v1 : agent fait main + 30 demandes d'éval de bout en bout.
+- `lab/boucle.py` et `lab/outils_code.py` complets, `prompts/relais_v1.md` (et tes versions suivantes) ;
+- `runs/m04/rapport-test.json` ;
+- `notes/m04.md` : les résultats du nano-agent sur cinq essais, la version de départ contre ta version en chiffres, et les deux cas d'erreur les plus instructifs, transcript à l'appui.
 
 ## Critères de validation
 
-- [ ] `uv run pytest modules/m04-la-boucle-d-agent/tests` passe
-- [ ] `uv run python -m evals m04` atteint le seuil défini dans `evals/config.yaml`
-- [ ] Quiz réussi (`quiz.yaml`)
+- [ ] `uv run pytest modules/m04-la-boucle-d-agent` passe
+- [ ] `uv run python -m evals m04` atteint les seuils de `evals/config.yaml` sur le jeu test, avec ta propre consigne
+- [ ] Quiz réussi : `uv run python -m evals.quiz m04`
 
 ## Lectures de référence
 
-- Yao et al., ReAct (2022)
-- Thorsten Ball, How to Build an Agent (2025)
-- Dex Horthy, 12-Factor Agents (2025)
+- [Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models (2022)](https://arxiv.org/abs/2210.03629)
+- [Anthropic, Building effective agents (2024)](https://www.anthropic.com/research/building-effective-agents)
+- [Thorsten Ball, How to Build an Agent (2025)](https://ampcode.com/how-to-build-an-agent)
+- [Dex Horthy, 12-Factor Agents (2025)](https://github.com/humanlayer/12-factor-agents)
