@@ -26,8 +26,8 @@ def test_env_renseigne():
         pytest.skip("pas de secrets en CI")
     assert Path(".env").exists(), "Copie .env.example en .env et renseigne un fournisseur"
     v = dotenv_values(".env")
-    assert (v.get("ANTHROPIC_API_KEY") and v.get("ANTHROPIC_MODEL")) or v.get("OPENAI_MODEL"), \
-        "Renseigne une clé et un modèle (Anthropic, ou un serveur compatible OpenAI)"
+    assert (v.get("ANTHROPIC_API_KEY") and v.get("ANTHROPIC_MODEL")) or v.get("OPENAI_MODEL") \
+        or v.get("OPEN_WEIGHTS_MODEL"), "Renseigne un modèle : Anthropic, compatible OpenAI, ou open-weights local"
 
 
 def test_span_conforme(tmp_path, monkeypatch):
@@ -52,7 +52,8 @@ def test_vrai_appel(tmp_path):
     from dotenv import load_dotenv
     import os
     load_dotenv()
-    if EN_CI or not (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("OPENAI_MODEL")):
+    if EN_CI or not (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("OPENAI_MODEL")
+                     or os.environ.get("OPEN_WEIGHTS_MODEL")):
         pytest.skip("pas de clé configurée")
     from premiere_trace import appeler_avec_trace, configurer_traces
     r = appeler_avec_trace(configurer_traces(tmp_path / "t.jsonl"), "Réponds juste : ok")

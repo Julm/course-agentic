@@ -57,14 +57,18 @@ def appel_minimal(question: str) -> dict:
         d = r.json()
         return {"fournisseur": "anthropic", "modele": d["model"], "texte": d["content"][0]["text"],
                 "tokens_entree": d["usage"]["input_tokens"], "tokens_sortie": d["usage"]["output_tokens"]}
-    base = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")
-    modele = os.environ["OPENAI_MODEL"]
-    r = httpx.post(f"{base}/chat/completions", timeout=60,
+    if os.environ.get("OPENAI_MODEL"):
+        fournisseur, base, modele = "openai", os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1"), os.environ["OPENAI_MODEL"]
+    elif os.environ.get("OPEN_WEIGHTS_MODEL"):  # modèle local (Ollama, vLLM...), sans clé
+        fournisseur, base, modele = "open_weights", os.environ["OPEN_WEIGHTS_BASE_URL"], os.environ["OPEN_WEIGHTS_MODEL"]
+    else:
+        raise SystemExit("Aucun modèle configuré dans .env (voir .env.example).")
+    r = httpx.post(f"{base.rstrip('/')}/chat/completions", timeout=120,
                    headers={"Authorization": f"Bearer {os.environ.get('OPENAI_API_KEY', '')}"},
                    json={"model": modele, "messages": [{"role": "user", "content": question}]})
     r.raise_for_status()
     d = r.json()
-    return {"fournisseur": "openai", "modele": d["model"], "texte": d["choices"][0]["message"]["content"],
+    return {"fournisseur": fournisseur, "modele": d["model"], "texte": d["choices"][0]["message"]["content"],
             "tokens_entree": d["usage"]["prompt_tokens"], "tokens_sortie": d["usage"]["completion_tokens"]}
 
 
@@ -79,7 +83,8 @@ def appeler_avec_trace(tracer: trace.Tracer, question: str, appel=appel_minimal)
     et, en plus (attribut maison du cours) :
       cours.latence_ms         la durée de l'appel en millisecondes
     """
-    modele_demande = os.environ.get("ANTHROPIC_MODEL") or os.environ.get("OPENAI_MODEL") or "inconnu"
+    modele_demande = (os.environ.get("ANTHROPIC_MODEL") or os.environ.get("OPENAI_MODEL")
+                      or os.environ.get("OPEN_WEIGHTS_MODEL") or "inconnu")
     with tracer.start_as_current_span(f"chat {modele_demande}") as span:
         debut = time.perf_counter()
         resultat = appel(question)
