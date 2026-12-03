@@ -41,6 +41,7 @@ Un outil a deux utilisateurs : le code qui l'appelle et le modèle qui décide d
 - **Des réponses concises et lisibles.** Des identifiants parlants (`ELE-11637`, pas `article_id: 4512`), les seuls champs utiles, une pagination quand il y a beaucoup de résultats, avec le total.
 - **Des erreurs qui aident.** « Aucune commande CMD-26-532 ; un numéro Brenor a le format CMD-26-00123 » permet au modèle de se corriger. « Error 404 » ne lui apprend rien.
 - **Jamais d'exception qui remonte.** Un outil en panne devient un résultat en erreur que le modèle lit ; l'agent continue.
+- **Ce qui se calcule, l'outil le calcule.** Un modèle calcule mal de tête : un prix net, un total, une date d'échéance se calculent dans l'outil, qui renvoie le résultat. `rechercher_catalogue` accepte un `code_client` et renvoie le prix net remise appliquée : le modèle n'a plus de remise à appliquer.
 - **Lecture d'un côté, action de l'autre.** Les outils de lecture n'ont pas d'effet de bord. `creer_tache` agit : chez Brenor, il ne modifie pas l'ERP, il crée une demande pour une équipe humaine.
 
 Quand les outils se multiplient, trois techniques vont plus loin : des **exemples d'appel** dans la définition (quand le schéma ne suffit pas à montrer le bon usage), la **recherche d'outils** (le modèle ne charge que les définitions dont il a besoin, utile au-delà d'une dizaine d'outils), et l'**appel d'outils par code** (le modèle écrit un petit programme qui enchaîne les appels, et seuls les résultats utiles reviennent dans le contexte). On les retrouvera aux modules 09 et 12.
@@ -58,6 +59,8 @@ Le jeu d'évaluation contient 41 demandes de l'équipe de Brenor, de treize type
 | Réponse | Sa réponse finale contient-elle le bon prix, le bon stock, le bon statut ? |
 
 La consigne système (`lab/systeme.md`) et le code restent fixes : seules les descriptions changent d'une version à l'autre.
+
+Ce que la mise au point du cours a montré, avec un modèle local de 8 milliards de paramètres : les descriptions naïves obtenaient déjà 0,875 sur le jeu de test. Des noms clairs (`rechercher_catalogue`, `requete`, `agence`) portent l'essentiel, et le nom fait partie de l'interface au même titre que la description. Les erreurs restantes venaient d'ailleurs : une remise calculée de tête (corrigé en faisant calculer l'outil), une frontière floue entre deux services (corrigée par la description) et un appel d'outil au JSON invalide, que le serveur local a refusé avec une erreur 500. Ce dernier cas arrive en production : il se compte comme un échec, et le code ne doit pas tomber pour autant. Attends-toi donc à un écart modeste entre v1 et v2 avec un bon modèle, et plus marqué avec un modèle plus petit.
 
 ## Lab
 

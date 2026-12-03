@@ -32,6 +32,7 @@ AGENCES = {"LYO": 1, "GRE": 2, "STE": 3}
 class ArgsRechercheCatalogue(BaseModel):
     requete: str = Field(min_length=1)
     agence: Literal["LYO", "GRE", "STE"] | None = None
+    code_client: str | None = None
     limite: int = Field(5, ge=1, le=20)
 
 
@@ -133,6 +134,9 @@ class OutilsBrenor:
         - renvoie {"resultats": [...], "total": n}, au plus args.limite articles, chacun avec ref,
           designation, famille, prix_vente_ht, unite et stock ;
         - stock : un entier (stock de l'agence) si args.agence est fourni, sinon {"LYO": .., "GRE": .., "STE": ..} ;
+        - avec args.code_client : chaque article porte aussi prix_net_client_ht (prix catalogue moins la
+          remise du client, arrondi au centime) et la réponse un champ "client" {code_client, remise_pct} ;
+          client inconnu : {"resultats": [], "message": ...} ;
         - plus de résultats que la limite : un "message" qui donne le total et invite à préciser ;
         - aucun résultat : {"resultats": [], "message": ...} qui explique comment reformuler, sans exception.
         """

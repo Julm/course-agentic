@@ -78,6 +78,18 @@ def test_recherche_stock_par_agence(boite, cnx):
     assert set(d["resultats"][0]["stock"]) == {"LYO", "GRE", "STE"}
 
 
+def test_recherche_prix_net_client(boite, cnx):
+    ref, prix = cnx.execute("SELECT ref, prix_vente_ht FROM articles WHERE actif = 1 LIMIT 1 OFFSET 42").fetchone()
+    code, remise = cnx.execute("SELECT code, remise_pct FROM clients WHERE remise_pct > 0 LIMIT 1").fetchone()
+    _, d = appeler(boite, "rechercher_catalogue", requete=ref, code_client=code.lower())
+    assert d["resultats"][0]["prix_net_client_ht"] == round(prix * (1 - remise / 100), 2)
+    assert d["client"] == {"code_client": code, "remise_pct": remise}
+    _, d = appeler(boite, "rechercher_catalogue", requete=ref)
+    assert "prix_net_client_ht" not in d["resultats"][0], "sans client, pas de prix net"
+    r, d = appeler(boite, "rechercher_catalogue", requete=ref, code_client="C9999")
+    assert not r.erreur and d["resultats"] == [] and d["message"]
+
+
 # ---------------------------------------------------------------- executer
 
 def test_executer_outil_inconnu(boite):
