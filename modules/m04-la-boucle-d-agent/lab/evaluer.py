@@ -136,14 +136,20 @@ def main() -> None:
     ap.add_argument("--paralleles", type=int, default=4)
     ap.add_argument("--max-tours", type=int, default=10)
     ap.add_argument("--sans-verification", action="store_true", help="accepter la fin sans vérifier les tâches")
+    ap.add_argument("--cas", help="rejouer seulement ces cas, par exemple e0052,d01 (rapport à part)")
     args = ap.parse_args()
 
     systeme, defs, modele = charger_systeme(args.prompt), definitions(args.descriptions), depuis_env(args.fournisseur)
-    boucle_src = (ICI / "boucle.py").read_text(encoding="utf-8")
+    boucle_src = (ICI / "boucle.py").read_text(encoding="utf-8") + (ICI / "relais_v1.py").read_text(encoding="utf-8")
     empreinte = hashlib.sha256(systeme.encode() + json.dumps(defs, sort_keys=True).encode() + boucle_src.encode()
                                + f"{args.max_tours}|{args.sans_verification}".encode()).hexdigest()[:12]
     cas = {c["id"]: c for c in charger_cas()}
     choix = charger_cas(args.jeu)
+    if args.cas:
+        voulus = set(args.cas.split(","))
+        choix = [c for c in charger_cas() if c["id"] in voulus]
+        if not choix:
+            raise SystemExit(f"Aucun cas parmi : {args.cas}")
     DOSSIER.mkdir(parents=True, exist_ok=True)
     fichier_cache = DOSSIER / "cache.jsonl"
     cache = {}
@@ -178,11 +184,12 @@ def main() -> None:
             notes[ident].append(note)
     rap = rapport(dict(notes), cas)
     rap["contexte"] = {"prompt": args.prompt, "descriptions": args.descriptions, "empreinte": empreinte,
-                       "fournisseur": args.fournisseur, "modele": modele.modele, "jeu": args.jeu,
+                       "fournisseur": args.fournisseur, "modele": modele.modele, "jeu": "cas" if args.cas else args.jeu,
                        "nb_cas": len(choix), "essais": args.essais, "max_tours": args.max_tours,
                        "fin_verifiee": not args.sans_verification,
                        "date": datetime.now().isoformat(timespec="seconds")}
-    (DOSSIER / f"rapport-{args.jeu}.json").write_text(json.dumps(rap, ensure_ascii=False, indent=2), encoding="utf-8")
+    nom_rapport = "rapport-cas.json" if args.cas else f"rapport-{args.jeu}.json"
+    (DOSSIER / nom_rapport).write_text(json.dumps(rap, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\nRelais {args.prompt} ({empreinte}), {modele.modele}, jeu {args.jeu} : {len(choix)} cas × {args.essais}")
     afficher(rap, cas)
 

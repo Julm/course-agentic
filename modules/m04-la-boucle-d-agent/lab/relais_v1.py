@@ -29,6 +29,7 @@ PROMPTS = Path(__file__).with_name("prompts")
 RELANCE = ("Contrôle automatique : l'environnement n'a enregistré aucune tâche, l'outil creer_tache n'a pas été "
            "appelé. Si ce message demande l'intervention d'une équipe de Brenor, appelle creer_tache maintenant. "
            "Sinon, confirme en une phrase qu'aucune tâche n'est nécessaire, et pourquoi.")
+VIDE = "Contrôle automatique : ta réponse est vide. " + RELANCE.removeprefix("Contrôle automatique : ")
 
 
 def charger_systeme(nom: str) -> str:
@@ -53,16 +54,24 @@ def traiter(modele, consigne: str, systeme: str, descriptions: str = "v2", sur_e
             max_tours: int = 10, fin_verifiee: bool = True) -> tuple[Execution, list[dict]]:
     """Fait traiter une consigne par Relais. Renvoie l'exécution et les tâches créées.
 
-    fin_verifiee : quand Relais s'arrête sans avoir créé de tâche, le code le lui signale une fois
-    (RELANCE). Ce qu'il écrit (« j'ai créé la tâche… ») ne compte pas : seul l'état des tâches fait foi.
+    fin_verifiee : quand Relais s'arrête sans avoir créé de tâche, le code le lui signale (RELANCE).
+    Ce qu'il écrit (« j'ai créé la tâche… ») ne compte pas : seul l'état des tâches fait foi. S'il
+    confirme ensuite qu'il n'en faut pas, la fin est acceptée ; une réponse vide n'est pas une
+    confirmation (VIDE), elle est relancée aussi.
     """
     boite = OutilsBrenor(connecter())
 
     def verifier_fin(ex: Execution) -> str | None:
-        return None if boite.taches else RELANCE
+        if boite.taches:
+            return None
+        if not ex.reponse.strip():
+            return VIDE
+        deja_relance = any(e.relance for e in ex.etapes[:-1])
+        return None if deja_relance else RELANCE
 
     ex = boucle_agent(adaptateur(modele), consigne, definitions(descriptions), boite.executer, systeme=systeme,
-                      max_tours=max_tours, sur_etape=sur_etape, verifier_fin=verifier_fin if fin_verifiee else None)
+                      max_tours=max_tours, sur_etape=sur_etape, verifier_fin=verifier_fin if fin_verifiee else None,
+                      max_relances=2)
     return ex, boite.taches
 
 

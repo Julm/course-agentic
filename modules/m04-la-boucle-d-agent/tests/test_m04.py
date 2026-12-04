@@ -343,3 +343,22 @@ def test_relais_v1_scenario(monkeypatch):
     assert ex.arret == FIN and len(taches) == 1 and taches[0]["service"] == "adv"
     assert adapt.relances == [relais_v1.RELANCE]
     assert "C0266" in ex.etapes[0].resultats[0].contenu
+
+
+@pytest.mark.skipif(not Path("brenor/data/brenor.sqlite").exists(), reason="ERP non généré : uv run python -m brenor.erp.seed")
+def test_relais_v1_fin_verifiee(monkeypatch):
+    import relais_v1
+
+    def jouer(script):
+        adapt = FauxAdaptateur(script)
+        monkeypatch.setattr(relais_v1, "adaptateur", lambda modele: adapt)
+        ex, taches = relais_v1.traiter(None, relais_v1.consigne_demande("x"), "systeme", "v1")
+        return adapt, ex, taches
+
+    # une réponse vide n'est pas une confirmation : relancée, puis l'agent agit
+    adapt, ex, taches = jouer([rep(""), rep("", AppelOutil("1", "creer_tache", {"service": "adv", "resume": "Relancer."})),
+                               rep("Tâche T-0001 créée.")])
+    assert adapt.relances == [relais_v1.VIDE] and len(taches) == 1
+    # rien à faire : une relance, une confirmation, la fin est acceptée
+    adapt, ex, taches = jouer([rep("Rien à faire."), rep("Je confirme : aucune tâche, c'est une publicité.")])
+    assert adapt.relances == [relais_v1.RELANCE] and taches == [] and ex.arret == FIN and len(ex.etapes) == 2
