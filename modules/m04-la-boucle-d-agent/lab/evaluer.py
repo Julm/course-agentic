@@ -64,7 +64,7 @@ def noter(c: dict, ex: Execution, taches: list[dict]) -> dict:
     criteres = [note[k] for k in ("taches_ok", "priorite_ok", "client_ok", "identifiants_ok", "reponse_ok",
                                   "outils_ok", "fin_ok")]
     note["reussi"] = all(v is not False for v in criteres) and note["refs_trouvees"] == note["refs_attendues"]
-    note.update({"arret": ex.arret, "tours": len(ex.etapes), "tokens": ex.tokens_entree + ex.tokens_sortie,
+    note.update({"arret": ex.arret, "tours": len(ex.etapes), "relances": sum(bool(e.relance) for e in ex.etapes), "tokens": ex.tokens_entree + ex.tokens_sortie,
                  "latence_ms": round(ex.latence_ms), "erreur": ex.erreur,
                  "appels": [f"{a.nom}({json.dumps(a.arguments, ensure_ascii=False)})" for e in ex.etapes for a in e.appels],
                  "taches": taches, "reponse": ex.reponse[:400]})
@@ -91,6 +91,7 @@ def rapport(notes: dict[str, list[dict]], cas: dict[str, dict]) -> dict:
             "reussite": taux("reussi"),
             "reussite_pass_k": sum(all(n["reussi"] for n in e) for e in notes.values()) / len(notes),
             "tours_moyens": sum(n["tours"] for n in toutes) / len(toutes),
+            "relances_taux": sum(n.get("relances", 0) > 0 for n in toutes) / len(toutes),
             "tokens_moyens": sum(n["tokens"] for n in toutes) / len(toutes),
             "latence_moyenne_s": sum(n["latence_ms"] for n in toutes) / len(toutes) / 1000,
         },
@@ -134,12 +135,13 @@ def main() -> None:
     ap.add_argument("--essais", type=int, default=1)
     ap.add_argument("--paralleles", type=int, default=4)
     ap.add_argument("--max-tours", type=int, default=10)
+    ap.add_argument("--sans-verification", action="store_true", help="accepter la fin sans vérifier les tâches")
     args = ap.parse_args()
 
     systeme, defs, modele = charger_systeme(args.prompt), definitions(args.descriptions), depuis_env(args.fournisseur)
     boucle_src = (ICI / "boucle.py").read_text(encoding="utf-8")
     empreinte = hashlib.sha256(systeme.encode() + json.dumps(defs, sort_keys=True).encode() + boucle_src.encode()
-                               + str(args.max_tours).encode()).hexdigest()[:12]
+                               + f"{args.max_tours}|{args.sans_verification}".encode()).hexdigest()[:12]
     cas = {c["id"]: c for c in charger_cas()}
     choix = charger_cas(args.jeu)
     DOSSIER.mkdir(parents=True, exist_ok=True)
@@ -156,7 +158,8 @@ def main() -> None:
         cle = f"{empreinte}|{modele.modele}|{c['id']}|{hashlib.sha256(entree.encode()).hexdigest()[:8]}|{essai}"
         if cle in cache:
             return c["id"], cache[cle]
-        ex, taches = traiter(modele, entree, systeme, args.descriptions, max_tours=args.max_tours)
+        ex, taches = traiter(modele, entree, systeme, args.descriptions, max_tours=args.max_tours,
+                             fin_verifiee=not args.sans_verification)
         note = noter(c, ex, taches)
         if ex.erreur:  # panne d'API : comptée comme un échec, jamais mise en cache
             print(f"  {c['id']} : {ex.arret} ({ex.erreur[:120]})")
@@ -177,6 +180,7 @@ def main() -> None:
     rap["contexte"] = {"prompt": args.prompt, "descriptions": args.descriptions, "empreinte": empreinte,
                        "fournisseur": args.fournisseur, "modele": modele.modele, "jeu": args.jeu,
                        "nb_cas": len(choix), "essais": args.essais, "max_tours": args.max_tours,
+                       "fin_verifiee": not args.sans_verification,
                        "date": datetime.now().isoformat(timespec="seconds")}
     (DOSSIER / f"rapport-{args.jeu}.json").write_text(json.dumps(rap, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\nRelais {args.prompt} ({empreinte}), {modele.modele}, jeu {args.jeu} : {len(choix)} cas × {args.essais}")

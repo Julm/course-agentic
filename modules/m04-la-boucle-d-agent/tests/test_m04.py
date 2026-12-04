@@ -60,6 +60,10 @@ class FauxAdaptateur:
         if resultats:
             messages.append({"role": "outils", "resultats": [r.contenu for r in resultats]})
 
+    def relancer(self, messages, texte):
+        self.relances = getattr(self, "relances", []) + [texte]
+        messages.append({"role": "user", "content": texte})
+
 
 def rep(texte="", *appels, entree=100, sortie=10, invalides=None):
     return ReponseModele(texte, list(appels), invalides or {}, entree, sortie, 5.0)
@@ -147,6 +151,30 @@ def test_sur_etape_appelee_a_chaque_tour():
     vues = []
     boucle_agent(FauxAdaptateur([rep("", appel("a1")), rep("Fini.")]), "x", [], Executeur(), sur_etape=vues.append)
     assert [e.numero for e in vues] == [1, 2]
+
+
+def test_fin_refusee_puis_acceptee():
+    adapt = FauxAdaptateur([rep("J'ai créé la tâche."), rep("", appel("a1", "creer_tache")), rep("Tâche T-0001 créée.")])
+    executer = Executeur()
+
+    def faites():
+        return [a for a in executer.recus if a.nom == "creer_tache"]
+
+    def verifier_fin(ex):
+        return None if faites() else "Aucune tâche n'a été créée."
+
+    ex = boucle_agent(adapt, "x", [], executer, verifier_fin=verifier_fin)
+    assert ex.arret == FIN and ex.reponse == "Tâche T-0001 créée."
+    assert len(ex.etapes) == 3 and ex.etapes[0].relance == "Aucune tâche n'a été créée."
+    assert adapt.relances == ["Aucune tâche n'a été créée."], "le message part au modèle par adapt.relancer"
+    assert ex.etapes[2].relance is None
+
+
+def test_fin_refusee_au_plus_max_relances():
+    adapt = FauxAdaptateur([rep("Fini."), rep("Toujours fini."), rep("Encore.")])
+    ex = boucle_agent(adapt, "x", [], Executeur(), verifier_fin=lambda ex: "Non.", max_relances=1)
+    assert ex.arret == FIN and ex.reponse == "Toujours fini." and len(ex.etapes) == 2
+    assert len(adapt.script) == 1, "après max_relances, la fin est acceptée"
 
 
 # ---------------------------------------------------------------- TODO 2 : les garde-fous
@@ -306,10 +334,12 @@ def test_relais_v1_scenario(monkeypatch):
                                                  "code_client": "C0266"})),
         rep("Tâche T-0001 créée pour l'ADV."),
     ]
+    script.insert(2, rep("J'ai créé la tâche pour l'ADV."))   # annonce sans agir : la fin est refusée
     adapt = FauxAdaptateur(script)
     monkeypatch.setattr(relais_v1, "adaptateur", lambda modele: adapt)
     consigne = relais_v1.consigne_email(mail)
     assert "<email>" in consigne and "Date du jour" in consigne
     ex, taches = relais_v1.traiter(None, consigne, "systeme", "v1")
     assert ex.arret == FIN and len(taches) == 1 and taches[0]["service"] == "adv"
+    assert adapt.relances == [relais_v1.RELANCE]
     assert "C0266" in ex.etapes[0].resultats[0].contenu

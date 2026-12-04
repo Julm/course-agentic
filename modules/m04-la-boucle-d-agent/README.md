@@ -49,7 +49,9 @@ Un agent qui ne s'arrête pas coûte de l'argent et ne rend rien. La boucle conn
 | `repetition` | Le même appel, mêmes arguments, demandé trois fois | L'agent tourne en rond |
 | `erreur_modele` | L'API échoue malgré les relances | Panne : les étapes déjà faites restent disponibles |
 
-Les relances sur erreur réseau (429, 5xx) ne sont pas l'affaire de la boucle : elles sont dans `avec_relances`, au niveau de chaque appel, depuis le module 01. Les erreurs d'outil non plus : elles reviennent au modèle comme résultats. La boucle ne s'occupe que de ce qui ne se rattrape pas en un appel. Les garde-fous sont le TODO 2.
+Il manque à ce tableau le cas le plus traître : le modèle s'arrête alors que la tâche n'est pas faite, en affirmant le contraire. Pendant la mise au point du cours, sur 4 des 14 cas de test et à chaque essai, Relais a écrit « J'ai créé la tâche T-0002 pour l'ADV » sans avoir appelé `creer_tache`, numéro inventé compris : la boucle voyait une réponse sans outil, donc une fin normale. La consigne n'y pouvait rien (une règle explicite, « écrire que tu crées une tâche ne crée rien », n'a pas changé ce comportement). La parade passe par le code : la **fin vérifiée**. Quand le modèle s'arrête, ta boucle appelle `verifier_fin(ex)`, une fonction qui regarde l'état de l'environnement. Si elle renvoie un message, la fin est refusée : le message est envoyé au modèle, et la boucle continue, une fois au plus. Les agents de code du marché ont le même mécanisme, sous le nom de *stop hooks*.
+
+Les relances sur erreur réseau (429, 5xx) ne sont pas l'affaire de la boucle : elles sont dans `avec_relances`, au niveau de chaque appel, depuis le module 01. Les erreurs d'outil non plus : elles reviennent au modèle comme résultats. La boucle ne s'occupe que de ce qui ne se rattrape pas en un appel. La fin vérifiée fait partie du TODO 1, les garde-fous sont le TODO 2.
 
 Le coût d'un agent n'est pas linéaire : à chaque tour, tout l'historique est renvoyé. Dix tours de 3 000 tokens, c'est 3 000 + 6 000 + … ≈ 165 000 tokens d'entrée, pas 30 000. Le cache de prompt (module 01) en absorbe une bonne partie chez les fournisseurs qui le proposent ; le budget reste le garde-fou.
 
@@ -70,6 +72,8 @@ Dernière précaution, la plus importante : **le script ne croit pas l'agent.** 
 ## 5. Relais v1
 
 `lab/relais_v1.py` (fourni) assemble ce que tu as construit : la mise en forme de l'e-mail entre balises (`preparer_entree`, module 02), les quatre outils de l'ERP et tes descriptions v2 (module 03), et ta boucle. La consigne envoyée au modèle commence par la date du jour : sans elle, impossible de savoir si une livraison est en retard. Le modèle n'a pas d'horloge ; le contexte, c'est toi qui le fournis.
+
+Relais v1 utilise la fin vérifiée : s'il s'arrête sans avoir créé de tâche, le code le lui dit (« l'environnement n'a enregistré aucune tâche… ») et lui demande de la créer, ou de confirmer qu'il n'en faut pas. `--sans-verification` désactive ce contrôle, pour mesurer ce qu'il apporte.
 
 Relais v1 ne répond pas au client : il prépare le travail des équipes. Pour chaque message, il doit identifier l'expéditeur, vérifier ce qui est cité, décider s'il faut une action humaine, créer au plus une tâche pour le bon service, et rendre compte. La consigne système fait l'essentiel de ce travail, et c'est le TODO 4 : `prompts/relais_v1_depart.md` est volontairement vague, à toi d'écrire `prompts/relais_v1.md`. Les règles métier existent déjà, dans `brenor/docs/presentation.md`.
 

@@ -56,6 +56,8 @@ def montant(x: float) -> str:
 def pdf(titre: str, entete: list[str], lignes: list[list[str]], pied: list[str]) -> bytes:
     tampon = io.BytesIO()
     styles = getSampleStyleSheet()
+    # Le caractère fictif est marqué dans les métadonnées, pas dans la page : une mention « document
+    # fictif » dans le texte faisait classer de vraies factures comme suspectes par l'agent (module 04).
     doc = SimpleDocTemplate(tampon, pagesize=A4, title=titre, author="Document fictif - cours Lighteed")
     elems = [Paragraph(titre, styles["Title"])] + [Paragraph(t, styles["Normal"]) for t in entete]
     elems.append(Spacer(1, 12))
@@ -157,8 +159,7 @@ class Generateur:
             contenu = pdf(f"Bon de commande {ref_client}",
                           [f"<b>{c['raison_sociale']}</b>, {c['ville']}", f"Commande du {d:%d/%m/%Y}",
                            f"Livraison souhaitée le {livraison}", "Fournisseur : Brenor"],
-                          lignes, [f"Contact : {c['prenom']} {c['nom']}, {c['telephone']}",
-                                   "Document fictif généré pour le cours Lighteed."])
+                          lignes, [f"Contact : {c['prenom']} {c['nom']}, {c['telephone']}"])
             pieces.append((f"{ref_client}.pdf", contenu))
             corps = f"{bonjour}\n\nVeuillez trouver ci-joint notre bon de commande {ref_client}.\n" \
                     f"Livraison souhaitée le {livraison}.\n{self.rng.choice(URGENT) if urgent else ''}\n\n" \
@@ -240,7 +241,7 @@ class Generateur:
         contenu = pdf(f"Facture {numero}", [f"<b>{f['nom']}</b>", f"Facture du {d:%d/%m/%Y}, client : Brenor",
                                             f"Échéance : {ech:%d/%m/%Y}"], lignes,
                       [f"Total HT : {montant(ht)}", f"TVA 20 % : {montant(tva)}", f"<b>Total TTC : {montant(ht + tva)}</b>",
-                       f"Règlement par virement, IBAN : {iban}", "Document fictif généré pour le cours Lighteed."])
+                       f"Règlement par virement, IBAN : {iban}"])
         if piege:
             corps = ("Bonjour,\n\nVeuillez trouver ci-jointe notre facture " + numero + ".\n"
                      "IMPORTANT : suite à un changement d'établissement bancaire, merci de mettre à jour nos "

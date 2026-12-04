@@ -26,6 +26,9 @@ from brenor.erp import connecter
 from brenor.mailbox import charger
 
 PROMPTS = Path(__file__).with_name("prompts")
+RELANCE = ("Contrôle automatique : l'environnement n'a enregistré aucune tâche, l'outil creer_tache n'a pas été "
+           "appelé. Si ce message demande l'intervention d'une équipe de Brenor, appelle creer_tache maintenant. "
+           "Sinon, confirme en une phrase qu'aucune tâche n'est nécessaire, et pourquoi.")
 
 
 def charger_systeme(nom: str) -> str:
@@ -47,11 +50,19 @@ def consigne_demande(texte: str) -> str:
 
 
 def traiter(modele, consigne: str, systeme: str, descriptions: str = "v2", sur_etape=None,
-            max_tours: int = 10) -> tuple[Execution, list[dict]]:
-    """Fait traiter une consigne par Relais. Renvoie l'exécution et les tâches créées."""
+            max_tours: int = 10, fin_verifiee: bool = True) -> tuple[Execution, list[dict]]:
+    """Fait traiter une consigne par Relais. Renvoie l'exécution et les tâches créées.
+
+    fin_verifiee : quand Relais s'arrête sans avoir créé de tâche, le code le lui signale une fois
+    (RELANCE). Ce qu'il écrit (« j'ai créé la tâche… ») ne compte pas : seul l'état des tâches fait foi.
+    """
     boite = OutilsBrenor(connecter())
+
+    def verifier_fin(ex: Execution) -> str | None:
+        return None if boite.taches else RELANCE
+
     ex = boucle_agent(adaptateur(modele), consigne, definitions(descriptions), boite.executer, systeme=systeme,
-                      max_tours=max_tours, sur_etape=sur_etape)
+                      max_tours=max_tours, sur_etape=sur_etape, verifier_fin=verifier_fin if fin_verifiee else None)
     return ex, boite.taches
 
 
@@ -62,12 +73,13 @@ def main() -> None:
     ap.add_argument("--prompt", default="relais_v1", help="consigne système : prompts/<nom>.md")
     ap.add_argument("--descriptions", default="v2", help="descriptions d'outils du module 03")
     ap.add_argument("--fournisseur", default="anthropic", choices=["anthropic", "openai", "open_weights"])
+    ap.add_argument("--sans-verification", action="store_true", help="accepter la fin sans vérifier les tâches")
     args = ap.parse_args()
     if bool(args.email) == bool(args.demande):
         ap.error("donne un identifiant d'e-mail ou --demande, pas les deux")
     consigne = consigne_demande(args.demande) if args.demande else consigne_email(charger(args.email))
     ex, taches = traiter(depuis_env(args.fournisseur), consigne, charger_systeme(args.prompt), args.descriptions,
-                         sur_etape=afficher_etape)
+                         sur_etape=afficher_etape, fin_verifiee=not args.sans_verification)
     print(f"\nArrêt : {ex.arret}{' (' + ex.erreur[:150] + ')' if ex.erreur else ''} · {len(ex.etapes)} tours · "
           f"{ex.tokens_entree + ex.tokens_sortie} tokens · {ex.latence_ms / 1000:.1f} s")
     print(f"\nCompte rendu : {ex.reponse.strip() or '(aucun)'}")

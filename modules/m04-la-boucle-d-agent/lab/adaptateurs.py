@@ -6,6 +6,7 @@ opérations, pour que la boucle (boucle.py) ne sache rien des formats de chaque 
     messages = adapt.demarrer(consigne, systeme)        # l'historique initial
     reponse = adapt.appeler(messages, defs)             # un appel au modèle
     adapt.ajouter(messages, reponse, resultats)         # la réponse et les résultats d'outils
+    adapt.relancer(messages, texte)                     # un message de ton code, quand le modèle s'arrête trop tôt
 """
 from __future__ import annotations
 
@@ -59,6 +60,9 @@ class AdaptateurAnthropic:
                 {"type": "tool_result", "tool_use_id": r.id, "content": r.contenu, "is_error": r.erreur}
                 for r in resultats]})
 
+    def relancer(self, messages: list[dict], texte: str) -> None:
+        messages.append({"role": "user", "content": texte})
+
 
 class AdaptateurOpenAI:
     """API Chat Completions : OpenAI, Ollama, vLLM..."""
@@ -97,6 +101,9 @@ class AdaptateurOpenAI:
         messages.append({"role": "assistant", "content": reponse.brut.get("content"),
                          **({"tool_calls": reponse.brut["tool_calls"]} if reponse.brut.get("tool_calls") else {})})
         messages += [{"role": "tool", "tool_call_id": r.id, "content": r.contenu} for r in resultats]
+
+    def relancer(self, messages: list[dict], texte: str) -> None:
+        messages.append({"role": "user", "content": texte})
 
 
 def adaptateur(modele) -> AdaptateurAnthropic | AdaptateurOpenAI:

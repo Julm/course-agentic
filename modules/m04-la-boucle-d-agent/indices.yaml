@@ -16,7 +16,9 @@ todos:
           ex.erreur = str(e), return ex.
         - Une Etape par tour, avec les tokens et la latence de r ; cumule-les dans ex.
         - Pas d'appel (r.appels vide) : adapt.ajouter(messages, r, []), l'étape dans ex.etapes,
-          ex.reponse = r.texte, sur_etape si fourni, return ex.
+          ex.reponse = r.texte. Puis la fin vérifiée : si verifier_fin est fourni et qu'il reste
+          des relances, etape.relance = verifier_fin(ex). sur_etape si fourni. Relance non vide :
+          compte-la, adapt.relancer(messages, etape.relance), et continue la boucle. Sinon FIN.
         - Sinon, pour chaque appel : s'il est dans r.invalides, un ResultatOutil(appel.id,
           r.invalides[appel.id], erreur=True) sans exécuter ; sinon executer(appel). Compte
           signature(appel) dans vus.
@@ -25,6 +27,7 @@ todos:
         messages = adapt.demarrer(consigne, systeme)
         ex = Execution(reponse="", arret=FIN, transcript=messages)
         vus: dict[str, int] = {}
+        relances = 0
         for numero in range(1, max_tours + 1):
             try:
                 r = adapt.appeler(messages, defs)
@@ -34,7 +37,16 @@ todos:
             etape = Etape(numero, r.texte, list(r.appels), [], r.tokens_entree, r.tokens_sortie, r.latence_ms)
             ...                                   # cumuls dans ex
             if not r.appels:
-                ...                               # ajouter, étape, réponse, sur_etape, return
+                ...                               # ajouter, étape, réponse
+                if verifier_fin and relances < max_relances:
+                    etape.relance = verifier_fin(ex)
+                ...                               # sur_etape
+                if etape.relance:
+                    relances += 1
+                    adapt.relancer(messages, etape.relance)
+                    continue
+                ex.arret = FIN
+                return ex
             for appel in r.appels:
                 ...                               # invalide ou executer, puis vus
             adapt.ajouter(messages, r, etape.resultats)
@@ -114,6 +126,9 @@ todos:
         - vérifier ce qui est cité (commande) avant d'agir, et n'agir que si la condition posée
           par une demande est remplie ;
         - décider : une tâche au plus, le bon service, ou aucune tâche (et pour quels messages) ;
+          rappelle que Relais ne répond jamais lui-même : un e-mail d'un client appelle une tâche
+          même quand tout est en ordre, alors qu'une demande interne conditionnelle peut n'en
+          appeler aucune ;
         - remplir la tâche : code client, toutes les références, les numéros tels qu'écrits ;
         - la priorité selon la règle écrite, pas selon l'impression ;
         - terminer par un compte rendu, sans appeler d'outil ;

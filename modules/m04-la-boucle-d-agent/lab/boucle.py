@@ -36,6 +36,7 @@ class Etape:
     tokens_entree: int = 0
     tokens_sortie: int = 0
     latence_ms: float = 0.0
+    relance: str | None = None   # le message de verifier_fin, si la fin a été refusée
 
 
 @dataclass
@@ -57,11 +58,12 @@ def signature(appel: AppelOutil) -> str:
 
 def boucle_agent(adapt, consigne: str, defs: list[dict], executer: Callable[[AppelOutil], ResultatOutil],
                  systeme: str | None = None, max_tours: int = 12, budget_tokens: int = 80_000,
-                 max_repetitions: int = 3, sur_etape: Callable[[Etape], None] | None = None) -> Execution:
+                 max_repetitions: int = 3, sur_etape: Callable[[Etape], None] | None = None,
+                 verifier_fin: Callable[[Execution], str | None] | None = None, max_relances: int = 1) -> Execution:
     """Fait travailler le modèle jusqu'à ce qu'il réponde sans demander d'outil, ou qu'un garde-fou l'arrête.
 
     À chaque tour : un appel au modèle ; s'il ne demande aucun outil, c'est fini (arrêt FIN, sa
-    réponse est le texte) ; sinon on exécute chaque appel demandé (un appel illisible devient un
+    réponse est le texte), sauf si verifier_fin refuse cette fin ; sinon on exécute chaque appel demandé (un appel illisible devient un
     résultat en erreur, sans exécution), on ajoute la réponse et les résultats à l'historique, et
     on recommence.
 
@@ -69,12 +71,18 @@ def boucle_agent(adapt, consigne: str, defs: list[dict], executer: Callable[[App
     BUDGET) ; vus compte chaque signature d'appel demandée depuis le début. Après max_tours
     appels au modèle sans fin, l'arrêt est MAX_TOURS. Une ErreurAPI arrête la boucle avec
     ERREUR_MODELE (et le message dans erreur).
+
+    Fin vérifiée : quand le modèle s'arrête, verifier_fin(ex) peut renvoyer un message (« aucune
+    tâche n'a été créée… ») au lieu de None. La fin est alors refusée : le message est noté dans
+    etape.relance, envoyé au modèle par adapt.relancer, et la boucle continue. Au plus
+    max_relances fois par exécution ; au-delà, la fin est acceptée.
     Dans tous les cas, l'Execution contient toutes les étapes et le transcript complet.
     """
     # TODO 1 : la boucle. Dans l'ordre :
     #   - messages = adapt.demarrer(...), puis une Execution dont le transcript est cette liste ;
     #   - pour chaque tour : adapt.appeler, une Etape, les cumuls (tokens, latence) ;
-    #   - pas d'appel d'outil : ajoute la réponse à l'historique, c'est la fin (FIN) ;
+    #   - pas d'appel d'outil : ajoute la réponse à l'historique ; c'est la fin (FIN), sauf si
+    #     verifier_fin la refuse (voir la docstring : relance, puis on continue) ;
     #   - sinon : exécute chaque appel (sauf les illisibles, voir reponse.invalides), compte les
     #     signatures dans vus, ajoute réponse et résultats à l'historique, appelle sur_etape ;
     #   - puis garde_fou (TODO 2) ; après max_tours tours sans fin : MAX_TOURS.
@@ -101,3 +109,5 @@ def afficher_etape(etape: Etape) -> None:
         args = json.dumps(appel.arguments, ensure_ascii=False)
         print(f"  → {appel.nom}({args[:150]})")
         print(f"    {'ERREUR ' if res.erreur else ''}{res.contenu[:200]}")
+    if etape.relance:
+        print(f"  ↺ fin refusée : {etape.relance[:200]}")
