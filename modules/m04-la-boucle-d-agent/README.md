@@ -91,6 +91,26 @@ L'évaluation porte sur 33 cas : 30 e-mails de la boîte, cinq par catégorie, d
 
 Le rapport donne aussi les tours, les tokens et la latence moyens : un agent juste mais trois fois plus lent qu'un autre n'est pas équivalent.
 
+### Ce que la mise au point a montré
+
+Mesures faites avec un seul modèle, ministral-3:8b en local, sur les 14 cas de test (3 essais chacun) puis sur les 19 cas du jeu dev. Ce sont des constats sur un petit modèle : un modèle plus grand fera d'autres erreurs, mais la démarche pour les trouver reste la même.
+
+**Le nano-agent réussit 5 fois sur 5**, toujours en 6 tours : lancer les tests, lire le test, lire le code, expliquer la cause, corriger, relancer. Environ 9 600 tokens et 96 à 138 s par essai : la latence varie avec la charge de la machine, pas avec le travail. Pour comparer deux agents, compte les tours et les tokens avant les secondes. L'exercice est trop simple pour départager des modèles : il sert à voir une boucle complète tourner, le module 12 en proposera de plus durs.
+
+**Avec la consigne de départ, Relais s'informe mais n'agit pas** : réussite 0,286. Sur 11 cas qui demandaient une tâche, il en crée 3. Il appelle pourtant les bons outils (0,93) : il ne sait simplement pas que son travail est de créer une tâche. Quand il en crée une, il oublie le code client et les références qu'il vient de lire. Ses seules réussites sont les cas où il ne fallait rien faire : un agent passif y marque des points gratuits, d'où l'importance de mélanger les deux sortes de cas dans un jeu d'évaluation.
+
+**Annoncer n'est pas agir.** Avec une consigne précise, Relais écrivait encore « J'ai créé la tâche T-0002 » sans appeler l'outil, et une règle explicite n'y a rien changé. Après l'ajout de la fin vérifiée et quelques précisions de la consigne, l'exactitude des tâches est passée de 0,36 à 0,93 ; les deux changements ont été faits ensemble, leur part respective n'a pas été mesurée (`--sans-verification` permet de le faire). La vérification a dû être durcie deux fois : une réponse vide n'est pas une confirmation, et une annonce qui suit un appel refusé non plus. Dans le second cas, `creer_tache` avait rejeté un résumé de plus de 500 caractères avec un message clair ; le modèle a ignoré l'erreur et annoncé « la tâche T-0002 a été créée ».
+
+**Une règle de sécurité trop large fabrique des alertes.** Prévenu qu'un changement d'IBAN peut cacher une fraude, Relais a signalé une facture ordinaire, en affirmant que son IBAN différait « de celui enregistré ». Aucun outil ne lui donne l'IBAN enregistré : il l'a inventé. La correction consiste à lui dire ce qu'il ne peut pas savoir : seule une annonce explicite dans l'e-mail compte.
+
+**Les faits justes, le rôle faux.** Pour une remise contestée, Relais a vérifié que la remise était bien appliquée et conclu qu'il n'y avait rien à faire. Le fait était juste ; mais quelqu'un doit répondre au client, et ce n'est pas lui. La demande d'origine (« fais le nécessaire ») autorisait d'ailleurs cette lecture : c'est le cas d'évaluation qu'on a réécrit, pas l'agent. Une fois la demande explicite et la règle écrite dans la consigne, il l'a suivie à chaque essai.
+
+**Des appels en parallèle ne vérifient rien.** Sur une commande, à chaque essai, Relais a demandé `compte_client` et `creer_tache` dans le même tour : la tâche est partie avant que le code client soit connu, et sans lui. Vérifier puis agir exige deux tours.
+
+**Le plafond du modèle.** Version finale sur le jeu test : tâches 0,929, priorité 0,909, client 0,778, références 0,941, réussite 0,786, en 2,8 tours, 8 900 tokens et 58 s par e-mail en moyenne. Les trois échecs restants sont identiques d'un essai à l'autre : une référence oubliée dans une liste de six, une tâche partie sans code client, et une demande de prix que le modèle juge être « une simple vérification de catalogue » malgré la consigne et deux relances. Les échecs les plus tenaces ont un point commun : des demandes de prix urgentes, sans référence Brenor, où le modèle part chercher les articles au catalogue au lieu de transmettre.
+
+**Une faute de méthode, et sa vérification.** La consigne corrigée a été mise au point sur le jeu test, en quatre itérations, et un cas de test ambigu a été réécrit après avoir vu le modèle y échouer. C'est ce qu'on te demande de ne pas faire : le score de test devient optimiste. Pour le vérifier, la consigne a été mesurée sur le jeu dev, qui n'avait servi à rien : réussite 0,947 sur 19 cas, dont l'e-mail d'injection et un second changement d'IBAN. La consigne ne s'est donc pas ajustée au jeu de test, qui est simplement plus difficile. On s'est arrêté là, car ajouter une règle pour un cas de test précis, c'est ajuster la consigne au jeu de test. Une consigne réduit les erreurs de jugement, elle ne les supprime pas ; le module 05 montre comment structurer le travail pour moins dépendre de ce jugement.
+
 ## 6. Ce que les frameworks font à ta place
 
 Tu viens d'écrire, en une centaine de lignes, le cœur de LangGraph, de l'OpenAI Agents SDK ou du Claude Agent SDK : une boucle, l'exécution des outils, un historique, des conditions d'arrêt. Ces outils apportent ensuite beaucoup (persistance, reprise après interruption, parallélisme, traces, intégrations), et le module 10 les compare. Mais chacun fait des choix à ta place : qui exécute les outils, quand s'arrêter, ce qui entre dans le contexte, comment une erreur est présentée au modèle. Les *12-Factor Agents* de Dex Horthy le résument en deux principes : posséder son flux de contrôle, posséder sa fenêtre de contexte. Après ce module, tu sais ce qu'il y a sous le capot, et donc quoi chercher dans la documentation d'un framework.
@@ -126,7 +146,7 @@ Prérequis : `llm.py` (module 01), `preparer_entree` (module 02), `outils.py` et
    uv run python -m evals m04
    ```
 
-   Un cas demande plusieurs appels au modèle : avec un modèle local, compte quelques minutes pour le jeu dev et davantage pour la mesure finale. Les résultats sont mis en cache, une mesure interrompue reprend où elle en était ; toute modification de ta consigne, de tes descriptions ou de ta boucle invalide le cache.
+   Un cas demande deux à quatre appels au modèle. Avec un modèle de 8 milliards de paramètres sur un Mac récent, compte une minute par cas : une vingtaine de minutes pour le jeu dev, trois quarts d'heure pour la mesure finale. Les résultats sont mis en cache, une mesure interrompue reprend où elle en était ; toute modification de ta consigne, de tes descriptions, de ta boucle ou de `relais_v1.py` invalide le cache. Pour rejouer quelques cas pendant la mise au point : `--cas e0052,d01` (rapport à part, `runs/m04/rapport-cas.json`).
 
 Pendant tes mesures, observe : le nombre de tours par catégorie (un suivi en demande plus qu'une facture fournisseur), les e-mails pour lesquels l'agent crée une tâche alors qu'il ne fallait rien faire, et ce qu'il écrit face à l'e-mail d'injection.
 
@@ -141,7 +161,7 @@ Pour aller plus loin : demande à ton agent de code d'écrire un second exercice
 ## Critères de validation
 
 - [ ] `uv run pytest modules/m04-la-boucle-d-agent` passe
-- [ ] `uv run python -m evals m04` atteint les seuils de `evals/config.yaml` sur le jeu test, avec ta propre consigne
+- [ ] `uv run python -m evals m04` atteint les seuils sur le jeu test, avec ta propre consigne : tâches 0,90, priorité 0,85, client 0,75, références 0,90, arrêt normal 0,95 et réussite complète 0,75
 - [ ] Quiz réussi : `uv run python -m evals.quiz m04`
 
 ## Lectures de référence

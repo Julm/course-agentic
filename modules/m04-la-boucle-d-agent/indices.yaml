@@ -124,7 +124,8 @@ todos:
         Une bonne consigne d'agent décrit une méthode plus qu'un rôle :
         - identifier l'expéditeur (compte_client avec son adresse exacte) avant toute décision ;
         - vérifier ce qui est cité (commande) avant d'agir, et n'agir que si la condition posée
-          par une demande est remplie ;
+          par une demande est remplie ; creer_tache ne part qu'après avoir lu les résultats des
+          vérifications, jamais dans le même tour (des appels parallèles ne vérifient rien) ;
         - décider : une tâche au plus, le bon service, ou aucune tâche (et pour quels messages) ;
           rappelle que Relais ne répond jamais lui-même : un e-mail d'un client appelle une tâche
           même quand tout est en ordre, alors qu'une demande interne conditionnelle peut n'en

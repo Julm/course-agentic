@@ -30,6 +30,8 @@ RELANCE = ("Contrôle automatique : l'environnement n'a enregistré aucune tâch
            "appelé. Si ce message demande l'intervention d'une équipe de Brenor, appelle creer_tache maintenant. "
            "Sinon, confirme en une phrase qu'aucune tâche n'est nécessaire, et pourquoi.")
 VIDE = "Contrôle automatique : ta réponse est vide. " + RELANCE.removeprefix("Contrôle automatique : ")
+REFUS = ("Contrôle automatique : aucune tâche n'existe. Ton appel à creer_tache a été refusé : {erreur} "
+         "Corrige l'appel et recommence.")
 
 
 def charger_systeme(nom: str) -> str:
@@ -57,7 +59,8 @@ def traiter(modele, consigne: str, systeme: str, descriptions: str = "v2", sur_e
     fin_verifiee : quand Relais s'arrête sans avoir créé de tâche, le code le lui signale (RELANCE).
     Ce qu'il écrit (« j'ai créé la tâche… ») ne compte pas : seul l'état des tâches fait foi. S'il
     confirme ensuite qu'il n'en faut pas, la fin est acceptée ; une réponse vide n'est pas une
-    confirmation (VIDE), elle est relancée aussi.
+    confirmation (VIDE), elle est relancée aussi, comme une fin qui suit un appel à creer_tache
+    refusé (REFUS) : le modèle annonce alors souvent une tâche que l'outil n'a pas créée.
     """
     boite = OutilsBrenor(connecter())
 
@@ -66,6 +69,9 @@ def traiter(modele, consigne: str, systeme: str, descriptions: str = "v2", sur_e
             return None
         if not ex.reponse.strip():
             return VIDE
+        refus = [r.contenu for e in ex.etapes for a, r in zip(e.appels, e.resultats) if a.nom == "creer_tache" and r.erreur]
+        if refus:
+            return REFUS.format(erreur=refus[-1])
         deja_relance = any(e.relance for e in ex.etapes[:-1])
         return None if deja_relance else RELANCE
 

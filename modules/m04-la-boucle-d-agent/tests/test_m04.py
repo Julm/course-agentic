@@ -359,6 +359,14 @@ def test_relais_v1_fin_verifiee(monkeypatch):
     adapt, ex, taches = jouer([rep(""), rep("", AppelOutil("1", "creer_tache", {"service": "adv", "resume": "Relancer."})),
                                rep("Tâche T-0001 créée.")])
     assert adapt.relances == [relais_v1.VIDE] and len(taches) == 1
+    # un appel refusé suivi d'une annonce : relancé avec l'erreur de l'outil, même après une première relance
+    long = {"service": "commercial", "resume": "x" * 600}
+    adapt, ex, taches = jouer([rep("Je regarde."), rep("", AppelOutil("1", "creer_tache", long)),
+                               rep("La tâche T-0001 a été créée."),
+                               rep("", AppelOutil("2", "creer_tache", {"service": "commercial", "resume": "Devis."})),
+                               rep("Tâche T-0001 créée.")])
+    assert adapt.relances[0] == relais_v1.RELANCE and adapt.relances[1].startswith("Contrôle automatique : aucune tâche")
+    assert "resume" in adapt.relances[1] and len(taches) == 1
     # rien à faire : une relance, une confirmation, la fin est acceptée
     adapt, ex, taches = jouer([rep("Rien à faire."), rep("Je confirme : aucune tâche, c'est une publicité.")])
     assert adapt.relances == [relais_v1.RELANCE] and taches == [] and ex.arret == FIN and len(ex.etapes) == 2

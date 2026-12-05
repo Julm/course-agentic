@@ -190,7 +190,8 @@ def main() -> None:
                        "date": datetime.now().isoformat(timespec="seconds")}
     nom_rapport = "rapport-cas.json" if args.cas else f"rapport-{args.jeu}.json"
     (DOSSIER / nom_rapport).write_text(json.dumps(rap, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"\nRelais {args.prompt} ({empreinte}), {modele.modele}, jeu {args.jeu} : {len(choix)} cas × {args.essais}")
+    print(f"\nRelais {args.prompt} ({empreinte}), {modele.modele}, {'cas choisis' if args.cas else 'jeu ' + args.jeu} : "
+          f"{len(choix)} cas × {args.essais}")
     afficher(rap, cas)
 
 
