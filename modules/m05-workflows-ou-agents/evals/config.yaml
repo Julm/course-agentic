@@ -1,3 +1,10 @@
 module: m05
-seuil: null  # à définir à la rédaction du lab
-cas: cases.jsonl
+rapport: runs/m05/rapport-routeur-test.json
+jeu: test
+# Seuils provisoires, à calibrer sur les mesures avec ministral-3:8b en local (14 cas de test × 3 essais).
+seuils:
+  taches_exactitude: 0.90
+  priorite_exactitude: 0.85
+  client_exactitude: 0.85
+  references_rappel: 0.90
+  reussite: 0.80

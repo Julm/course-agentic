@@ -1,0 +1,75 @@
+module: m05
+todos:
+  - todo: 1
+    titre: traiter_chaine
+    fichier: lab/chaine.py
+    indices:
+      - |
+        Pas de boucle, pas de décision laissée au modèle : six étapes, écrites l'une après
+        l'autre, avec un return anticipé quand il n'y a rien à faire. Le modèle n'intervient que
+        deux fois, par des fonctions déjà écrites : trier (module 02) et rediger_resume.
+      - |
+        - tri = tri or trier(modele, mail, gabarit_tri) ; res = ResultatChaine(tri).
+        - service = SERVICES.get(tri.categorie) ; None : return res.
+        - Sauf facture fournisseur : noter "compte_client" dans res.outils, puis
+          res.client = identifier(boite, mail["de"]).
+        - Suivi ou réclamation avec tri.numero_commande : noter "commande", puis
+          res.commande = verifier_commande(boite, tri.numero_commande).
+        - Résumé : les numéros non vides parmi numero_commande, ref_client, numero_facture,
+          joints par « ; », puis « : » et le texte de rediger_resume ; coupé à LIMITE_RESUME.
+        - creer_tache par boite.executer(AppelOutil("chaine", "creer_tache", arguments)) ;
+          resultat.erreur : RuntimeError. Sinon res.tache = boite.taches[-1].
+      - |
+        tri = tri or trier(modele, mail, gabarit_tri)
+        res = ResultatChaine(tri)
+        service = SERVICES.get(tri.categorie)
+        if service is None:
+            return res
+        if tri.categorie != "facture_fournisseur":
+            res.outils.append("compte_client")
+            res.client = identifier(boite, mail["de"])
+        ...                                       # commande, si suivi ou réclamation
+        texte = rediger_resume(modele, mail, tri, service, res.client, res.commande)
+        numeros = " ; ".join(n for n in (tri.numero_commande, tri.ref_client, tri.numero_facture) if n)
+        res.resume = (f"{numeros} : {texte}" if numeros else texte)[:LIMITE_RESUME]
+        arguments = {"service": service, "resume": res.resume,
+                     "priorite": "haute" if tri.urgence == "haute" else "normale",
+                     "code_client": res.client["code_client"] if res.client else None,
+                     "references": [r.ref for r in tri.references]}
+        res.outils.append("creer_tache")
+        ...                                       # executer, erreur, res.tache
+        return res
+  - todo: 2
+    titre: choisir
+    fichier: lab/routeur.py
+    indices:
+      - |
+        Commence par regarder où la chaîne échoue, puis où l'agent échoue (comparer.py, liste des
+        cas en échec). Le routeur doit envoyer chaque sorte de message là où il réussit le mieux,
+        au meilleur coût.
+      - |
+        Une entrée dit d'où elle vient (entree["type"] : « email » ou « demande ») et contient
+        l'e-mail (entree["mail"] : expéditeur, destinataire, objet, corps). Une règle sur ces
+        champs ne coûte rien. Une règle qui demande un appel au modèle coûte un appel de plus par
+        message, et peut se tromper : mesure-la avant de la garder.
+      - |
+        Une règle simple et défendable : les e-mails externes suivent un traitement qui se décrit
+        d'avance (la chaîne) ; les demandes des collaborateurs posent des conditions (l'agent).
+            return "agent" if entree["type"] == "demande" else "chaine"
+        À toi de vérifier par la mesure qu'elle est la bonne, et de chercher mieux.
+  - todo: 3
+    titre: l'ADR
+    fichier: notes/m05-adr.md
+    indices:
+      - |
+        Une ADR ne raconte pas ce que tu as fait : elle prend une décision et la justifie. Un
+        lecteur pressé doit trouver la décision en une phrase et les trois chiffres qui la portent.
+      - |
+        Mets les deux jeux dans le tableau. Si la chaîne gagne nettement sur le jeu test mais
+        beaucoup moins sur le jeu dev, dis pourquoi (section 6 du cours). Chiffre aussi le coût :
+        appels au modèle, tokens et secondes par message, puis par mois pour 2 000 e-mails.
+      - |
+        Les sections les plus utiles sont souvent les dernières : ce qui n'a pas été mesuré (un
+        seul modèle ? peu de demandes internes ?) et ce qui ferait changer la décision (un modèle
+        plus grand rendrait-il l'agent assez fiable ? un nouveau type de demande casserait-il la
+        chaîne ?).
