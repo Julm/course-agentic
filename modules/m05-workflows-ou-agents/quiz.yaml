@@ -1,2 +1,38 @@
 module: m05
-questions: []  # 6 à 8 questions, à rédiger
+questions:
+  - question: "Qu'est-ce qui distingue un workflow d'un agent ?"
+    choix: ["Le nombre d'appels au modèle", "Qui décide du chemin : le code dans un workflow, le modèle dans un agent", "L'usage d'outils", "La taille du modèle"]
+    reponse: 1
+    explication: "Un workflow peut appeler le modèle et des outils ; c'est le code qui enchaîne les étapes."
+  - question: "Chez Brenor, un devis va toujours au service commercial. Où cette règle doit-elle vivre ?"
+    choix: ["Dans la consigne de l'agent", "Dans le code : une règle écrite, exécutée par du code, ne se trompe pas", "Dans la description de l'outil creer_tache", "Nulle part, le modèle le devinera"]
+    reponse: 1
+    explication: "Ce qui se décrit d'avance s'écrit en code ; on ne confie au modèle que ce qui demande du jugement."
+  - question: "Dans quel cas un agent se justifie-t-il plutôt qu'une chaîne ?"
+    choix: ["Toujours, il est plus intelligent", "Quand le nombre et l'ordre des étapes dépendent de ce qu'on découvre en route", "Quand on veut réduire le coût", "Quand le volume est élevé"]
+    reponse: 1
+    explication: "« Vérifie ; si…, sinon… » : le chemin n'est connu qu'après la vérification."
+  - question: "Quel est le principal avantage d'un routeur fondé sur la provenance du message plutôt que sur un classement par le modèle ?"
+    choix: ["Il est plus intelligent", "Il ne coûte rien et ne se trompe pas sur ce qu'il regarde", "Il gère plus de catégories", "Il n'en a aucun"]
+    reponse: 1
+    explication: "Un classement par le modèle coûte un appel et une erreur de routage se paie deux fois."
+  - question: "La chaîne obtient 0,95 sur le jeu test, mais son prompt de tri a été mis au point sur 11 des 12 e-mails de ce jeu. Que faire ?"
+    choix: ["Rien, le chiffre est bon", "Comparer aussi sur des cas que le tri n'a pas vus, et le signaler dans l'ADR", "Supprimer le jeu test", "Rejeter la chaîne"]
+    reponse: 1
+    explication: "Un composant réutilisé hérite de l'histoire de son évaluation : son score sur ses propres cas de mise au point est optimiste."
+  - question: "Deux architectures ont la même réussite moyenne, mais l'une a un pass^3 nettement plus bas. Qu'est-ce que ça veut dire ?"
+    choix: ["Rien", "Elle réussit certains cas une fois sur deux ou trois : elle est moins fiable", "Elle est plus rapide", "Elle coûte moins cher"]
+    reponse: 1
+    explication: "La variance compte autant que la moyenne : un client veut le même bon résultat à chaque fois."
+  - question: "Pourquoi la chaîne coupe-t-elle elle-même le résumé à 500 caractères ?"
+    choix: ["Par esthétique", "Pour garantir par le code une contrainte que l'agent ne respectait que s'il y pensait", "Parce que le modèle ne sait pas écrire long", "Pour réduire la latence"]
+    reponse: 1
+    explication: "Au module 04, un résumé trop long a fait refuser une tâche, et le modèle a annoncé une tâche inexistante."
+  - question: "Quel motif consiste à faire évaluer une production par un second appel, qui renvoie ses critiques jusqu'à satisfaction ?"
+    choix: ["Le routage", "Le chaînage", "L'évaluateur-optimiseur", "La parallélisation"]
+    reponse: 2
+    explication: "Un appel produit, un autre évalue ; la boucle s'arrête quand l'évaluateur est satisfait ou après n tours."
+  - question: "Qu'est-ce qu'une bonne ADR doit contenir, en plus de la décision ?"
+    choix: ["Le code complet", "Les mesures, les conséquences, ce qui n'a pas été mesuré et les conditions de révision", "L'historique des commits", "Une présentation de l'équipe"]
+    reponse: 1
+    explication: "Une décision d'architecture se relit, se conteste et se revoit : il faut savoir sur quoi elle repose."
