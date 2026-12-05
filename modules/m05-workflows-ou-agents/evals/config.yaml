@@ -1,10 +1,14 @@
 module: m05
 rapport: runs/m05/rapport-routeur-test.json
 jeu: test
-# Seuils provisoires, à calibrer sur les mesures avec ministral-3:8b en local (14 cas de test × 3 essais).
+# Calibrés le 5 déc. 2026 avec ministral-3:8b en local, routeur du corrigé (demandes internes → agent,
+# e-mails → chaîne). Jeu test (14 cas × 3) : tâches 1,0, priorité 0,909, client 1,0, références 1,0,
+# réussite 0,929 ; jeu dev (19 cas × 1) : réussite 0,947. Le tri a été mis au point (module 02) sur
+# 11 des 12 e-mails de test : les seuils gardent une marge pour un prompt de tri différent.
 seuils:
   taches_exactitude: 0.90
   priorite_exactitude: 0.85
-  client_exactitude: 0.85
+  client_exactitude: 0.90
   references_rappel: 0.90
-  reussite: 0.80
+  arret_fin_taux: 0.95
+  reussite: 0.85
