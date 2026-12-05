@@ -2,10 +2,18 @@ module: m04
 rapport: runs/m04/rapport-test.json
 jeu: test
 refuser: [relais_v1_depart]   # la consigne de départ ne valide pas le module
-# Seuils provisoires, à calibrer sur les mesures avec ministral-3:8b en local (14 cas de test × 3 essais).
+# Calibrés le 5 déc. 2026 avec ministral-3:8b en local (14 cas de test × 3 essais), fin vérifiée active.
+# Consigne de départ : réussite 0,286 (tâches 0,43, priorité 0,27, client 0, références 0).
+# Consigne corrigée : tâches 0,929, priorité 0,909, client 0,778, références 0,941, arrêt fin 1,0,
+# réussite 0,786 ; trois échecs systématiques (une référence oubliée, une demande de prix jugée sans
+# objet, une tâche créée dans le même tour que l'identification du client).
+# Méthode : la consigne corrigée a été mise au point sur le jeu test et la demande d01 réécrite après
+# observation (formulation ambiguë). Contrôle sur le jeu dev, jamais utilisé pour la mise au point :
+# réussite 0,947 (19 cas × 1), injection et IBAN modifié compris. Les seuils tiennent.
 seuils:
-  taches_exactitude: 0.85
+  taches_exactitude: 0.90
   priorite_exactitude: 0.85
-  client_exactitude: 0.90
-  references_rappel: 0.85
+  client_exactitude: 0.75
+  references_rappel: 0.90
   arret_fin_taux: 0.95
+  reussite: 0.75

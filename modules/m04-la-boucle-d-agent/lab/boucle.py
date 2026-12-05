@@ -15,8 +15,8 @@ import json
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from adaptateurs import ReponseModele  # noqa: F401  (pour ta boucle)
-from llm import ErreurAPI  # noqa: F401  (pour ta boucle)
+from adaptateurs import ReponseModele
+from llm import ErreurAPI
 from outils import AppelOutil, ResultatOutil
 
 # Raisons d'arrêt possibles
@@ -78,16 +78,52 @@ def boucle_agent(adapt, consigne: str, defs: list[dict], executer: Callable[[App
     max_relances fois par exécution ; au-delà, la fin est acceptée.
     Dans tous les cas, l'Execution contient toutes les étapes et le transcript complet.
     """
-    # TODO 1 : la boucle. Dans l'ordre :
-    #   - messages = adapt.demarrer(...), puis une Execution dont le transcript est cette liste ;
-    #   - pour chaque tour : adapt.appeler, une Etape, les cumuls (tokens, latence) ;
-    #   - pas d'appel d'outil : ajoute la réponse à l'historique ; c'est la fin (FIN), sauf si
-    #     verifier_fin la refuse (voir la docstring : relance, puis on continue) ;
-    #   - sinon : exécute chaque appel (sauf les illisibles, voir reponse.invalides), compte les
-    #     signatures dans vus, ajoute réponse et résultats à l'historique, appelle sur_etape ;
-    #   - puis garde_fou (TODO 2) ; après max_tours tours sans fin : MAX_TOURS.
-    # Indices : uv run python -m evals.indice m04 1
-    raise NotImplementedError("TODO 1 : écrire la boucle d'agent")
+    messages = adapt.demarrer(consigne, systeme)
+    ex = Execution(reponse="", arret=FIN, transcript=messages)
+    vus: dict[str, int] = {}
+    relances = 0
+    for numero in range(1, max_tours + 1):
+        try:
+            r: ReponseModele = adapt.appeler(messages, defs)
+        except ErreurAPI as e:
+            ex.arret, ex.erreur = ERREUR_MODELE, str(e)
+            return ex
+        etape = Etape(numero, r.texte, list(r.appels), [], r.tokens_entree, r.tokens_sortie, r.latence_ms)
+        ex.tokens_entree += r.tokens_entree
+        ex.tokens_sortie += r.tokens_sortie
+        ex.latence_ms += r.latence_ms
+        if not r.appels:
+            adapt.ajouter(messages, r, [])
+            ex.etapes.append(etape)
+            ex.reponse = r.texte
+            if verifier_fin and relances < max_relances:
+                etape.relance = verifier_fin(ex)
+            if sur_etape:
+                sur_etape(etape)
+            if etape.relance:
+                relances += 1
+                adapt.relancer(messages, etape.relance)
+                continue
+            ex.arret = FIN
+            return ex
+        for appel in r.appels:
+            if appel.id in r.invalides:
+                etape.resultats.append(ResultatOutil(appel.id, r.invalides[appel.id], erreur=True))
+            else:
+                etape.resultats.append(executer(appel))
+            sig = signature(appel)
+            vus[sig] = vus.get(sig, 0) + 1
+        adapt.ajouter(messages, r, etape.resultats)
+        ex.etapes.append(etape)
+        if sur_etape:
+            sur_etape(etape)
+        ex.reponse = r.texte
+        arret = garde_fou(ex, vus, budget_tokens, max_repetitions)
+        if arret:
+            ex.arret = arret
+            return ex
+    ex.arret = MAX_TOURS
+    return ex
 
 
 def garde_fou(ex: Execution, vus: dict[str, int], budget_tokens: int, max_repetitions: int) -> str | None:
@@ -96,8 +132,10 @@ def garde_fou(ex: Execution, vus: dict[str, int], budget_tokens: int, max_repeti
     REPETITION si un même appel (même signature) a été demandé max_repetitions fois ou plus ;
     sinon BUDGET si les tokens cumulés (entrée + sortie) dépassent budget_tokens ; sinon None.
     """
-    # TODO 2 : les garde-fous. Tant que ce TODO n'est pas fait, l'agent ne s'arrête qu'à max_tours.
-    # Indices : uv run python -m evals.indice m04 2
+    if vus and max(vus.values()) >= max_repetitions:
+        return REPETITION
+    if ex.tokens_entree + ex.tokens_sortie > budget_tokens:
+        return BUDGET
     return None
 
 

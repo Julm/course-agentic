@@ -7,8 +7,8 @@ minimale, pas un bac à sable : le module 12 traite l'isolation sérieusement.
 from __future__ import annotations
 
 import json
-import os  # noqa: F401  (pour executer_commande)
-import subprocess  # noqa: F401  (pour executer_commande)
+import os
+import subprocess
 from pathlib import Path
 
 from outils import AppelOutil, ResultatOutil
@@ -78,9 +78,12 @@ class OutilsCode:
         Refuse (ValueError) les chemins absolus et tout chemin qui sort de la racine, que ce soit
         par « .. » ou par un lien symbolique.
         """
-        # TODO 3a : résous le chemin et vérifie qu'il reste dans self.racine.
-        # Indices : uv run python -m evals.indice m04 3
-        raise NotImplementedError("TODO 3 : chemin_sur")
+        if Path(chemin).is_absolute():
+            raise ValueError(f"Chemin absolu refusé : {chemin}. Donne un chemin relatif à la racine du projet.")
+        cible = (self.racine / chemin).resolve()
+        if cible != self.racine and self.racine not in cible.parents:
+            raise ValueError(f"Chemin hors du projet refusé : {chemin}.")
+        return cible
 
     def lister_fichiers(self, args: ArgsLister) -> dict:
         dossier = self.chemin_sur(args.dossier)
@@ -109,9 +112,15 @@ class OutilsCode:
         LIMITE_SORTIE derniers caractères (la fin d'une sortie de tests est la plus utile). Délai dépassé :
         {"code_retour": None, "sortie": message qui le dit}.
         """
-        # TODO 3b : subprocess.run dans la racine, avec délai ; stdout + stderr ; la fin si c'est long.
-        # Indices : uv run python -m evals.indice m04 3
-        raise NotImplementedError("TODO 3 : executer_commande")
+        try:
+            p = subprocess.run(args.commande, check=False, shell=True, cwd=self.racine, capture_output=True, text=True,
+                               timeout=args.delai_s, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
+        except subprocess.TimeoutExpired:
+            return {"code_retour": None, "sortie": f"Délai de {args.delai_s} s dépassé : commande interrompue."}
+        sortie = (p.stdout or "") + (p.stderr or "")
+        if len(sortie) > LIMITE_SORTIE:
+            sortie = "[… début tronqué]\n" + sortie[-LIMITE_SORTIE:]
+        return {"code_retour": p.returncode, "sortie": sortie}
 
     def executer(self, appel: AppelOutil) -> ResultatOutil:
         """Même contrat qu'au module 03 : jamais d'exception, une erreur lisible par le modèle."""
