@@ -1,2 +1,42 @@
 module: m06
-questions: []  # 6 à 8 questions, à rédiger
+questions:
+  - question: "Pourquoi parle-t-on de « budget d'attention » plutôt que de taille de fenêtre ?"
+    choix: ["Parce que les fenêtres sont petites", "Parce qu'un modèle exploite moins bien l'information à mesure que le contexte s'allonge, bien avant la limite", "Parce que les tokens coûtent cher", "C'est la même chose"]
+    reponse: 1
+    explication: "La dégradation sur contexte long commence bien avant la limite : chaque token ajouté dilue l'attention."
+  - question: "Dans un long fil d'e-mails, pourquoi la valeur la plus répétée est-elle souvent fausse ?"
+    choix: ["Les modèles comptent mal", "Les citations recopient les anciennes valeurs à chaque réponse, alors que la valeur à jour n'apparaît qu'à la fin", "Les clients se trompent", "Elle est toujours juste"]
+    reponse: 1
+    explication: "Une quantité signalée au début est citée dix fois ; la quantité recomptée, deux fois."
+  - question: "Que faut-il faire avant de résumer un contexte trop long ?"
+    choix: ["Changer de modèle", "Réduire par du code tout ce qui se retire sans perte : citations, mentions légales, réponses automatiques", "Couper au hasard", "Demander au modèle de tout lire"]
+    reponse: 1
+    explication: "Le nettoyage par du code est gratuit, sûr et souvent suffisant : un fil de 29 000 tokens tombe à 6 600."
+  - question: "Ollama reçoit un prompt plus long que son contexte configuré. Que se passe-t-il, le plus souvent ?"
+    choix: ["Une erreur claire", "Le prompt est tronqué sans erreur : une partie disparaît et le modèle répond quand même", "Le contexte s'agrandit seul", "La réponse est vide"]
+    reponse: 1
+    explication: "Une troncature silencieuse : il faut mesurer les tokens envoyés et ne jamais dépasser le contexte."
+  - question: "Quel est le risque principal de la compaction par notes ?"
+    choix: ["Elle coûte trop cher", "Ce que la fiche n'a pas gardé est perdu pour la suite : on ne peut pas le retrouver", "Elle est trop lente", "Elle ne marche qu'avec Anthropic"]
+    reponse: 1
+    explication: "Compacter, c'est choisir ce qu'on oublie : la structure de la fiche décide de ce qui survit."
+  - question: "Qu'est-ce que la récupération juste-à-temps ?"
+    choix: ["Précharger tout le dossier", "Donner à l'agent des outils pour aller chercher l'information quand il en a besoin, au lieu de tout mettre dans le contexte", "Mettre en cache les réponses", "Résumer à l'avance"]
+    reponse: 1
+    explication: "L'agent voit un sommaire, puis ne lit que ce qui sert : c'est la divulgation progressive."
+  - question: "Pourquoi effacer les anciens résultats d'outils du transcript d'un agent ?"
+    choix: ["Pour cacher des erreurs", "Ils ont servi ; les garder fait grossir chaque appel suivant, alors que l'agent peut relancer l'outil si besoin", "Les API l'exigent", "Pour accélérer les outils"]
+    reponse: 1
+    explication: "Le coût d'un agent croît avec l'historique renvoyé à chaque tour ; un résultat déjà exploité peut céder sa place."
+  - question: "Pourquoi garder un préfixe stable (consigne, définitions d'outils) en tête du contexte ?"
+    choix: ["Par lisibilité", "Pour profiter du cache de prompt : un préfixe identique d'un appel à l'autre est facturé moins cher et traité plus vite", "Parce que le modèle lit à l'envers", "Ce n'est pas utile"]
+    reponse: 1
+    explication: "Le cache porte sur le début du prompt : tout ce qui change doit venir après ce qui ne change pas."
+  - question: "Un appel d'outil a échoué au tour 3. Faut-il retirer cette erreur du contexte avant le tour 4 ?"
+    choix: ["Oui, pour ne pas perturber le modèle", "Non : une erreur visible évite que le modèle refasse la même tentative", "Seulement avec Anthropic", "Peu importe"]
+    reponse: 1
+    explication: "Garder les erreurs visibles est l'une des leçons de Manus : le modèle apprend de ses échecs dans le contexte."
+  - question: "Ton gestionnaire choisit le fil nettoyé pour les fils courts et la compaction pour les longs. Comment le justifier ?"
+    choix: ["Par intuition", "Par la mesure : exactitude et coût par longueur de fil, sous la contrainte du budget", "Parce que c'est plus élégant", "Parce que le cours le dit"]
+    reponse: 1
+    explication: "comparer.py donne l'exactitude par longueur : on choisit la meilleure stratégie parmi celles qui tiennent dans le budget."

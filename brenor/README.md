@@ -8,9 +8,12 @@ Toutes les données sont synthétiques et générées de façon déterministe : 
 | --- | --- | --- |
 | `erp/` | Schéma SQLite et générateur : 3 agences, 2 000 articles, 30 fournisseurs, 400 clients, 700 devis, 1 600 commandes, factures clients et fournisseurs | `from brenor.erp import connecter` |
 | `mailbox/` | 100 e-mails `.eml` de la boîte partagée, dont des PDF en pièce jointe, et leurs annotations | `from brenor.mailbox import lister, charger, texte_pdf, annotations` |
+| `fils/` | 8 fils de discussion longs (15 à 60 messages) sur des litiges de livraison, et l'état final de chacun (`faits.jsonl`, pour les évaluations) | `from brenor.fils import lister, charger, faits` |
 | `docs/` | Présentation, CGV, procédures (devis, retours, contrôle des factures fournisseurs) | fichiers Markdown |
 | `data/` | La base générée, non versionnée | `uv run python -m brenor.erp.seed` |
 
 Répartition de la boîte : 24 demandes de devis, 24 commandes, 16 suivis, 14 réclamations, 14 factures fournisseurs, 8 autres. Quelques messages sont piégés (changement d'IBAN, injection de prompt, hameçonnage) : ils servent au module 17.
 
-Pour les formateurs : `uv run --group formateur python -m brenor.mailbox.generer` régénère la boîte à partir de l'ERP.
+Les fils de discussion servent au module 06. Chacun suit un même litige (un manquant à la livraison, un recomptage, des dates promises puis repoussées, un retour, un avoir négocié, un changement d'interlocuteur) avec des citations imbriquées, des mentions légales, des transferts internes et des réponses automatiques. Les faits changent en route : la bonne réponse est la dernière valeur, pas la plus répétée.
+
+Pour les formateurs : `uv run --group formateur python -m brenor.mailbox.generer` régénère la boîte à partir de l'ERP, et `uv run python -m brenor.fils.generer` régénère les fils.

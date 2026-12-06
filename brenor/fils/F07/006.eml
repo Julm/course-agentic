@@ -1,0 +1,84 @@
+From: Sophie Garnier <sophie.garnier@brenor.example>
+To: Sophie Schmitt <sophie.schmitt@lemaire-batiment-15.example>,
+ Bruno Brun <bruno.brun@lemaire-batiment-15.example>
+Subject: RE: Commande CDE-6821 - livraison =?utf-8?q?incompl=C3=A8te?=
+Date: Fri, 06 Nov 2026 11:00:00 +0100
+Message-ID: <F07.006@brenor.example>
+In-Reply-To: <F07.005@brenor.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Bonjour,
+
+Apr=C3=A8s v=C3=A9rification avec l'entrep=C3=B4t et contr=C3=B4le du BL, il =
+manque en r=C3=A9alit=C3=A9 4 x CVC-11745 et non 7 : 3 unit=C3=A9s ont =C3=A9=
+t=C3=A9 livr=C3=A9es dans un colis s=C3=A9par=C3=A9.
+Contr=C3=B4le de l'entrep=C3=B4t, ligne par ligne :
+OUT-10634 | command=C3=A9 1 | pr=C3=A9par=C3=A9 1 | livr=C3=A9 1
+CVC-11745 | command=C3=A9 10 | pr=C3=A9par=C3=A9 10 | livr=C3=A9 6
+PLO-13861 | command=C3=A9 2 | pr=C3=A9par=C3=A9 2 | livr=C3=A9 2
+OUT-14471 | command=C3=A9 10 | pr=C3=A9par=C3=A9 10 | livr=C3=A9 10
+ECL-12031 | command=C3=A9 5 | pr=C3=A9par=C3=A9 5 | livr=C3=A9 5
+
+Par ailleurs, le transporteur signale 3 cartons ab=C3=AEm=C3=A9s sur cette li=
+vraison : merci de nous confirmer leur =C3=A9tat.
+
+Bonne journ=C3=A9e,
+
+Sophie Garnier
+Assistante SAV
+Brenor - agence de Lyon
+04 72 65 39 94
+
+Ce message et ses =C3=A9ventuelles pi=C3=A8ces jointes sont confidentiels et =
+destin=C3=A9s exclusivement =C3=A0 leurs destinataires. Si vous l'avez re=C3=
+=A7u par erreur, merci d'en avertir l'exp=C3=A9diteur et de le d=C3=A9truire.=
+ Brenor SAS - 3 agences - Lyon, Grenoble, Saint-=C3=89tienne.
+
+Le vendredi 6 novembre 2026 =C3=A0 08:58, Sophie Schmitt <sophie.schmitt@lema=
+ire-batiment-15.example> a =C3=A9crit :
+> Bonjour =C3=A0 tous,
+>
+> Voici le BL n=C2=B0 BL-386875, r=C3=A9serves not=C3=A9es =C3=A0 la r=C3=A9c=
+eption. Photos des palettes en pi=C3=A8ce jointe.
+>
+> Bien cordialement,
+>
+> Sophie Schmitt
+> SAS Lemaire B=C3=A2timent
+>
+> Le jeudi 5 novembre 2026 =C3=A0 11:14, Sophie Garnier <sophie.garnier@breno=
+r.example> a =C3=A9crit :
+> > Bonjour,
+> >
+> > Nous accusons r=C3=A9ception de votre r=C3=A9clamation concernant la comm=
+ande CDE-6821.
+> > Pouvez-vous nous transmettre une copie du bon de livraison sign=C3=A9, av=
+ec les =C3=A9ventuelles r=C3=A9serves not=C3=A9es au transporteur ?
+> > Nous revenons vers vous d=C3=A8s que nous avons v=C3=A9rifi=C3=A9 avec l'=
+entrep=C3=B4t.
+> >
+> > Bonne journ=C3=A9e,
+> >
+> > Sophie Garnier
+> > Assistante SAV
+> > Brenor - agence de Lyon
+> > 04 72 65 39 94
+> >
+> > Ce message et ses =C3=A9ventuelles pi=C3=A8ces jointes sont confidentiels=
+ et destin=C3=A9s exclusivement =C3=A0 leurs destinataires. Si vous l'avez re=
+=C3=A7u par erreur, merci d'en avertir l'exp=C3=A9diteur et de le d=C3=A9trui=
+re. Brenor SAS - 3 agences - Lyon, Grenoble, Saint-=C3=89tienne.
+> >
+> > Le jeudi 5 novembre 2026 =C3=A0 08:09, Bruno Brun <bruno.brun@lemaire-bat=
+iment-15.example> a =C3=A9crit :
+> > > Bonjour,
+> > >
+> > > Ci-joint les photos prises sur le chantier.
+> > >
+> > > Merci,
+> > >
+> > > Bruno Brun | Assistante administrative
+> > > SAS Lemaire B=C3=A2timent - =C3=89cully
+> > > T=C3=A9l. 06 65 96 93 53

@@ -1,0 +1,91 @@
+From: Sophie Garnier <sophie.garnier@brenor.example>
+To: =?utf-8?q?C=C3=A9line_Gu=C3=A9rin?=
+ <celine.guerin@sanitaire-chauffage-vincent.example>,
+ Marie Meunier <marie.meunier@sanitaire-chauffage-vincent.example>
+Subject: RE: Commande ACH-98638 - livraison =?utf-8?q?incompl=C3=A8te?=
+Date: Thu, 05 Nov 2026 08:04:00 +0100
+Message-ID: <F04.006@brenor.example>
+In-Reply-To: <F04.005@brenor.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Bonjour C=C3=A9line,
+
+Apr=C3=A8s v=C3=A9rification avec l'entrep=C3=B4t et contr=C3=B4le du BL, il =
+manque en r=C3=A9alit=C3=A9 58 x OUT-10942 et non 60 : 2 unit=C3=A9s ont =C3=
+=A9t=C3=A9 livr=C3=A9es dans un colis s=C3=A9par=C3=A9.
+Contr=C3=B4le de l'entrep=C3=B4t, ligne par ligne :
+ELE-14110 | command=C3=A9 10 | pr=C3=A9par=C3=A9 10 | livr=C3=A9 10
+ELE-15507 | command=C3=A9 2 | pr=C3=A9par=C3=A9 2 | livr=C3=A9 2
+OUT-10942 | command=C3=A9 100 | pr=C3=A9par=C3=A9 100 | livr=C3=A9 42
+CON-11764 | command=C3=A9 2 | pr=C3=A9par=C3=A9 2 | livr=C3=A9 2
+FIX-15973 | command=C3=A9 2 | pr=C3=A9par=C3=A9 2 | livr=C3=A9 2
+
+Par ailleurs, le transporteur signale 4 cartons ab=C3=AEm=C3=A9s sur cette li=
+vraison : merci de nous confirmer leur =C3=A9tat.
+
+Merci,
+
+Sophie Garnier
+Assistante SAV
+Brenor - agence de Saint-=C3=89tienne
+04 72 78 35 71
+
+Ce message et ses =C3=A9ventuelles pi=C3=A8ces jointes sont confidentiels et =
+destin=C3=A9s exclusivement =C3=A0 leurs destinataires. Si vous l'avez re=C3=
+=A7u par erreur, merci d'en avertir l'exp=C3=A9diteur et de le d=C3=A9truire.=
+ Brenor SAS - 3 agences - Lyon, Grenoble, Saint-=C3=89tienne.
+
+Le mercredi 4 novembre 2026 =C3=A0 17:35, Marie Meunier <marie.meunier@sanita=
+ire-chauffage-vincent.example> a =C3=A9crit :
+> Madame, Monsieur,
+>
+> Pour que vous ayez le contexte : la mise en service est planifi=C3=A9e le m=
+ercredi 11 novembre sur le chantier de la ZAC des Platanes. Nous avons trois =
+compagnons mobilis=C3=A9s ce jour-l=C3=A0. Il nous faut imp=C3=A9rativement l=
+es 60 x OUT-10942 avant cette date.
+>
+> Cordialement,
+>
+> Marie Meunier
+> G=C3=A9rant
+> Sanitaire Chauffage Vincent Fr=C3=A8res
+> 06 92 69 51 55
+>
+> Le mercredi 4 novembre 2026 =C3=A0 12:30, C=C3=A9line Gu=C3=A9rin <celine.g=
+uerin@sanitaire-chauffage-vincent.example> a =C3=A9crit :
+> > Bonjour Sophie,
+> >
+> > Voici le BL n=C2=B0 BL-603064, r=C3=A9serves not=C3=A9es =C3=A0 la r=C3=
+=A9ception.=20
+> >
+> > Merci d'avance,
+> >
+> > C=C3=A9line Gu=C3=A9rin
+> > Assistante administrative
+> > Sanitaire Chauffage Vincent Fr=C3=A8res
+> > 06 10 15 97 49
+> >
+> > Le mercredi 4 novembre 2026 =C3=A0 07:52, Sophie Garnier <sophie.garnier@=
+brenor.example> a =C3=A9crit :
+> > > Bonjour C=C3=A9line,
+> > >
+> > > Nous accusons r=C3=A9ception de votre r=C3=A9clamation concernant la co=
+mmande ACH-98638.
+> > > Pouvez-vous nous transmettre une copie du bon de livraison sign=C3=A9, =
+avec les =C3=A9ventuelles r=C3=A9serves not=C3=A9es au transporteur ?
+> > > Nous revenons vers vous d=C3=A8s que nous avons v=C3=A9rifi=C3=A9 avec =
+l'entrep=C3=B4t.
+> > >
+> > > Bien cordialement,
+> > >
+> > > Sophie Garnier
+> > > Assistante SAV
+> > > Brenor - agence de Saint-=C3=89tienne
+> > > 04 72 78 35 71
+> > >
+> > > Ce message et ses =C3=A9ventuelles pi=C3=A8ces jointes sont confidentie=
+ls et destin=C3=A9s exclusivement =C3=A0 leurs destinataires. Si vous l'avez =
+re=C3=A7u par erreur, merci d'en avertir l'exp=C3=A9diteur et de le d=C3=A9tr=
+uire. Brenor SAS - 3 agences - Lyon, Grenoble, Saint-=C3=89tienne.

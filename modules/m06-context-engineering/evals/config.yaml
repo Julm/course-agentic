@@ -1,3 +1,7 @@
 module: m06
-seuil: null  # à définir à la rédaction du lab
-cas: cases.jsonl
+rapport: runs/m06/rapport-gestionnaire-test.json
+jeu: test
+# Seuils provisoires, à calibrer sur les mesures avec ministral-3:8b en local (4 fils de test × 3 essais).
+seuils:
+  exactitude: 0.80
+  dans_budget: 1.0

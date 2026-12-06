@@ -34,6 +34,6 @@ class ModeleCompte:
         self.tokens_entree += r.tokens_entree + r.tokens_cache_lus
         self.tokens_sortie += r.tokens_sortie
         self.latence_ms += r.latence_ms
-        self.journal.append({"tokens_entree": r.tokens_entree, "tokens_sortie": r.tokens_sortie,
+        self.journal.append({"tokens_entree": r.tokens_entree + r.tokens_cache_lus, "tokens_sortie": r.tokens_sortie,
                              "latence_ms": round(r.latence_ms)})
         return r

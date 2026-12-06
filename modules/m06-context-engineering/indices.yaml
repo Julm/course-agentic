@@ -1,0 +1,71 @@
+module: m06
+todos:
+  - todo: 1
+    titre: nettoyer et garder
+    fichier: lab/fil.py
+    indices:
+      - |
+        Ouvre un message brut d'un fil long (brenor/fils/F04/033.eml) et repère ce qui n'apporte
+        rien de nouveau : la citation des messages précédents, déjà présents dans le fil ; la
+        mention légale ; « Envoyé depuis mon mobile ». Tout se reconnaît à une ligne précise.
+      - |
+        - Parcours les lignes une par une ; à la première ligne d'attribution (ATTRIBUTION.match
+          sur la ligne nettoyée de ses blancs) ou à la ligne TRANSFERT, arrête-toi : tout le reste
+          est recopié.
+        - Saute les lignes qui commencent par « > » (après les blancs), celles qui commencent par
+          MENTION et la ligne « Envoyé depuis mon mobile ».
+        - Recolle avec "\n", remplace trois sauts de ligne ou plus par deux (re.sub), puis strip().
+        - garder : un message avec auto à True est une réponse automatique.
+      - |
+        lignes = []
+        for ligne in corps.splitlines():
+            if ATTRIBUTION.match(ligne.strip()) or ligne.strip() == TRANSFERT:
+                break
+            if ligne.lstrip().startswith(">") or ligne.startswith(MENTION) or ...:
+                continue
+            lignes.append(ligne.rstrip())
+        return re.sub(r"\n{3,}", "\n\n", "\n".join(lignes)).strip()
+  - todo: 2
+    titre: compacter, et ta fiche
+    fichier: lab/strategies.py et lab/prompts/notes_v1.md
+    indices:
+      - |
+        La boucle est courte : nettoyer le fil, le découper en blocs, et pour chaque bloc,
+        notes = mettre_a_jour(modele, gabarit, notes, bloc). Le vrai travail est la fiche :
+        mesure d'abord notes_depart (--notes notes_depart) et lis les réponses fausses. Ce que la
+        fiche n'a pas gardé, la réponse finale ne peut pas le retrouver.
+      - |
+        Une bonne fiche de dossier est structurée et se réécrit en entier à chaque bloc :
+        - des rubriques fixes (commande, quantités, dates promises, envois, retours, geste
+          commercial, interlocuteurs, points ouverts), pour que rien ne se perde d'un bloc à l'autre ;
+        - les valeurs qui changent gardent leur historique, la dernière marquée comme actuelle ;
+        - les valeurs qui ne doivent jamais changer (ce qui a été signalé au départ) le disent ;
+        - numéros et montants recopiés à l'identique, et une limite de longueur : la fiche
+          remplace le fil, elle doit rester courte.
+      - |
+        utiles = fil_nettoye(messages)
+        notes = ""
+        for debut in range(0, len(utiles), taille_bloc):
+            notes = mettre_a_jour(modele, gabarit, notes, utiles[debut:debut + taille_bloc])
+        return notes
+        Puis compare tes fiches sur le jeu dev, une règle à la fois ; la variable --bloc compte
+        aussi : moins de blocs, c'est moins d'occasions d'oublier, mais des appels plus gros.
+  - todo: 3
+    titre: le gestionnaire
+    fichier: lab/gestionnaire.py
+    indices:
+      - |
+        Commence par comparer.py sur le jeu dev, avec toutes les stratégies. Pour chaque longueur
+        de fil, laquelle répond le mieux, et laquelle tient dans le budget ? Le gestionnaire choisit
+        la meilleure parmi celles qui respectent le budget.
+      - |
+        Une règle simple : estimer la taille du fil nettoyé (estimer_tokens, plus le coût de la
+        consigne) ; s'il tient dans BUDGET, un seul appel sur le fil nettoyé ne perd rien ; sinon,
+        compacter, ou laisser l'agent lire à la demande, selon tes mesures. Vérifie ton estimation :
+        le rapport donne les tokens réellement comptés par appel (max_entree_appel).
+      - |
+        if estimer_tokens(en_texte(fil_nettoye(messages))) + CONSIGNE <= BUDGET:
+            return par_nettoye(modele, messages)
+        return par_notes(modele, messages, charger_prompt("notes_v1"), taille_bloc=12)
+        Ce n'est qu'un point de départ : si l'agent à la demande fait mieux sur les fils longs, et
+        tient dans le budget, il a sa place ici.

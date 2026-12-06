@@ -1,0 +1,103 @@
+From: Sophie Garnier <sophie.garnier@brenor.example>
+To: Sandrine Boyer <sandrine.boyer@roux-construction.example>,
+ Karim Gauthier <karim.gauthier@roux-construction.example>
+Subject: RE: Commande BC-58837 - livraison =?utf-8?q?incompl=C3=A8te?=
+Date: Thu, 05 Nov 2026 09:57:00 +0100
+Message-ID: <F05.004@brenor.example>
+In-Reply-To: <F05.003@brenor.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Bonjour =C3=A0 tous,
+
+Apr=C3=A8s v=C3=A9rification avec l'entrep=C3=B4t et contr=C3=B4le du BL, il =
+manque en r=C3=A9alit=C3=A9 18 x OUT-15028 et non 20 : 2 unit=C3=A9s ont =C3=
+=A9t=C3=A9 livr=C3=A9es dans un colis s=C3=A9par=C3=A9.
+Contr=C3=B4le de l'entrep=C3=B4t, ligne par ligne :
+PLO-14545 | command=C3=A9 2 | pr=C3=A9par=C3=A9 2 | livr=C3=A9 2
+CON-12493 | command=C3=A9 20 | pr=C3=A9par=C3=A9 20 | livr=C3=A9 20
+OUT-15881 | command=C3=A9 10 | pr=C3=A9par=C3=A9 10 | livr=C3=A9 10
+OUT-15028 | command=C3=A9 50 | pr=C3=A9par=C3=A9 50 | livr=C3=A9 32
+ELE-16059 | command=C3=A9 10 | pr=C3=A9par=C3=A9 10 | livr=C3=A9 10
+ELE-14285 | command=C3=A9 1 | pr=C3=A9par=C3=A9 1 | livr=C3=A9 1
+
+Par ailleurs, le transporteur signale 3 cartons ab=C3=AEm=C3=A9s sur cette li=
+vraison : merci de nous confirmer leur =C3=A9tat.
+
+Bonne journ=C3=A9e,
+
+Sophie Garnier
+Assistante SAV
+Brenor - agence de Grenoble
+04 74 21 71 90
+
+Ce message et ses =C3=A9ventuelles pi=C3=A8ces jointes sont confidentiels et =
+destin=C3=A9s exclusivement =C3=A0 leurs destinataires. Si vous l'avez re=C3=
+=A7u par erreur, merci d'en avertir l'exp=C3=A9diteur et de le d=C3=A9truire.=
+ Brenor SAS - 3 agences - Lyon, Grenoble, Saint-=C3=89tienne.
+
+Le jeudi 5 novembre 2026 =C3=A0 07:38, Sandrine Boyer <sandrine.boyer@roux-co=
+nstruction.example> a =C3=A9crit :
+> Bonjour,
+>
+> Voici le BL n=C2=B0 BL-804277, r=C3=A9serves not=C3=A9es =C3=A0 la r=C3=A9c=
+eption. Photos des palettes en pi=C3=A8ce jointe.
+>
+> Merci,
+>
+> Sandrine Boyer
+> Responsable achats
+> Roux Construction
+> 06 29 50 83 92
+>
+> Le mercredi 4 novembre 2026 =C3=A0 14:43, Sophie Garnier <sophie.garnier@br=
+enor.example> a =C3=A9crit :
+> > Bonjour Sandrine,
+> >
+> > Nous accusons r=C3=A9ception de votre r=C3=A9clamation concernant la comm=
+ande BC-58837.
+> > Pouvez-vous nous transmettre une copie du bon de livraison sign=C3=A9, av=
+ec les =C3=A9ventuelles r=C3=A9serves not=C3=A9es au transporteur ?
+> > Nous revenons vers vous d=C3=A8s que nous avons v=C3=A9rifi=C3=A9 avec l'=
+entrep=C3=B4t.
+> >
+> > Merci d'avance,
+> >
+> > Sophie Garnier
+> > Assistante SAV
+> > Brenor - agence de Grenoble
+> > 04 74 21 71 90
+> >
+> > Ce message et ses =C3=A9ventuelles pi=C3=A8ces jointes sont confidentiels=
+ et destin=C3=A9s exclusivement =C3=A0 leurs destinataires. Si vous l'avez re=
+=C3=A7u par erreur, merci d'en avertir l'exp=C3=A9diteur et de le d=C3=A9trui=
+re. Brenor SAS - 3 agences - Lyon, Grenoble, Saint-=C3=89tienne.
+> >
+> > Le mercredi 4 novembre 2026 =C3=A0 08:51, Sandrine Boyer <sandrine.boyer@=
+roux-construction.example> a =C3=A9crit :
+> > > Madame, Monsieur,
+> > >
+> > > Nous avons r=C3=A9ceptionn=C3=A9 ce matin la commande BC-58837 (votre r=
+=C3=A9f=C3=A9rence CMD-26-01015), livr=C3=A9e le 31 octobre.
+> > > En v=C3=A9rifiant le colisage, il manque 20 x OUT-15028 (Pince =C3=A0 d=
+=C3=A9nuder isol=C3=A9e 1000 V Nordel).
+> > > Le chantier attend ce mat=C3=A9riel.
+> > >
+> > > Pour m=C3=A9moire, la commande comprenait :
+> > > - 2 x PLO-14545 R=C3=A9ducteur de pression 20x27 Bastide Pro
+> > > - 20 x CON-12493 Marqueur de chantier rouge Sorelio
+> > > - 10 x OUT-15881 Cutter 9 mm Quenor
+> > > - 50 x OUT-15028 Pince =C3=A0 d=C3=A9nuder isol=C3=A9e 1000 V Nordel
+> > > - 10 x ELE-16059 Coffret industriel IP65 500x400 Korvane
+> > > - 1 x ELE-14285 Prise 2P+T 16A noir Bastide Pro
+> > >
+> > > Merci de nous dire rapidement quand vous pouvez livrer le compl=C3=A9me=
+nt.
+> > >
+> > > Cordialement,
+> > >
+> > > Sandrine Boyer
+> > > Responsable achats
+> > > Roux Construction
+> > > 06 29 50 83 92

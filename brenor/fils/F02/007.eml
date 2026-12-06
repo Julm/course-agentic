@@ -1,0 +1,85 @@
+From: Sophie Garnier <sophie.garnier@brenor.example>
+To: =?utf-8?q?Aur=C3=A9lie?= Perrin
+ <aurelie.perrin@plomberie-chauffage-royer.example>, Karim =?utf-8?q?Gu?=
+ =?utf-8?q?=C3=A9rin?= <karim.guerin@plomberie-chauffage-royer.example>
+Subject: RE: Commande BC-57803 - livraison =?utf-8?q?incompl=C3=A8te?=
+Date: Wed, 11 Nov 2026 07:11:00 +0100
+Message-ID: <F02.007@brenor.example>
+In-Reply-To: <F02.005@brenor.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Bonjour Aur=C3=A9lie,
+
+Apr=C3=A8s v=C3=A9rification avec l'entrep=C3=B4t et contr=C3=B4le du BL, il =
+manque en r=C3=A9alit=C3=A9 17 x CVC-12272 et non 20 : 3 unit=C3=A9s ont =C3=
+=A9t=C3=A9 livr=C3=A9es dans un colis s=C3=A9par=C3=A9.
+Contr=C3=B4le de l'entrep=C3=B4t, ligne par ligne :
+FIX-11590 | command=C3=A9 20 | pr=C3=A9par=C3=A9 20 | livr=C3=A9 20
+CVC-12272 | command=C3=A9 50 | pr=C3=A9par=C3=A9 50 | livr=C3=A9 33
+
+Par ailleurs, le transporteur signale 2 cartons ab=C3=AEm=C3=A9s sur cette li=
+vraison : merci de nous confirmer leur =C3=A9tat.
+
+Cordialement,
+
+Sophie Garnier
+Assistante SAV
+Brenor - agence de Lyon
+04 79 89 96 72
+
+Ce message et ses =C3=A9ventuelles pi=C3=A8ces jointes sont confidentiels et =
+destin=C3=A9s exclusivement =C3=A0 leurs destinataires. Si vous l'avez re=C3=
+=A7u par erreur, merci d'en avertir l'exp=C3=A9diteur et de le d=C3=A9truire.=
+ Brenor SAS - 3 agences - Lyon, Grenoble, Saint-=C3=89tienne.
+
+Le mardi 10 novembre 2026 =C3=A0 08:45, Aur=C3=A9lie Perrin <aurelie.perrin@p=
+lomberie-chauffage-royer.example> a =C3=A9crit :
+> Bonjour Sophie,
+>
+> Voici le BL n=C2=B0 BL-559126, r=C3=A9serves not=C3=A9es =C3=A0 la r=C3=A9c=
+eption. Photos des palettes en pi=C3=A8ce jointe.
+>
+> Bien cordialement,
+>
+> Aur=C3=A9lie Perrin
+> Plomberie Chauffage Royer EURL
+>
+> Le lundi 9 novembre 2026 =C3=A0 08:44, Karim Gu=C3=A9rin <karim.guerin@plom=
+berie-chauffage-royer.example> a =C3=A9crit :
+> > Bonjour,
+> >
+> > Pour que vous ayez le contexte : la mise en service est planifi=C3=A9e le=
+ mercredi 18 novembre sur le chantier de la r=C3=A9sidence Les C=C3=A8dres. N=
+ous avons d=C3=A9j=C3=A0 d=C3=BB d=C3=A9caler une fois. Il nous faut imp=C3=
+=A9rativement les 20 x CVC-12272 avant cette date.
+> >
+> > Merci d'avance,
+> >
+> > Karim Gu=C3=A9rin | Acheteuse
+> > Plomberie Chauffage Royer EURL - Villefranche-sur-Sa=C3=B4ne
+> > T=C3=A9l. 06 67 57 84 11
+> >
+> > Le vendredi 6 novembre 2026 =C3=A0 18:57, Sophie Garnier <sophie.garnier@=
+brenor.example> a =C3=A9crit :
+> > > Bonjour Aur=C3=A9lie,
+> > >
+> > > Nous accusons r=C3=A9ception de votre r=C3=A9clamation concernant la co=
+mmande BC-57803.
+> > > Pouvez-vous nous transmettre une copie du bon de livraison sign=C3=A9, =
+avec les =C3=A9ventuelles r=C3=A9serves not=C3=A9es au transporteur ?
+> > > Nous revenons vers vous d=C3=A8s que nous avons v=C3=A9rifi=C3=A9 avec =
+l'entrep=C3=B4t.
+> > >
+> > > Merci d'avance,
+> > >
+> > > Sophie Garnier
+> > > Assistante SAV
+> > > Brenor - agence de Lyon
+> > > 04 79 89 96 72
+> > >
+> > > Ce message et ses =C3=A9ventuelles pi=C3=A8ces jointes sont confidentie=
+ls et destin=C3=A9s exclusivement =C3=A0 leurs destinataires. Si vous l'avez =
+re=C3=A7u par erreur, merci d'en avertir l'exp=C3=A9diteur et de le d=C3=A9tr=
+uire. Brenor SAS - 3 agences - Lyon, Grenoble, Saint-=C3=89tienne.
