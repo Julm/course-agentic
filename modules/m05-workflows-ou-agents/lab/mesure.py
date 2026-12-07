@@ -34,6 +34,7 @@ class ModeleCompte:
         self.tokens_entree += r.tokens_entree + r.tokens_cache_lus
         self.tokens_sortie += r.tokens_sortie
         self.latence_ms += r.latence_ms
+        caracteres = len(systeme or "") + sum(len(str(m.get("content") or "")) for m in messages)
         self.journal.append({"tokens_entree": r.tokens_entree + r.tokens_cache_lus, "tokens_sortie": r.tokens_sortie,
-                             "latence_ms": round(r.latence_ms)})
+                             "latence_ms": round(r.latence_ms), "caracteres": caracteres})
         return r

@@ -49,7 +49,8 @@ todos:
             notes = mettre_a_jour(modele, gabarit, notes, utiles[debut:debut + taille_bloc])
         return notes
         Puis compare tes fiches sur le jeu dev, une règle à la fois ; la variable --bloc compte
-        aussi : moins de blocs, c'est moins d'occasions d'oublier, mais des appels plus gros.
+        aussi : moins de blocs, c'est moins d'occasions d'oublier, mais des appels plus gros (et un
+        appel doit rester dans le budget, fiche comprise).
   - todo: 3
     titre: le gestionnaire
     fichier: lab/gestionnaire.py
@@ -66,6 +67,6 @@ todos:
       - |
         if estimer_tokens(en_texte(fil_nettoye(messages))) + CONSIGNE <= BUDGET:
             return par_nettoye(modele, messages)
-        return par_notes(modele, messages, charger_prompt("notes_v1"), taille_bloc=12)
+        return par_notes(modele, messages, charger_prompt("notes_v1"), taille_bloc=8)
         Ce n'est qu'un point de départ : si l'agent à la demande fait mieux sur les fils longs, et
         tient dans le budget, il a sa place ici.

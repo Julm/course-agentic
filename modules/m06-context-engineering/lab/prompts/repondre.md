@@ -12,3 +12,5 @@ Règles :
 
 Questions :
 {questions}
+
+Réponds par un seul objet JSON, avec exactement les clés q1 à q10 et une valeur courte pour chacune, par exemple : {"q1": "BC-12345", "q2": 12, "q3": 4, "q4": "lundi 7 décembre", "q5": "RET-26-0000", "q6": 5, "q7": 123.45, "q8": "Prénom Nom", "q9": "TA0000000000FR", "q10": "Prénom Nom"}. Ne recopie pas le schéma : remplis-le.

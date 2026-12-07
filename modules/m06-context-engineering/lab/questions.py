@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 import unicodedata
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 QUESTIONS = {
     "q1": ("commande", "mot", "Quelle est la référence de commande du client (BC-, PO-, CDE-…) concernée par le litige ?"),
@@ -28,17 +28,23 @@ MOIS = ["janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout",
 
 
 class Reponses(BaseModel):
-    """Une réponse courte par question ; null si l'information n'est pas dans le contexte."""
-    q1: str | None = None
-    q2: str | int | float | None = None
-    q3: str | int | float | None = None
-    q4: str | None = None
-    q5: str | None = None
-    q6: str | int | float | None = None
-    q7: str | int | float | None = None
-    q8: str | None = None
-    q9: str | None = None
-    q10: str | None = None
+    """Une réponse courte par question ; null si l'information n'est pas dans le contexte.
+
+    Les dix clés sont obligatoires et aucune autre n'est admise : un objet mal formé (le schéma
+    recopié, des clés renommées) doit échouer, et déclencher la réparation, au lieu de passer
+    pour dix « je ne sais pas ».
+    """
+    model_config = ConfigDict(extra="forbid")
+    q1: str | None
+    q2: str | int | float | None
+    q3: str | int | float | None
+    q4: str | None
+    q5: str | None
+    q6: str | int | float | None
+    q7: str | int | float | None
+    q8: str | None
+    q9: str | None
+    q10: str | None
 
 
 def texte_questions() -> str:

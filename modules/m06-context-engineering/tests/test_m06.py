@@ -165,32 +165,46 @@ def test_outils_du_fil():
     assert faits()["F04"]["retour"] in outils.chercher("RET-")
 
 
-def test_a_la_demande_scenario(monkeypatch):
+class FauxAdaptateur:
+    def __init__(self, script):
+        self.script, self.relances = script, []
+
+    def demarrer(self, consigne, systeme=None):
+        return [{"role": "user", "content": consigne}]
+
+    def appeler(self, messages, defs):
+        return self.script.pop(0)
+
+    def ajouter(self, messages, reponse, resultats):
+        messages += [{"role": "tool", "tool_call_id": r.id, "content": r.contenu} for r in resultats]
+
+    def relancer(self, messages, texte):
+        self.relances.append(texte)
+        messages.append({"role": "user", "content": texte})
+
+
+def test_lire_messages_dit_ce_qu_il_n_a_pas_lu():
+    from a_la_demande import OutilsFil
+    texte = OutilsFil(charger("F04")).lire_messages(list(range(1, 9)))
+    assert "Non lus : [6, 7, 8]" in texte
+
+
+def test_a_la_demande_carnet_et_fin_verifiee(monkeypatch):
     import a_la_demande
     from adaptateurs import ReponseModele
     from outils import AppelOutil
     f = faits()["F01"]
-    final = json.dumps({q: str(f[cle]) for q, (cle, _, _) in QUESTIONS.items()}, ensure_ascii=False)
-    script = [ReponseModele("", [AppelOutil("1", "sommaire", {})], tokens_entree=900),
-              ReponseModele("", [AppelOutil("2", "chercher", {"texte": "avoir"})], tokens_entree=1500),
-              ReponseModele("", [AppelOutil("3", "lire_messages", {"rangs": [14, 15]})], tokens_entree=2100),
-              ReponseModele("", [AppelOutil("4", "lire_messages", {"rangs": [1]})], tokens_entree=2400),
-              ReponseModele(final, tokens_entree=2600)]
-
-    class Faux:
-        def demarrer(self, consigne, systeme=None):
-            return [{"role": "user", "content": consigne}]
-
-        def appeler(self, messages, defs):
-            return script.pop(0)
-
-        def ajouter(self, messages, reponse, resultats):
-            messages += [{"role": "tool", "tool_call_id": r.id, "content": r.contenu} for r in resultats]
-
-        def relancer(self, messages, texte):
-            messages.append({"role": "user", "content": texte})
-
-    monkeypatch.setattr(a_la_demande, "adaptateur", lambda modele: Faux())
+    notes = [AppelOutil(str(k), "noter_reponse", {"question": q, "reponse": str(f[cle]), "rang": 1})
+             for k, (q, (cle, _, _)) in enumerate(QUESTIONS.items())]
+    script = [ReponseModele("", [AppelOutil("s", "sommaire", {})], tokens_entree=900),
+              ReponseModele("", notes[:8], tokens_entree=1500),
+              ReponseModele("J'ai fini.", tokens_entree=1800),          # fin refusée : q9 et q10 manquent
+              ReponseModele("", notes[8:], tokens_entree=2000),
+              ReponseModele("Carnet complet.", tokens_entree=2100)]
+    adapt = FauxAdaptateur(script)
+    monkeypatch.setattr(a_la_demande, "adaptateur", lambda modele: adapt)
     res = a_la_demande.par_a_la_demande(None, charger("F01"), garder=2)
-    assert res.erreur is None and all(noter(f, res.reponses).values())
-    assert res.appels == 5 and res.entrees == [900, 1500, 2100, 2400, 2600]
+    assert len(adapt.relances) == 1 and "q9, q10" in adapt.relances[0]
+    assert res.erreur is None and all(noter(f, res.reponses).values()), "les réponses viennent du carnet"
+    assert res.entrees == [900, 1500, 1800, 2000, 2100]
+    assert "Carnet : 10/10" in res.detail

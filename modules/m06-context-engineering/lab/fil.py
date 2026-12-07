@@ -13,7 +13,9 @@ from __future__ import annotations
 
 import re
 
-CARACTERES_PAR_TOKEN = 3.5   # ordre de grandeur pour du français ; vérifie-le avec les tokens facturés
+# Dépend du tokeniseur et du texte : mesuré à 2,13 sur ces fils avec ministral-3:8b (sonder_contexte.py).
+# Des chiffres, des références et des accents font des tokens courts. Mesure-le pour ton modèle.
+CARACTERES_PAR_TOKEN = 2.1
 ATTRIBUTION = re.compile(r"^Le .{5,120} a écrit :\s*$")
 TRANSFERT = "---------- Message transféré ----------"
 MENTION = "Ce message et ses éventuelles pièces jointes sont confidentiels"

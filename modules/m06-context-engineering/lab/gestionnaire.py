@@ -11,7 +11,7 @@ from fil import en_texte, estimer_tokens, fil_nettoye  # noqa: F401
 from strategies import Resultat, charger_prompt, par_nettoye, par_notes  # noqa: F401
 
 BUDGET = 5000          # tokens d'entrée par appel, au plus
-CONSIGNE = 700         # ce que coûtent la consigne de réponse et les questions, à peu près
+CONSIGNE = 1000        # ce que coûtent la consigne de réponse et les questions, à peu près
 
 
 def traiter(modele, messages: list[dict]) -> Resultat:

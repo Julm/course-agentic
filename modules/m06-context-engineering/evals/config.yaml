@@ -1,7 +1,10 @@
 module: m06
 rapport: runs/m06/rapport-gestionnaire-test.json
 jeu: test
-# Seuils provisoires, à calibrer sur les mesures avec ministral-3:8b en local (4 fils de test × 3 essais).
+# Calibrés le 6 déc. 2026 avec ministral-3:8b en local, contexte 8 192, UN essai par fil (machine lente).
+# Gestionnaire du corrigé (nettoyé si le fil tient dans le budget, sinon fiche structurée par blocs de 8) :
+# jeu test 0,85 (4 fils), jeu dev 0,95 ; tous les appels sous le budget de 5 000 tokens.
+# Repères sur le jeu dev : brut 0,45, nettoyé 0,72, fiche structurée seule 0,95, agent à la demande 0,72.
 seuils:
   exactitude: 0.80
   dans_budget: 1.0

@@ -27,15 +27,23 @@ Le fichier `.env` contient tes clés : il est ignoré par git, ne le versionne j
 Tout le cours peut se suivre sans crédits API, avec un modèle open-weights qui tourne sur ta machine. C'est ainsi qu'il a été validé : les seuils du module 02 sont atteints avec un modèle de 8 milliards de paramètres sur un MacBook Air.
 
 1. **Installe Ollama depuis ollama.com/download**, l'application officielle. Évite les gestionnaires de paquets (Homebrew…), souvent en retard : une version trop ancienne refuse les modèles récents avec une erreur de chargement (« mmproj », « wrong number of tensors »).
-2. **Monte la longueur de contexte à 8 192 tokens au moins** dans les réglages de l'application. Les prompts du cours, avec un schéma et une pièce jointe, dépassent la valeur par défaut.
-3. **Télécharge un modèle** et vérifie qu'il répond :
+2. **Monte le contexte à 8 192 tokens et télécharge un modèle.** Par défaut, Ollama sert les modèles avec un contexte de 4 096 tokens, et les prompts du cours le dépassent : au-delà, Ollama coupe le début du prompt sans aucune erreur (le module 06 le mesure). Dans les réglages de l'application, règle *Context length* sur 8K. Le réglage s'applique quand le modèle est rechargé : vérifie avec `ollama ps`, après un premier appel, que la colonne CONTEXT affiche 8192.
 
    ```bash
    ollama pull ministral-3:8b
+   ollama stop ministral-3:8b        # décharge le modèle s'il tournait avec l'ancien contexte
    ollama run ministral-3:8b "Réponds juste : ok"
+   ollama ps                         # CONTEXT doit afficher 8192
    ```
 
-4. **Renseigne `.env`** :
+   Si le réglage est grisé ou sans effet, fixe le contexte dans une variante du modèle, avec un Modelfile (sans nouveau téléchargement), et utilise `ministral-3-8k` dans `.env` :
+
+   ```bash
+   printf 'FROM ministral-3:8b\nPARAMETER num_ctx 8192\n' > /tmp/Modelfile-8k
+   ollama create ministral-3-8k -f /tmp/Modelfile-8k
+   ```
+
+3. **Renseigne `.env`** :
 
    ```bash
    OPEN_WEIGHTS_BASE_URL=http://localhost:11434/v1

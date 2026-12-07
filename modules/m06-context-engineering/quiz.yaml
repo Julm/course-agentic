@@ -11,11 +11,11 @@ questions:
   - question: "Que faut-il faire avant de résumer un contexte trop long ?"
     choix: ["Changer de modèle", "Réduire par du code tout ce qui se retire sans perte : citations, mentions légales, réponses automatiques", "Couper au hasard", "Demander au modèle de tout lire"]
     reponse: 1
-    explication: "Le nettoyage par du code est gratuit, sûr et souvent suffisant : un fil de 29 000 tokens tombe à 6 600."
+    explication: "Le nettoyage par du code est gratuit, sûr et souvent suffisant : un fil de 48 000 tokens tombe à 11 000."
   - question: "Ollama reçoit un prompt plus long que son contexte configuré. Que se passe-t-il, le plus souvent ?"
     choix: ["Une erreur claire", "Le prompt est tronqué sans erreur : une partie disparaît et le modèle répond quand même", "Le contexte s'agrandit seul", "La réponse est vide"]
     reponse: 1
-    explication: "Une troncature silencieuse : il faut mesurer les tokens envoyés et ne jamais dépasser le contexte."
+    explication: "Une troncature silencieuse : mesurée pendant la mise au point du cours, Ollama ne gardait que la fin du prompt. Il faut mesurer les tokens comptés et ne jamais dépasser le contexte."
   - question: "Quel est le risque principal de la compaction par notes ?"
     choix: ["Elle coûte trop cher", "Ce que la fiche n'a pas gardé est perdu pour la suite : on ne peut pas le retrouver", "Elle est trop lente", "Elle ne marche qu'avec Anthropic"]
     reponse: 1
