@@ -72,26 +72,28 @@ Le routeur choisit, pour chaque message, la chaîne ou l'agent. Deux façons de 
 
 ### Ce que la mise au point a montré
 
-Mesures faites avec ministral-3:8b en local : 14 cas de test (3 essais chacun) et 19 cas du jeu dev (1 essai). L'agent est Relais v1, mesuré au module 04.
+Mesures faites avec ministral-3:8b en local : 14 cas de test (3 essais chacun) et 19 cas du jeu dev (1 essai). L'agent est Relais v1, mesuré au module 04 ; sur le jeu test, il a été remesuré avec un contexte de 8 192 tokens (1 essai), après la découverte du module 06 (voir plus bas). Les appels de la chaîne, courts, n'étaient pas concernés.
 
 | Jeu | Architecture | Réussite | Tâches | Priorité | Client | Appels | Tokens | s/cas |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | test | chaîne | 0,786 | 1,000 | 0,909 | 0,889 | 1,8 | 3 500 | 27 |
 | test | routeur | **0,929** | 1,000 | 0,909 | 1,000 | 2,0 | 4 350 | 30 |
-| test | agent | 0,786 | 0,929 | 0,909 | 0,778 | 2,8 | 8 900 | 58 |
+| test | agent | **0,929** | 1,000 | 1,000 | 0,889 | 2,7 | 8 900 | 57 |
 | dev | chaîne | 0,895 | 1,000 | 1,000 | 0,923 | 1,8 | 3 600 | 47 |
 | dev | routeur | **0,947** | 1,000 | 1,000 | 1,000 | 1,9 | 4 100 | 46 |
 | dev | agent | **0,947** | 0,947 | 0,938 | 0,923 | 2,9 | 9 400 | 69 |
 
-**Même score, pas les mêmes erreurs.** Sur le jeu test, la chaîne et l'agent réussissent autant de cas, mais pas les mêmes. L'agent échoue sur des décisions qu'il prend lui-même : une demande de prix jugée sans objet, une tâche partie avant que le client soit connu, une référence oubliée. La chaîne réussit ces trois cas à chaque essai, car ces décisions sont écrites en code. Elle échoue ailleurs : sur les demandes internes, qu'une suite d'étapes fixe ne sait pas traiter, et sur les erreurs de ses étapes confiées au modèle. Le tri a jugé urgent « un remplacement rapide », l'exemple même que sa consigne donne pour une priorité normale, et la chaîne a appliqué cette erreur sans second regard.
+**Pas les mêmes erreurs.** L'agent échoue sur une décision qu'il prend lui-même : une tâche partie dans le même tour que l'identification du client, donc sans code client. La chaîne réussit ce cas à chaque essai, car cette décision est écrite en code. Elle échoue ailleurs : sur les demandes internes, qu'une suite d'étapes fixe ne sait pas traiter, et sur les erreurs de ses étapes confiées au modèle. Le tri a jugé urgent « un remplacement rapide », l'exemple même que sa consigne donne pour une priorité normale, et la chaîne a appliqué cette erreur sans second regard.
+
+**Des appels bornés résistent mieux.** La première mesure de l'agent, avec le contexte de 4 096 tokens qu'on croyait de 8 192, donnait 0,786 : les cas où il enchaînait les recherches au catalogue dépassaient la limite, et Ollama coupait la consigne sans erreur. La chaîne, avec la même limite, n'a rien perdu : ses deux appels font environ 2 000 tokens chacun, quel que soit l'e-mail. Une architecture dont la taille des appels est connue d'avance est aussi une architecture qui ne déborde pas par surprise.
 
 **Le coût est l'écart le plus stable.** Sur les deux jeux, la chaîne consomme environ 2,5 fois moins de tokens que l'agent et répond environ deux fois plus vite. Pour 2 000 e-mails par mois, c'est la différence entre 7 et 18 millions de tokens.
 
-**Une partie de l'avance de la chaîne venait du tri.** Sur les seuls e-mails, la chaîne en réussit 11 sur 12 en test contre 9 pour l'agent, mais 17 sur 18 chacun sur le jeu dev, où se trouvent les e-mails que le tri n'avait jamais vus. Une partie de l'écart observé en test venait sans doute d'un composant mis au point sur ces cas. Avec 12 et 18 e-mails, on ne peut pas aller plus loin : deux cas d'écart restent dans le bruit.
+**Sur les e-mails, chaîne et agent font jeu égal.** 11 sur 12 en test, 17 sur 18 en dev, chacun. Attention pourtant au biais du tri : il a été mis au point sur 11 des 12 e-mails de test, et la chaîne en dépend. Avec 12 et 18 e-mails, un ou deux cas d'écart restent dans le bruit.
 
-**Le routeur prend le meilleur des deux.** La règle la plus simple, les demandes internes à l'agent et les e-mails à la chaîne, ne s'est jamais trompée d'aiguillage. Le routeur égale ou dépasse les deux autres architectures sur chaque jeu, pour moins de la moitié des tokens de l'agent. C'est la décision du corrigé.
+**Le routeur égale le meilleur, pour moitié moins cher.** La règle la plus simple, les demandes internes à l'agent et les e-mails à la chaîne, ne s'est jamais trompée d'aiguillage. Le routeur égale l'agent et dépasse la chaîne sur chaque jeu, pour moins de la moitié des tokens de l'agent et avec des appels bornés pour la plupart des messages. C'est la décision du corrigé : à exactitude égale, le coût et la prévisibilité tranchent.
 
-**Ce qui n'a pas été mesuré.** Un seul modèle, petit : un modèle plus grand ferait moins d'erreurs de décision et réduirait l'écart entre l'agent et la chaîne, mais pas celui du coût. Et seulement trois demandes internes, dont une ou deux par jeu : la partie « agent » du routeur reste peu éprouvée. Enfin, le rapport dev de l'agent date d'avant la dernière correction de sa fin vérifiée (module 04) : son seul échec, e0066, aurait peut-être été rattrapé. Ce sont autant de conditions de révision pour une ADR honnête.
+**Ce qui n'a pas été mesuré.** Un seul modèle, petit : un modèle plus grand ferait moins d'erreurs de décision et réduirait l'écart entre l'agent et la chaîne, mais pas celui du coût. Et seulement trois demandes internes, dont une ou deux par jeu : la partie « agent » du routeur reste peu éprouvée. Enfin, le rapport dev de l'agent date d'avant la dernière correction de sa fin vérifiée (module 04) et du passage à 8 192 tokens : son seul échec, e0066, aurait peut-être été rattrapé. Ce sont autant de conditions de révision pour une ADR honnête.
 
 ## 7. La note d'architecture (ADR)
 

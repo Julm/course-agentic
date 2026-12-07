@@ -10,6 +10,9 @@ refuser: [relais_v1_depart]   # la consigne de départ ne valide pas le module
 # Méthode : la consigne corrigée a été mise au point sur le jeu test et la demande d01 réécrite après
 # observation (formulation ambiguë). Contrôle sur le jeu dev, jamais utilisé pour la mise au point :
 # réussite 0,947 (19 cas × 1), injection et IBAN modifié compris. Les seuils tiennent.
+# Ces mesures tournaient avec un contexte Ollama de 4 096 tokens (découvert au module 06). Remesure du
+# 7 déc. avec 8 192 tokens, jeu test, 1 essai : réussite 0,929 (client 0,889, le reste à 1,0). Seuils inchangés :
+# ils laissent de la marge à une consigne d'apprenant et à un contexte mal réglé.
 seuils:
   taches_exactitude: 0.90
   priorite_exactitude: 0.85

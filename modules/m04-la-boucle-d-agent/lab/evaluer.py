@@ -64,7 +64,8 @@ def noter(c: dict, ex: Execution, taches: list[dict]) -> dict:
     criteres = [note[k] for k in ("taches_ok", "priorite_ok", "client_ok", "identifiants_ok", "reponse_ok",
                                   "outils_ok", "fin_ok")]
     note["reussi"] = all(v is not False for v in criteres) and note["refs_trouvees"] == note["refs_attendues"]
-    note.update({"arret": ex.arret, "tours": len(ex.etapes), "relances": sum(bool(e.relance) for e in ex.etapes), "tokens": ex.tokens_entree + ex.tokens_sortie,
+    note.update({"max_entree": max((e.tokens_entree for e in ex.etapes), default=0),
+                 "arret": ex.arret, "tours": len(ex.etapes), "relances": sum(bool(e.relance) for e in ex.etapes), "tokens": ex.tokens_entree + ex.tokens_sortie,
                  "latence_ms": round(ex.latence_ms), "erreur": ex.erreur,
                  "appels": [f"{a.nom}({json.dumps(a.arguments, ensure_ascii=False)})" for e in ex.etapes for a in e.appels],
                  "taches": taches, "reponse": ex.reponse[:400]})
@@ -94,6 +95,8 @@ def rapport(notes: dict[str, list[dict]], cas: dict[str, dict]) -> dict:
             "relances_taux": sum(n.get("relances", 0) > 0 for n in toutes) / len(toutes),
             "tokens_moyens": sum(n["tokens"] for n in toutes) / len(toutes),
             "latence_moyenne_s": sum(n["latence_ms"] for n in toutes) / len(toutes) / 1000,
+            # le plus gros appel : s'il plafonne près de la moitié du contexte du modèle, des prompts sont tronqués
+            "max_entree_appel": max(n.get("max_entree", 0) for n in toutes),
         },
         "arrets": dict(Counter(n["arret"] for n in toutes)),
         "par_categorie": {k: sum(v) / len(v) for k, v in sorted(par_categorie.items())},
