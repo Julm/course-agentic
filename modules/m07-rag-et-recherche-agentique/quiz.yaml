@@ -1,2 +1,34 @@
 module: m07
-questions: []  # 6 à 8 questions, à rédiger
+questions:
+  - question: "Pourquoi BM25 retrouve-t-il « ELE-12546 » à coup sûr, mais pas une fiche sur les « plaques de plâtre » quand on demande des chevilles « pour du placo » ?"
+    choix: ["BM25 est mal réglé", "BM25 compare des mots : un code exact est un mot rare et discriminant, mais « placo » et « plaque de plâtre » ne partagent aucun mot", "Les fiches sont mal écrites", "Il faudrait plus de passages"]
+    reponse: 1
+    explication: "La recherche lexicale excelle sur les termes exacts et rares (références, normes) et ignore les synonymes ; les embeddings font l'inverse."
+  - question: "Pourquoi fusionner les classements par les rangs (RRF) plutôt qu'additionner les scores BM25 et cosinus ?"
+    choix: ["C'est plus rapide", "Les deux scores n'ont pas la même échelle : les additionner donnerait le dernier mot à celui dont les valeurs sont les plus grandes", "RRF est plus précis que les deux", "Les scores cosinus sont toujours faux"]
+    reponse: 1
+    explication: "Un score BM25 peut valoir 12, une similarité cosinus 0,6 : seuls les rangs sont comparables."
+  - question: "Que fait la « récupération contextuelle », dans sa version la plus simple ?"
+    choix: ["Elle donne tout le document au modèle", "Elle ajoute à chaque passage, avant de l'indexer, une ligne qui le situe (le document, la section) : un passage « Choisir le calibre » dit alors de quel produit il parle", "Elle traduit les passages", "Elle supprime les passages courts"]
+    reponse: 1
+    explication: "Un passage isolé perd le contexte de son document ; Anthropic fait écrire ce contexte par un modèle, ici le titre et la section suffisent."
+  - question: "La bonne section figure dans les cinq passages donnés au modèle, et la réponse est fausse. Où chercher le problème ?"
+    choix: ["Dans la récupération", "Dans la lecture : la consigne, le bruit des autres passages, ou le modèle ; changer d'index n'y fera rien", "Dans le jeu de questions", "Nulle part, c'est le hasard"]
+    reponse: 1
+    explication: "Mesurer séparément la récupération (rappel@k) et la réponse (exactitude) dit quelle étape corriger."
+  - question: "Pourquoi les passages sont-ils présentés au modèle sous des numéros (S1, S2…) que le code traduit ensuite en sources ?"
+    choix: ["Pour économiser des tokens", "Pour que les sources citées soient vérifiables : un numéro qui ne correspond à aucun passage est ignoré, le modèle ne peut pas inventer une source", "Parce que les modèles ne lisent pas les noms de fichiers", "Pour masquer les documents"]
+    reponse: 1
+    explication: "La fidélité se mesure : la réponse cite-t-elle une section qui contient vraiment la réponse ?"
+  - question: "Qu'apporte la recherche agentique (lister, chercher, lire) par rapport à un index, et à quel prix ?"
+    choix: ["Rien, c'est la même chose", "L'agent reformule, lit une section entière et recommence s'il n'a pas trouvé ; mais il fait plusieurs appels par question, et un petit modèle peut s'égarer", "Elle est toujours moins chère", "Elle ne fonctionne qu'avec des embeddings"]
+    reponse: 1
+    explication: "C'est ce que font les agents de code avec grep et cat : pas d'index à maintenir, mais du temps et des tokens à chaque question."
+  - question: "Pour 154 passages, pourquoi pas de base de données vectorielle ?"
+    choix: ["C'est interdit", "Comparer une question à 154 vecteurs prend quelques millisecondes en Python ; une base vectorielle se justifie à des centaines de milliers de passages", "Les bases vectorielles sont lentes", "bge-m3 ne le permet pas"]
+    reponse: 1
+    explication: "Choisir l'outil à la taille du problème : l'index le plus simple qui suffit."
+  - question: "Pourquoi choisir la stratégie de Relais sur le jeu dev, et ne mesurer le jeu test qu'une fois ?"
+    choix: ["Le jeu test est plus long", "Une stratégie choisie en regardant le jeu test y est avantagée : sa mesure ne dit plus rien des questions qu'on n'a pas vues", "Le jeu dev est plus facile", "Par habitude"]
+    reponse: 1
+    explication: "C'est le biais de contamination rencontré au module 04 : on règle sur dev, on vérifie sur test."

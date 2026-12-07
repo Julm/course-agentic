@@ -1,0 +1,95 @@
+module: m07
+todos:
+  - todo: 1
+    titre: le score BM25
+    fichier: lab/lexical.py
+    indices:
+      - |
+        BM25 additionne une contribution par mot distinct de la requête. Un mot absent du passage
+        ne contribue pas. La contribution grandit avec la rareté du mot dans le corpus (l'idf,
+        déjà calculé dans __init__) et avec sa fréquence dans le passage, mais de moins en moins
+        (k1), et elle baisse pour un passage plus long que la moyenne (b).
+      - |
+        - Pour chaque mot m de set(requete) : tf = self.docs[i].get(m, 0) ; si tf vaut 0, passe.
+        - La normalisation de longueur ne dépend que du passage : k1 × (1 − b + b × L / L_moy),
+          avec L = self.longueurs[i] et L_moy = self.longueur_moyenne.
+        - Contribution : self.idf[m] × tf × (k1 + 1) / (tf + normalisation).
+        - Piège : itérer sur requete (et non set(requete)) compte deux fois un mot répété dans la question.
+      - |
+        tf_passage, longueur = self.docs[i], self.longueurs[i]
+        total = 0.0
+        for m in set(requete):
+            tf = tf_passage.get(m, 0)
+            if tf:
+                norme = ...
+                total += ...
+        return total
+  - todo: 2
+    titre: decouper, et le contexte des passages
+    fichier: lab/corpus.py
+    indices:
+      - |
+        Un passage = un morceau de section. sections(doc) te donne déjà les sections ; il reste à
+        couper les trop longues entre deux lignes, et à préparer deux textes : celui qu'on montre
+        au modèle (texte) et celui qu'on indexe (texte_indexe), précédé d'une ligne de contexte.
+      - |
+        - Pour chaque section, accumule les lignes dans un morceau courant ; quand ajouter la ligne
+          suivante (plus le "\n") dépasserait taille_max, range le morceau et recommence avec cette ligne.
+        - Un morceau vide ne se range pas ; une ligne seule plus longue que taille_max fait un morceau entier.
+        - L'id : f"{doc.id}#{section}#{k}", où k est le nombre de passages déjà créés pour ce document.
+        - L'en-tête : f"{doc.titre} > {section}", ou doc.titre seul si section vaut "".
+      - |
+        passages = []
+        for section, texte in sections(doc):
+            morceaux, courant = [], ""
+            for ligne in texte.splitlines():
+                if courant and len(courant) + 1 + len(ligne) > taille_max:
+                    ...
+                else:
+                    courant = f"{courant}\n{ligne}" if courant else ligne
+            ...
+            for morceau in morceaux:
+                entete = ...
+                passages.append(Passage(f"{doc.id}#{section}#{len(passages)}", doc.id, doc.titre, section,
+                                        morceau.strip(), ...))
+        return passages
+  - todo: 3
+    titre: la fusion RRF
+    fichier: lab/hybride.py
+    indices:
+      - |
+        Un score BM25 et une similarité cosinus n'ont pas la même échelle : on ne les additionne
+        pas. La fusion par les rangs (Reciprocal Rank Fusion) ne regarde que la position de
+        chaque passage dans chaque classement.
+      - |
+        - Un dictionnaire scores, passage -> somme.
+        - Pour chaque classement, enumerate(classement, 1) donne la position à partir de 1 ;
+          ajoute 1 / (k + position) au score du passage.
+        - Trie les passages par score décroissant. sorted est stable : à score égal, l'ordre
+          d'insertion du dictionnaire (le passage vu le plus tôt) est conservé.
+      - |
+        scores = {}
+        for classement in classements:
+            for position, i in enumerate(classement, 1):
+                scores[i] = scores.get(i, 0.0) + ...
+        return sorted(scores, key=...)
+  - todo: 4
+    titre: la recherche de Relais v2
+    fichier: lab/recherche.py
+    indices:
+      - |
+        Ce n'est pas un TODO de code : c'est une décision, à prendre sur tes mesures du jeu dev.
+        Regarde le tableau de comparer.py : exactitude, fidélité, et ce que coûte chaque stratégie
+        (appels, tokens, secondes par question). Le jeu test ne sert qu'une fois, pour la mesure finale.
+      - |
+        - Lis l'exactitude par type de question : codes exacts, paraphrases, règles, choix techniques.
+          Une stratégie qui rate un type entier est risquée, même avec une bonne moyenne.
+        - Une réponse fausse vient soit de la récupération (« trouvé » à faux), soit de la lecture
+          (la bonne section était là, la réponse est fausse quand même) : ce n'est pas le même remède.
+        - Le reclassement et l'agent coûtent des appels : vaut-il ce qu'il apporte, ici ?
+        - K_RELAIS : plus de passages, plus de chances d'avoir la bonne section, mais plus de bruit
+          et plus de tokens. Mesure deux valeurs avec --k avant de choisir.
+      - |
+        STRATEGIE_RELAIS = "..."   # une des STRATEGIES, ou "agentique"
+        K_RELAIS = ...
+        # puis : mesurer.py relais --jeu test, et python -m evals m07

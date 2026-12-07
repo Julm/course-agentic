@@ -1,3 +1,9 @@
 module: m07
-seuil: null  # à définir à la rédaction du lab
-cas: cases.jsonl
+rapport: runs/m07/rapport-relais-test.json
+jeu: test
+# PROVISOIRES : à caler sur la première mesure complète (ministral-3:8b et bge-m3 en local, contexte 8 192).
+# Le rapport est celui de « mesurer.py relais --jeu test » : la recherche choisie pour Relais v2
+# (STRATEGIE_RELAIS, K_RELAIS dans lab/recherche.py), un essai par question.
+seuils:
+  exactitude: 0.75
+  fidelite: 0.75
