@@ -52,13 +52,56 @@ Une réponse fausse alors que la bonne section était là est un problème de **
 
 ### Ce que la mise au point a montré
 
-À compléter avec la première mesure complète (ministral-3:8b et bge-m3 en local, contexte 8 192).
+Mesures faites avec un seul modèle de langage, ministral-3:8b en local (contexte 8 192), bge-m3 pour les embeddings, un essai par question. Ce sont **nos** constats : un modèle, un corpus, 22 questions par jeu. Un écart d'une ou deux questions est dans le bruit.
 
-Un premier repère, sans modèle : BM25 seul, avec la ligne de contexte, place une bonne section dans les cinq premiers passages pour 21 questions sur 22 du jeu dev, et au premier rang pour 16 (rappel@1 0,73). La seule qu'il rate est une paraphrase : « qu'est-ce qu'on met autour d'une baignoire pour que le joint ne noircisse pas ? » ne contient ni « silicone » ni « sanitaire ». Sans la ligne de contexte, le rappel@1 descend à 0,68. Un corpus petit et bien rédigé est un terrain favorable au lexical : c'est aussi un résultat.
+Récupération, jeu dev (rang de la première bonne section) :
+
+| Stratégie | Rappel@1 | Rappel@5 | Rappel@1 sans la ligne de contexte |
+| --- | --- | --- | --- |
+| Lexical (BM25) | 0,73 | 0,95 | 0,68 |
+| Vecteurs (bge-m3) | 0,91 | 1,00 | 0,82 |
+| Hybride (RRF) | 0,82 | 1,00 | 0,86 |
+| Hybride et reclassement | 0,82 | 1,00 | 0,95 |
+
+La ligne de contexte aide nettement BM25 et les vecteurs ; sans elle, l'hybride et le reclassement font mieux qu'avec. Ces écarts inverses tiennent à deux ou trois questions : on ne les interprète pas sans plus de mesures.
+
+Réponses, jeu dev, cinq passages donnés au modèle, exactitude relue à la main (voir plus bas) :
+
+| Stratégie | Exactitude | Fidélité | Appels | Tokens | Secondes |
+| --- | --- | --- | --- | --- | --- |
+| Lexical | 0,95 | 0,95 | 1 | 1 740 | 14 |
+| Vecteurs | 0,91 | 0,95 | 1 | 1 700 | 21 |
+| Hybride | 0,91 | 0,95 | 1 | 1 840 | 19 |
+| Hybride et reclassement | 0,95 | 1,00 | 2 | 4 340 | 57 |
+| Agent (lister, chercher, lire) | 0,86 | 0,82 | 4,9 | 5 680 | 43 |
+
+Le corrigé a choisi l'hybride avec reclassement ; sur le jeu test, il obtient 0,95 en exactitude et en fidélité.
+
+**Un petit corpus bien rédigé favorise le lexical.** BM25 seul répond aussi bien que le reclassement, pour quatre fois moins de temps. Sa seule erreur est une paraphrase : « qu'est-ce qu'on met autour d'une baignoire pour que le joint ne noircisse pas ? » ne partage aucun mot avec « silicone sanitaire fongicide ». La bonne section n'arrive jamais au modèle, et aucune lecture ne rattrape une section absente.
+
+**L'hybride n'est pas automatiquement meilleur.** bge-m3 seul place la bonne section en tête plus souvent que sa fusion avec BM25 : sur quatre questions, BM25 classe mal la bonne section et la fusion, qui donne le même poids aux deux, la fait reculer. Ajouter un index moins bon peut dégrader le résultat. D'autres ont mesuré l'inverse sur d'autres données : c'est une question de corpus et de modèles, à mesurer chez soi.
+
+**La plupart des erreurs viennent de la lecture, pas de la recherche.** Presque toujours, une bonne section était parmi les cinq passages. Deux façons de mal lire reviennent :
+- *L'ordre compte pour un petit modèle.* À la question du ballon d'eau chaude qu'on veut faire chauffer la nuit, vecteurs et hybride donnent la fiche des contacteurs, mais derrière celle du groupe de sécurité : le modèle répond « groupe de sécurité ». Le lexical et le reclassement mettent les contacteurs en tête : il répond juste.
+- *Ce que le modèle croit savoir l'emporte sur le texte.* Les trois stratégies d'index qui avaient la fiche des mastics ont répondu « mastic acrylique », alors qu'elle réserve l'acrylique aux joints à peindre et recommande le silicone pour les baignoires. L'agent, qui a lu la section entière, a répondu juste.
+
+**Un reclasseur ne juge que ce qu'il voit.** Le reclassement ne change pas le rappel, mais il remet en tête la section utile, et c'est ce qui compte pour un petit modèle. Sa seule erreur sur le jeu test est instructive : à « quel produit porte la référence PLO-12388 ? », l'hybride plaçait la bonne liste de références en deuxième position ; le reclasseur, qui ne lit que les 500 premiers caractères de chaque candidat pour tenir dans le contexte, ne pouvait pas voir le code, écrit au caractère 1 151. Il l'a écartée.
+
+**Dans notre configuration, l'agent ne fait pas mieux qu'un index, pour trois fois plus d'appels.** Il ne conclut pas sur une question (dix appels, puis la limite de tours), lit la bonne section et répond autre chose (« bornes à vis » au lieu de « bornes à levier »), et cite deux fois la liste des références au lieu de la règle, en inventant au passage une norme qu'aucun document ne contient. Ce sont des faiblesses connues des petits modèles dans les tâches d'outils à plusieurs tours ; avec un modèle plus fort, ou un modèle entraîné à chercher, le résultat peut s'inverser. Les agents de code, qui travaillent avec de grands modèles, cherchent souvent ainsi, avec grep et la lecture de fichiers.
+
+**La notation par mots-clés se trompe, dans les deux sens.** « On bloque la facture » a d'abord été compté faux (l'attendu était « bloquer ») ; une réponse qui recommande l'acrylique et ne cite le silicone que pour l'écarter a été comptée juste ; une réponse de l'agent qui parle de câble et de disjoncteur et ne cite le contacteur qu'en passant aussi. Les chiffres du tableau sont relus à la main. Relis toujours quelques réponses « justes » : une métrique automatique se vérifie, elle aussi.
+
+**Ce qui n'a pas été mesuré.** Un seul modèle de langage, petit, et un seul essai : avec un modèle d'API, les écarts entre stratégies se réduiraient sans doute, et l'agent pourrait passer devant. Un seul corpus, court et propre : avec des milliers de documents mal rédigés, le lexical perdrait de son avance. Et ces questions mesurent la recherche, pas le travail de Relais : voir la section suivante.
+
+### Ce qu'en disent les autres
+
+À compléter : confrontation de ces constats aux publications, benchmarks et retours d'expérience (récupération contextuelle d'Anthropic, recherche agentique des agents de code, petits modèles et outils, position des passages, conflits entre connaissances du modèle et contexte, reclasseurs).
 
 ## 5. Relais v2
 
 `lab/relais_v2.py`, c'est Relais v1 (module 04) avec la documentation : la même boucle, les mêmes outils de l'ERP, la même fin vérifiée, et la recherche que tu auras choisie (TODO 4). Avec une stratégie de récupération, Relais reçoit un outil `chercher_documentation` qui renvoie les `K_RELAIS` meilleurs passages et leur source ; avec `"agentique"`, il reçoit directement les trois outils de lecture. Sa consigne gagne un paragraphe (`prompts/relais_v2_documentation.md`) : consulter la documentation avant toute décision qui dépend d'une règle de Brenor, et citer la règle appliquée dans la tâche.
+
+**Trouver la règle ne suffit pas.** À la demande « le client C0016 veut retourner un disjoncteur livré il y a 40 jours, emballage ouvert ; on accepte ? », Relais v2 du corrigé a bien consulté la documentation en premier et cité la règle des CGV dans la tâche (retour sous 30 jours). Mais il ne l'a pas appliquée : il n'a pas relevé que 40 jours dépassent 30, il a confondu l'emballage ouvert avec la décote de 15 % (qui vise les articles non défectueux), puis il a consulté des commandes sans rapport jusqu'à l'arrêt par répétition. Les 44 questions mesurent la recherche ; elles ne disent pas si Relais prend la bonne décision. Pour ça, il faut des cas qui dépendent d'une règle dans l'évaluation de Relais : c'est le sujet du module 15.
 
 ## Lab
 
@@ -96,7 +139,7 @@ Prérequis : les modules 01 à 06, un contexte Ollama de 8 192 tokens, et un mod
    uv run python modules/m07-rag-et-recherche-agentique/lab/mesurer.py recuperation --sans-contexte --fournisseur open_weights
    ```
 
-5. **Les réponses.** Pour chaque stratégie, le modèle répond aux 22 questions du jeu dev en citant ses sources ; puis l'agent cherche lui-même. Compte de 10 à 30 minutes par stratégie en local, une à deux heures pour l'agent ; les résultats sont mis en cache, et `--questions r01,r14` mesure quelques questions seulement (rapport partiel, à part).
+5. **Les réponses.** Pour chaque stratégie, le modèle répond aux 22 questions du jeu dev en citant ses sources ; puis l'agent cherche lui-même. Compte 5 à 8 minutes par stratégie en local, une vingtaine pour le reclassement et pour l'agent ; les résultats sont mis en cache, et `--questions r01,r14` mesure quelques questions seulement (rapport partiel, à part).
 
    ```bash
    uv run python modules/m07-rag-et-recherche-agentique/lab/mesurer.py reponses --strategie lexical --fournisseur open_weights
@@ -107,7 +150,7 @@ Prérequis : les modules 01 à 06, un contexte Ollama de 8 192 tokens, et un mod
    uv run python modules/m07-rag-et-recherche-agentique/lab/comparer.py
    ```
 
-   Pour chaque réponse fausse, la colonne « trouvé » et le détail du rapport (`runs/m07/rapport-reponses-*.json`) disent si c'est la récupération ou la lecture. `--k 3` ou `--k 8` change le nombre de passages donnés au modèle.
+   Pour chaque réponse fausse, la colonne « trouvé » et le détail du rapport (`runs/m07/rapport-reponses-*.json`) disent si c'est la récupération ou la lecture. Relis aussi quelques réponses comptées justes. `--k 3` ou `--k 8` change le nombre de passages donnés au modèle.
 
 6. **TODO 4, la recherche de Relais** (`lab/recherche.py`) : `STRATEGIE_RELAIS` et `K_RELAIS`, choisis sur le tableau du jeu dev. Puis, une fois, la mesure finale sur le jeu test, et la validation :
 
@@ -122,11 +165,13 @@ Prérequis : les modules 01 à 06, un contexte Ollama de 8 192 tokens, et un mod
    uv run python modules/m07-rag-et-recherche-agentique/lab/relais_v2.py --demande "Le client C0016 veut nous retourner un disjoncteur livré il y a 40 jours, emballage ouvert. On accepte ?" --fournisseur open_weights
    ```
 
+Pour aller plus loin : le reclasseur ne lit que 500 caractères par candidat. Fais-le lire en entier sur moins de candidats, ou lui montrer d'abord les lignes qui contiennent les mots de la question, et mesure ce que ça change sur le jeu dev.
+
 ## Livrable
 
 - `lab/corpus.py`, `lab/lexical.py`, `lab/hybride.py` complets, et ton choix dans `lab/recherche.py` ;
 - `runs/m07/rapport-relais-test.json`, et les rapports de récupération et de réponses du jeu dev ;
-- `notes/m07.md` : les tableaux de `comparer.py`, ta stratégie et ses raisons (exactitude, fidélité, coût), et les deux réponses fausses les plus instructives : récupération ou lecture ?
+- `notes/m07.md` : les tableaux de `comparer.py`, ta stratégie et ses raisons (exactitude, fidélité, coût), les deux réponses fausses les plus instructives (récupération ou lecture ?), et une réponse comptée juste à tort, si tu en trouves une.
 
 ## Critères de validation
 

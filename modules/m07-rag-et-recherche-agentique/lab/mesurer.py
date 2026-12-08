@@ -100,8 +100,9 @@ def reponses(args, modele, mode: str) -> None:
     notes = []
     for q in questions:
         cle = f"{emp}|{modele.modele}|{q['id']}|{hashlib.sha256(q['question'].encode()).hexdigest()[:8]}"
-        if cle in cache:
-            notes.append(cache[cle])
+        if cle in cache:   # la réponse vient du cache, la note est recalculée : corriger un attendu ne coûte rien
+            note = cache[cle]
+            notes.append(note | {"juste": juste(q, note["reponse"]), "fidele": any(s in q["sources"] for s in note["cites"])})
             continue
         compte = ModeleCompte(modele)
         try:
@@ -119,7 +120,7 @@ def reponses(args, modele, mode: str) -> None:
             print(f"  {q['id']} : échec ({type(e).__name__})")
             continue
         note = {"id": q["id"], "type": q["type"], "juste": juste(q, texte), "fidele": any(s in q["sources"] for s in cites),
-                "recupere": rang_utile(q, lus) is not None, "reponse": texte[:400], "cites": cites, "appels": appels,
+                "recupere": rang_utile(q, lus) is not None, "reponse": texte, "cites": cites, "appels": appels,
                 "tokens": tokens, "latence_ms": round(latence)}
         notes.append(note)
         DOSSIER.mkdir(parents=True, exist_ok=True)
@@ -152,6 +153,7 @@ def reponses(args, modele, mode: str) -> None:
         print("\nRéponses fausses")
         for n in faux:
             print(f"  {n['id']} : {n['reponse'][:150]}")
+    print("\nLa notation cherche des mots : relis aussi quelques réponses « justes » dans le rapport.")
 
 
 def main() -> None:

@@ -1,9 +1,11 @@
 module: m07
 rapport: runs/m07/rapport-relais-test.json
 jeu: test
-# PROVISOIRES : à caler sur la première mesure complète (ministral-3:8b et bge-m3 en local, contexte 8 192).
-# Le rapport est celui de « mesurer.py relais --jeu test » : la recherche choisie pour Relais v2
-# (STRATEGIE_RELAIS, K_RELAIS dans lab/recherche.py), un essai par question.
+# Calibrés le 8 déc. 2026 avec ministral-3:8b et bge-m3 en local, contexte 8 192, UN essai par question.
+# Corrigé (hybride_rerank, 5 passages) : jeu test 0,95 en exactitude et en fidélité (21/22 ; r34 manquée,
+# le reclasseur ne voit que les 500 premiers caractères d'un passage). Repères sur le jeu dev, relus à la
+# main : lexical 0,95, vecteurs 0,91, hybride 0,91, hybride_rerank 0,95, agentique 0,86.
+# 0,85 = 19 questions sur 22 : toute stratégie raisonnable doit pouvoir l'atteindre.
 seuils:
-  exactitude: 0.75
-  fidelite: 0.75
+  exactitude: 0.85
+  fidelite: 0.85
