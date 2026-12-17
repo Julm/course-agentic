@@ -1,3 +1,13 @@
 module: m08
-seuil: null  # à définir à la rédaction du lab
-cas: cases.jsonl
+rapport: runs/m08/rapport-consolidee-memoire_v1-test.json
+jeu: test
+refuser: [memoire_depart]
+# PROVISOIRES : à caler sur la première mesure complète (ministral-3:8b en local, contexte 8 192, un essai).
+# Le rapport est celui de « evaluer.py --config consolidee --jeu test » : mémoire consolidée, ta politique
+# de mémoire (memoire_v1) et tes skills, sur les 22 e-mails du jeu test rejoués dans l'ordre.
+seuils:
+  reussite: 0.70
+  reussite_memoire: 0.75
+  reussite_piege: 0.67
+  reussite_regle: 0.70
+  memoire_propre: 0.83

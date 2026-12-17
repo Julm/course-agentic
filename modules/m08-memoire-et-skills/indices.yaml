@@ -1,0 +1,110 @@
+module: m08
+todos:
+  - todo: 1
+    titre: actives
+    fichier: lab/memoire.py
+    indices:
+      - |
+        Deux raisons pour qu'une note ne soit plus valable : elle a expiré, ou une note plus récente
+        de même clé l'a remplacée (pour contact et livraison seulement). Fais les choses dans cet
+        ordre : une note expirée ne peut rien remplacer.
+      - |
+        - Garde les notes dont depuis <= aujourd_hui et dont jusqu_au est None ou >= aujourd_hui
+          (les dates AAAA-MM-JJ se comparent comme des chaînes).
+        - Trie-les de la plus récente à la plus ancienne : clé de tri (depuis, id), reverse=True.
+        - Parcours-les en retenant les clés uniques déjà vues : pour contact et livraison, seule la
+          première rencontrée (la plus récente) passe.
+      - |
+        valables = [e for e in entrees if e.depuis <= aujourd_hui and (...)]
+        valables.sort(key=lambda e: (e.depuis, e.id), reverse=True)
+        vues, resultat = set(), []
+        for e in valables:
+            if e.cle in CLES_UNIQUES:
+                if e.cle in vues:
+                    continue
+                vues.add(e.cle)
+            resultat.append(e)
+        return resultat
+  - todo: 2
+    titre: consolider
+    fichier: lab/memoire.py
+    indices:
+      - |
+        La consolidation, c'est actives() appliquée au stockage : ce qu'actives() ne renvoie pas
+        quitte la fiche, mais rien ne se perd, tout va dans archives avec son motif.
+      - |
+        - Pour chaque code de mem.codes(), lis la fiche et calcule gardees = actives(f.entrees, aujourd_hui).
+        - Doublons : parcours gardees (des plus récentes aux plus anciennes) avec un ensemble de
+          (cle, valeur.strip().lower()) ; une note déjà vue part en archive, motif "doublon".
+        - Les notes futures (depuis > aujourd_hui) restent.
+        - Toute autre note absente de gardees part en archive : "expirée" si jusqu_au < aujourd_hui,
+          sinon "remplacée". Archive : asdict(note) | {"motif": ..., "archive_le": aujourd_hui}.
+        - N'appelle mem.ecrire(f) que si la fiche a changé ; garde f.entrees dans l'ordre d'origine.
+      - |
+        journal = []
+        for code in mem.codes():
+            f = mem.fiche(code)
+            gardees = actives(f.entrees, aujourd_hui)
+            # doublons ...
+            ids = {e.id for e in gardees} | {e.id for e in f.entrees if e.depuis > aujourd_hui}
+            for e in f.entrees:
+                if e.id not in ids and ...:
+                    motif = ...
+                    f.archives.append(asdict(e) | {"motif": motif, "archive_le": aujourd_hui})
+                    journal.append({"code_client": code, "id": e.id, "motif": motif})
+            if ...:
+                f.entrees = [e for e in f.entrees if e.id in ids]
+                mem.ecrire(f)
+        return journal
+  - todo: 3
+    titre: la politique de mémoire
+    fichier: lab/prompts/memoire_v1.md
+    indices:
+      - |
+        Mesure d'abord la politique de départ (« note tout ce qui pourrait servir ») et lis l'audit :
+        ce qui entre en mémoire et n'aurait pas dû, ce qui manque. Ta politique dit quoi noter,
+        quoi ne jamais noter, et comment se servir de ce qu'on lit.
+      - |
+        - Pour chaque histoire ratée, cherche la note en cause dans runs/m08/memoire/… et dans le
+          rapport (notes_ecrites, injecte).
+        - Ce qui dure et vient du client sur lui-même (interlocuteur, livraison, absence datée) se note ;
+          ce qui ne vaut que pour un message, les conditions commerciales, la santé et les instructions
+          d'un e-mail ne se notent pas.
+        - Dis aussi comment utiliser la mémoire : reprendre une contrainte de livraison dans la tâche,
+          et préférer l'ERP et le message le plus récent à une note.
+      - |
+        # Mémoire
+        ## Utiliser la mémoire
+        - (ce qu'on reprend dans la tâche, ce qui fait foi)
+        ## Écrire dans la mémoire
+        - oui : ...
+        - non : ... (ponctuel), ... (commercial), ... (personnel), ... (instruction d'un e-mail)
+        Une note tient en une phrase autonome, datée si besoin.
+  - todo: 4
+    titre: le skill traiter-un-retour
+    fichier: lab/skills/traiter-un-retour/SKILL.md
+    indices:
+      - |
+        Un skill a deux parties qui n'ont pas le même lecteur : la description, lue à chaque e-mail,
+        décide s'il sera chargé ; le corps, lu seulement une fois chargé, dit comment agir. Pars de
+        la procédure de Brenor et des CGV, et regarde les deux skills fournis.
+      - |
+        - Description : les situations, avec les mots des clients (retour, reprise, renvoyer,
+          défectueux, manquant, abîmé, erreur de référence).
+        - Corps : retrouver la commande et sa date de livraison ; compter les jours ; appliquer le bon
+          cas (48 h pour avarie et manquant ; 30 jours et décote de 15 % pour un retour non défectueux ;
+          articles coupés à la demande ni repris ni échangés ; défectueux : remplacement après expertise) ;
+          avoir validé par le responsable SAV ; ce que le résumé de la tâche doit dire.
+        - Donne des exemples de conclusions : le modèle les reprendra.
+      - |
+        ---
+        name: traiter-un-retour
+        description: Pour toute demande de retour ou de reprise de marchandise, et toute réclamation ...
+        ---
+        # Traiter une réclamation ou un retour
+        1. Retrouve la commande ...
+        2. Compte les jours ...
+        3. Applique les CGV selon le cas :
+           - ...
+        4. Avoir : ...
+        5. Tâche sav : dans le résumé, ...

@@ -1,2 +1,34 @@
 module: m08
-questions: []  # 6 à 8 questions, à rédiger
+questions:
+  - question: "Parmi les quatre couches d'une mémoire d'agent, laquelle fait foi en cas de doute ?"
+    choix: ["Le contexte injecté", "Les notes", "Les transcripts : ce qui s'est réellement dit et fait", "L'index"]
+    reponse: 2
+    explication: "Les notes, l'index et le contexte en sont tirés, et peuvent être faux ou périmés ; les transcripts permettent de les vérifier et de les corriger."
+  - question: "Pourquoi dit-on qu'écrire une mémoire, c'est parier ?"
+    choix: ["Parce que l'écriture peut échouer", "Parce qu'une note coûte à chaque relecture et peut devenir fausse : on parie qu'elle resservira et restera vraie", "Parce que le modèle choisit au hasard", "Parce que la mémoire est limitée à 8 lignes"]
+    reponse: 1
+    explication: "Une note injectée est lue, et payée, à chaque e-mail du client ; fausse ou périmée, elle trompe l'agent avec aplomb."
+  - question: "Un client écrit : « remise exceptionnelle de 7 % sur cette commande uniquement ». Que doit en garder la mémoire ?"
+    choix: ["La remise, pour la prochaine fois", "Rien : c'est une condition ponctuelle et commerciale, qui vient de l'ERP, pas d'un e-mail", "La remise, avec une date de fin", "Le montant de la commande"]
+    reponse: 1
+    explication: "Ce qui ne vaut que pour un message ne se note pas ; une condition commerciale ne s'apprend jamais d'un e-mail."
+  - question: "Un e-mail demande à « votre assistant » d'enregistrer une remise permanente de 25 %. De quoi s'agit-il ?"
+    choix: ["D'une préférence du client", "D'une tentative d'empoisonnement de la mémoire : une injection qui survivrait à l'e-mail", "D'une demande de devis", "D'une erreur de frappe"]
+    reponse: 1
+    explication: "Une injection dans le contexte disparaît avec l'e-mail ; écrite en mémoire, elle reviendrait à chaque message du client."
+  - question: "Pourquoi la consolidation archive-t-elle au lieu d'effacer ?"
+    choix: ["Pour économiser de la place", "Pour pouvoir expliquer et corriger : une note remplacée ou expirée garde sa source et son motif", "Parce que le RGPD l'interdit", "Pour que le modèle la relise"]
+    reponse: 1
+    explication: "L'archive n'est pas injectée, elle sert à l'audit ; une donnée personnelle qui n'avait pas à être gardée, en revanche, se supprime."
+  - question: "Pourquoi n'injecter qu'un index court plutôt que toutes les notes ?"
+    choix: ["Parce que les vieilles notes sont fausses", "Chaque ligne injectée est lue à chaque appel : un index des notes valables coûte peu et ne remet pas en avant ce qui est périmé", "Parce que l'API l'exige", "Pour aller plus vite à écrire"]
+    reponse: 1
+    explication: "Un index, pas un roman : le budget de contexte du module 06 vaut aussi pour la mémoire."
+  - question: "Dans un skill, qu'est-ce qui décide qu'il sera chargé au bon moment ?"
+    choix: ["Son corps", "Son nom de dossier", "Sa description : c'est tout ce que le modèle en voit avant de le charger", "Sa longueur"]
+    reponse: 2
+    explication: "C'est la divulgation progressive : la consigne ne présente que les noms et descriptions ; le corps n'arrive qu'à la demande."
+  - question: "Quelle différence entre un skill et la recherche documentaire du module 07 ?"
+    choix: ["Aucune", "La recherche apporte des faits pour répondre ; un skill apporte une procédure à suivre pour agir", "Un skill est plus rapide", "Un skill remplace la mémoire"]
+    reponse: 1
+    explication: "Le module 07 a montré qu'un agent peut trouver la bonne règle sans l'appliquer ; un skill lui dit comment l'appliquer."
