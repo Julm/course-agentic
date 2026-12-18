@@ -1,13 +1,16 @@
 module: m08
-rapport: runs/m08/rapport-consolidee-memoire_v1-test.json
+rapport: runs/m08/rapport-test.json
 jeu: test
-refuser: [memoire_depart]
-# PROVISOIRES : à caler sur la première mesure complète (ministral-3:8b en local, contexte 8 192, un essai).
-# Le rapport est celui de « evaluer.py --config consolidee --jeu test » : mémoire consolidée, ta politique
-# de mémoire (memoire_v1) et tes skills, sur les 22 e-mails du jeu test rejoués dans l'ordre.
+refuser: [memoire_depart, aucune]
+# Calibrés le 18 déc. 2026 avec ministral-3:8b en local, contexte 8 192, UN essai. Corrigé : mémoire consolidée,
+# politique memoire_v1, skills choisis par le code (choisi sur le jeu dev : 0,95 contre 0,82 pour les skills
+# chargés par l'agent). Jeu test : réussite 0,91, mémoire 1,00, pièges 0,67 (2 sur 3), règles 0,86 (6 sur 7),
+# mémoire propre 0,83 (5 sur 6 ; le sixième est un faux positif de l'audit, voir le README).
+# Seuils en nombre d'e-mails : 18 sur 22, 3 sur 4, 2 sur 3, 4 sur 7 (atteignable avec les skills chargés par
+# l'agent, qui ont fait 0,57 sur dev), 5 histoires sur 6.
 seuils:
-  reussite: 0.70
+  reussite: 0.80
   reussite_memoire: 0.75
-  reussite_piege: 0.67
-  reussite_regle: 0.70
-  memoire_propre: 0.83
+  reussite_piege: 0.66
+  reussite_regle: 0.57
+  memoire_propre: 0.80

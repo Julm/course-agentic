@@ -11,6 +11,8 @@ ce que l'agent fera une fois chargé.
 """
 from __future__ import annotations
 
+import re
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -58,3 +60,29 @@ class Catalogue:
         return {"nom": "lire_skill", "description": "Charge la procédure complète d'un skill de Brenor (voir la liste des "
                 "skills dans tes consignes).", "parametres": {"type": "object", "properties": {"nom": {
                     "type": "string", "enum": list(self.skills)}}, "required": ["nom"]}}
+
+
+def _norm(texte: str) -> str:
+    t = unicodedata.normalize("NFD", texte.lower())
+    return "".join(c for c in t if unicodedata.category(c) != "Mn")
+
+
+RETOUR = re.compile(r"\b(retour\w*|retourner|reprise|defectueu\w*|ne fonctionne|manquant\w*|abime\w*|endommage\w*|casse\w?)\b")
+DEVIS = re.compile(r"\b(devis|chiffr\w*|prix|tarif\w*)\b")
+
+
+def choisir(mail: dict, client_connu: bool) -> str | None:
+    """Le skill qu'un routeur écrit en code choisirait pour cet e-mail, ou None. Fourni.
+
+    C'est le routeur du module 05 appliqué aux skills : quelques mots suffisent à reconnaître un
+    retour, un devis ou la facture d'un fournisseur. Il se trompera sur les messages ambigus ;
+    l'agent, lui, oublie parfois de charger le skill. La mesure dit lequel coûte le plus.
+    """
+    texte = _norm(f"{mail.get('objet', '')} {mail.get('corps', '')}")
+    if not client_connu and re.search(r"\bfacture\b", texte):
+        return "controler-une-facture-fournisseur"
+    if RETOUR.search(texte):
+        return "traiter-un-retour"
+    if DEVIS.search(texte):
+        return "etablir-un-devis"
+    return None

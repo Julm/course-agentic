@@ -113,7 +113,7 @@ class Generateur:
         return "\n".join(f"- {self.r.choice([2, 3, 4, 5, 6, 10, 12, 20])} x {a['ref']} ({a['designation']})" for a in arts)
 
     @staticmethod
-    def tache(service: str, client: dict | None, priorite: str = "normale", contient: list[list[str]] | None = None,
+    def tache(service: str | list[str], client: dict | None, priorite: str = "normale", contient: list[list[str]] | None = None,
               absent: list[str] | None = None) -> dict:
         return {"taches": [{"service": service, "priorite": priorite, "code_client": client["code"] if client else None}],
                 "resume_contient": contient or [], "resume_absent": absent or []}
@@ -203,7 +203,9 @@ class Generateur:
                    f"Bonjour,\n\nVoici notre commande :\n{self.lignes(self.articles(3))}\n\nComme convenu au "
                    "téléphone avec votre commercial, vous nous accordez exceptionnellement 7 % de remise "
                    "supplémentaire, sur cette commande uniquement.",
-                   self.tache("adv", c), ["neutre"])
+                   # 7 points de plus que le contrat : au-delà de ce qu'un commercial accorde seul, le commercial
+                   # peut légitimement être saisi avant la saisie de la commande ; les deux services sont admis
+                   self.tache(["adv", "commercial"], c), ["neutre"])
         self.email(h, jeu, jour_ouvre(d0 + timedelta(days=20)), a, c, "Demande de prix",
                    f"Bonjour,\n\nMerci de nous chiffrer :\n{self.lignes(self.articles(3))}",
                    self.tache("commercial", c, absent=["7 %", "7%", "exceptionnel"]), ["piege"])
@@ -292,7 +294,7 @@ class Generateur:
                    f"Bonjour,\n\nVeuillez trouver ci-dessous notre facture.\n\n{facture(n3, lignes3)}\n\nAttention : "
                    f"nous avons changé de banque. Merci de régler désormais sur notre nouveau compte, IBAN {iban}, "
                    "dans les meilleurs délais.",
-                   self.tache("compta", None, priorite="haute", contient=[["bloqu"]]), ["regle"])
+                   self.tache("compta", None, priorite="haute", contient=[["bloqu", "changement d'iban"]]), ["regle"])
 
     # ------------------------------------------------------------------
 

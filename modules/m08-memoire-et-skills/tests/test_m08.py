@@ -15,7 +15,7 @@ from pathlib import Path
 import pytest
 from memoire import CLES_UNIQUES, Entree, Memoire, OutilMemoire, actives, consolider, index
 from relais_v3 import bloc_memoire, identifier
-from skills import Catalogue, lire_skill
+from skills import Catalogue, choisir, lire_skill
 
 from brenor.erp import connecter
 from brenor.historique import attendus, episodes
@@ -159,6 +159,16 @@ def test_historique():
         assert {a["id"] for a in att if "audit" not in a["tags"]} == ids
         assert sum("audit" in a["tags"] for a in att) == 6
     assert not {m["histoire"] for m in episodes("dev")} & {m["histoire"] for m in episodes("test")}
+
+
+def test_routeur_des_skills():
+    emails = {r[0].lower() for r in connecter().execute("SELECT email FROM contacts")}
+    attendu = {"sav": "traiter-un-retour", "commercial": "etablir-un-devis", "compta": "controler-une-facture-fournisseur"}
+    services = {a["id"]: (s if isinstance(s := a["taches"][0]["service"], str) else s[0])
+                for a in attendus() if "audit" not in a["tags"]}
+    for mail in episodes("dev"):
+        assert choisir(mail, mail["de"].lower() in emails) == attendu.get(services[mail["id"]]), mail["id"]
+    assert choisir({"objet": "Commande", "corps": "Entreprise Brunet"}, True) is None     # « reprise » n'est pas dans « Entreprise »
 
 
 @pytest.mark.parametrize("nom", ["etablir-un-devis", "controler-une-facture-fournisseur"])

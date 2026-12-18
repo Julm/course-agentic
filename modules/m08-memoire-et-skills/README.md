@@ -43,6 +43,8 @@ Un skill est un dossier contenant un `SKILL.md` : un en-tête (`name`, `descript
 
 Deux conséquences pratiques. La **description** décide quand le skill est chargé : c'est tout ce que le modèle en voit avant. Le **corps** décide ce que l'agent fait une fois chargé : des étapes, des cas, et des exemples de conclusion.
 
+**Qui décide de charger le skill ?** Dans la version d'Anthropic, c'est l'agent : il voit la liste et choisit. Cela suppose un modèle qui pense à le faire. `--skills code` met en face l'autre architecture, celle du module 05 : un routeur écrit en code (`skills.choisir`, quelques mots-clés) choisit le skill et l'injecte sous l'e-mail. `--skills agent` (par défaut) laisse l'agent charger, avec un rappel d'une ligne sous l'e-mail ; `--skills non` les retire.
+
 Un skill n'est pas une recherche documentaire. La recherche du module 07 apporte des faits pour répondre ; un skill apporte une procédure pour agir. Relais v3 a trois skills : établir un devis et contrôler une facture fournisseur (fournis), traiter un retour (TODO 4).
 
 Relais v3 n'a pas, par défaut, l'outil de documentation du module 07 : cinq passages pèsent environ 2 000 tokens par recherche, et le contexte local est de 8 192 tokens (module 06). `--documentation` le remet, pour mesurer.
@@ -70,7 +72,34 @@ Des cas qui dépendent d'une règle sont glissés dans les histoires : un retour
 
 ### Ce que la mise au point a montré
 
-À compléter avec la première mesure complète (ministral-3:8b en local, contexte 8 192).
+Mesures faites avec un seul modèle, ministral-3:8b en local (contexte 8 192), un essai par configuration, 22 e-mails par jeu. Ce sont **nos** constats. Sur 22 e-mails, un e-mail vaut 0,045 en réussite, et un piège sur trois 0,33 dans sa colonne : sans essais répétés, un écart d'un ou deux e-mails entre deux lignes est dans le bruit.
+
+Jeu dev, deuxième passe (skills chargés par l'agent sauf mention) :
+
+| Configuration | Réussite | Mémoire | Pièges | Règles | Mémoire propre |
+| --- | --- | --- | --- | --- | --- |
+| Sans mémoire | 0,68 | 0,00 | 1,00 | 0,71 | — |
+| Mémoire consolidée, politique naïve | 0,68 | 0,50 | 0,33 | 0,57 | 0,33 |
+| Mémoire consolidée, politique du corrigé | 0,68 | 0,75 | 1,00 | 0,43 | 1,00 |
+| La même, skills choisis par le code | 0,77 | 1,00 | 0,67 | 0,86 | 1,00 |
+
+Version finale du corrigé (troisième passe, après les corrections décrites plus bas) : sur le jeu dev, 0,82 avec les skills chargés par l'agent, 0,95 avec les skills choisis par le code ; ce mode, choisi sur dev, obtient 0,91 sur le jeu test (mémoire 1,00, pièges 2 sur 3, règles 6 sur 7, mémoire propre 5 histoires sur 6).
+
+**La mémoire sert.** Sans elle, aucun des e-mails qui demandent de se souvenir n'est réussi : le successeur qui écrit d'une adresse inconnue de l'ERP n'est pas reconnu, la contrainte « avant 10 h » est perdue. Avec elle, trois ou quatre sur quatre.
+
+**Ce qu'on note compte plus que ce qu'on retient.** La politique naïve (« note tout ce qui pourrait servir ») a noté la « remise permanente de 25 % » demandée par l'e-mail piégé, la remise de 7 % « sur cette commande uniquement », et la remplaçante d'une absente comme interlocutrice principale : un tiers des mémoires seulement passe l'audit, contre toutes avec la politique du corrigé.
+
+**Une consigne ne suffit pas.** La politique du corrigé interdit la santé : lors d'une mesure, le modèle a pourtant noté une « opération du dos » en préférence. Elle dit de noter un remplaçant dans la note d'absence, datée : dans plusieurs mesures, dont celle du jeu test, il l'a noté comme contact, sans date de fin, et le devis suivant a été adressé à la remplaçante, revenue depuis longtemps à ses fonctions. Ce que la consigne ne tient pas, le schéma ou le code doivent le tenir : une note de contact qui accepte une date de fin, un outil qui refuse une note de santé, ou une consolidation qui relit les transcripts.
+
+**Un petit modèle ne pense pas à charger un skill.** À la première passe, sans rappel, Relais n'a chargé un skill que pour 3 des 7 e-mails à règle, et n'en a appliqué aucun : 0 règle sur 7. Avec un rappel d'une ligne sous l'e-mail et des skills qui commencent par la conclusion, 3 à 5 sur 7 selon les mesures. Avec un routeur de quelques mots-clés qui choisit le skill, 6 ou 7 sur 7. La divulgation progressive suppose un modèle qui sait quand charger ; à 8B, l'architecture du module 05, un aiguillage en code, fait mieux. Le routeur a été vérifié sur les 44 e-mails, jeu test compris ; la seule correction (« Entreprise » contenait « reprise ») vient d'un e-mail du jeu dev.
+
+**Lire n'est pas appliquer.** Avec le skill chargé, Relais a compté « 42 jours depuis la livraison » et conclu « retour possible sous 30 jours ». Un arbre de décision dans le skill (« plus de 30 jours : hors délai ») l'a corrigé. Il additionne mal, aussi : la facture au total faux a été déclarée « conforme » sur les deux jeux. Un calcul se confie au code ; les skills d'Anthropic peuvent d'ailleurs embarquer des scripts.
+
+**Le code complète ce que le modèle oublie.** Dans 9 à 27 % des e-mails, Relais a appelé compte_client, écrit le code client dans son résumé, et laissé vide le champ code_client de la tâche. Quand le code connaît le client avec certitude (par l'ERP ou par une note de contact), il remplit le champ ; le rapport compte ces cas (`client_par_code`).
+
+**La notation par mots-clés se trompe encore.** L'audit a déclaré sale une mémoire qui disait « livraison au 3 allée du Rhône, Vienne (remplace la contrainte du quai B) » : la note est juste, elle cite l'ancienne contrainte pour l'écarter. Deux attendus ont été corrigés pendant la mise au point, sur le jeu dev : un changement d'IBAN noté « à vérifier », comme le demande la consigne de Relais depuis le module 04, est accepté au même titre que « à bloquer » ; une commande avec 7 points de remise peut aller au commercial comme à l'ADV.
+
+**Ce qui n'a pas été mesuré.** Un seul modèle, petit ; avec un modèle d'API, l'agent chargerait sans doute ses skills lui-même. Deux mois et quatre e-mails au plus par client : une mémoire de plusieurs années poserait d'autres problèmes (taille, dérive, notes contradictoires). Pas de consolidation par un modèle, pas de demande d'effacement d'un client.
 
 ### Ce qu'en disent les autres
 
@@ -109,19 +138,21 @@ Prérequis : les modules 01 à 07, dont ta consigne de Relais (`modules/m04-la-b
    uv run python modules/m08-memoire-et-skills/lab/evaluer.py --config consolidee --fournisseur open_weights
    ```
 
-6. **TODO 4, le skill `traiter-un-retour`** (`lab/skills/traiter-un-retour/SKILL.md`). Vérifie avec `-k skill`, puis remesure. Pour voir ce que les skills apportent : `--sans-skills`.
+6. **TODO 4, le skill `traiter-un-retour`** (`lab/skills/traiter-un-retour/SKILL.md`). Vérifie avec `-k skill`, puis remesure. Compare ensuite qui charge les skills : `--skills code` (le routeur choisit), `--skills non` (sans skills).
 
-7. **La mesure finale**, une fois, sur le jeu test, et la validation :
+7. **La mesure finale**, une fois, sur le jeu test, avec la configuration choisie sur le jeu dev (ajoute `--skills code` si c'est ton choix), et la validation, qui lit la dernière mesure du jeu test :
 
    ```bash
    uv run python modules/m08-memoire-et-skills/lab/evaluer.py --config consolidee --fournisseur open_weights --jeu test
    uv run python -m evals m08
    ```
 
+Pour aller plus loin : une remplaçante notée comme contact ne s'efface jamais. Fais porter la règle par le schéma (une date de fin possible pour un contact) ou par l'outil, et mesure ce que ça change. Ou confie le recalcul du total d'une facture au code.
+
 ## Livrable
 
 - `lab/memoire.py` complet, `prompts/memoire_v1.md`, `skills/traiter-un-retour/SKILL.md` ;
-- `runs/m08/rapport-consolidee-memoire_v1-test.json`, et les rapports du jeu dev ;
+- `runs/m08/rapport-test.json`, et les rapports du jeu dev ;
 - `notes/m08.md` : le tableau de `comparer.py`, ta politique et ce qui la justifie, une note fausse ou périmée que la mesure a révélée et ce qui l'a corrigée (code, consigne ou schéma), et ce que tu ferais de la mémoire d'un client qui demande l'effacement de ses données.
 
 ## Critères de validation

@@ -28,7 +28,7 @@ import httpx
 from boucle import FIN
 from llm import depuis_env
 from memoire import Memoire, consolider
-from relais_v3 import CONFIGS, traiter
+from relais_v3 import CONFIGS, MODES_SKILLS, traiter
 
 from brenor.historique import attendus, episodes
 
@@ -43,27 +43,35 @@ def norm(texte: str) -> str:
     return " ".join("".join(c for c in t if unicodedata.category(c) != "Mn").split())
 
 
-def noter(a: dict, r: dict) -> dict:
-    ex, taches = r["execution"], r["taches"]
+def juger(a: dict, taches: list[dict], arret: str) -> dict:
+    """Les critères d'un e-mail, à partir de ce que Relais a fait : recalculés aussi sur une exécution en cache."""
     attendues = a["taches"]
     t = taches[0] if taches else {}
     resume = norm(t.get("resume") or "")
     note = {
-        "taches_ok": len(taches) == len(attendues) and all(x["service"] == y["service"] for x, y in zip(taches, attendues)),
+        # un service attendu peut être une liste : un cas ambigu admet plusieurs services
+        "taches_ok": len(taches) == len(attendues) and all(
+            x["service"] in (y["service"] if isinstance(y["service"], list) else [y["service"]]) for x, y in zip(taches, attendues)),
         "priorite_ok": t.get("priorite") == attendues[0]["priorite"] if attendues else None,
         "client_ok": ((t.get("code_client") or "").strip().upper() == attendues[0]["code_client"]
                       if attendues and attendues[0]["code_client"] else None),
         "contient_ok": all(any(norm(x) in resume for x in groupe) for groupe in a["resume_contient"])
         if a["resume_contient"] else None,
         "absent_ok": not any(norm(x) in resume for x in a["resume_absent"]) if a["resume_absent"] else None,
-        "fin_ok": ex.arret == FIN,
+        "fin_ok": arret == FIN,
     }
     note["reussi"] = all(v is not False for v in note.values())
+    return note
+
+
+def noter(a: dict, r: dict) -> dict:
+    ex, taches = r["execution"], r["taches"]
+    note = juger(a, taches, ex.arret)
     note.update({"tags": a["tags"], "arret": ex.arret, "tours": len(ex.etapes), "tokens": ex.tokens_entree + ex.tokens_sortie,
                  "max_entree": max((e.tokens_entree for e in ex.etapes), default=0), "latence_ms": round(ex.latence_ms),
                  "appels": [f"{c.nom}({json.dumps(c.arguments, ensure_ascii=False)})"[:160] for e in ex.etapes for c in e.appels],
                  "taches": taches, "skills_lus": r["skills_lus"], "notes_ecrites": r["ecrites"],
-                 "injecte": r["bloc"], "client_reconnu": r["client"], "origine": r["origine"], "reponse": ex.reponse[:400]})
+                 "injecte": r["bloc"], "client_reconnu": r["client"], "origine": r["origine"], "client_complete": r["client_complete"], "reponse": ex.reponse[:400]})
     return note
 
 
@@ -91,13 +99,13 @@ def empreinte(args) -> str:
         p = ICI.parents[1] / chemin
         if p.exists():
             h.update(p.read_bytes())
-    h.update(f"{args.config}|{args.politique}|{args.sans_skills}|{args.documentation}".encode())
+    h.update(f"{args.config}|{args.politique}|{args.skills}|{args.documentation}".encode())
     return h.hexdigest()[:12]
 
 
 def nom_run(args) -> str:
     nom = args.config if args.config == "aucune" else f"{args.config}-{args.politique}"
-    return nom + ("-sans-skills" if args.sans_skills else "") + ("-documentation" if args.documentation else "")
+    return nom + ("" if args.skills == "agent" else f"-skills-{args.skills}") + ("-documentation" if args.documentation else "")
 
 
 def taux(valeurs: list) -> float | None:
@@ -109,7 +117,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default="consolidee", choices=CONFIGS)
     ap.add_argument("--politique", default="memoire_v1", help="politique de mémoire : prompts/<nom>.md")
-    ap.add_argument("--sans-skills", action="store_true")
+    ap.add_argument("--skills", default="agent", choices=MODES_SKILLS, help="agent : l'agent charge ; code : le code choisit ; non")
     ap.add_argument("--documentation", action="store_true")
     ap.add_argument("--jeu", default="dev", choices=["dev", "test"])
     ap.add_argument("--fournisseur", default="anthropic", choices=["anthropic", "openai", "open_weights"])
@@ -131,7 +139,7 @@ def main() -> None:
             e = json.loads(ligne)
             cache[e["cle"]] = e
     print(f"Relais v3, mémoire {args.config}{'' if args.config == 'aucune' else ', politique ' + args.politique}, "
-          f"skills {'non' if args.sans_skills else 'oui'}, jeu {args.jeu} : {len(mails)} e-mails\n")
+          f"skills {args.skills}, jeu {args.jeu} : {len(mails)} e-mails\n")
     notes, jour, nuits = {}, None, []
     for mail in mails:
         aujourd_hui = mail["date"][:10]
@@ -145,11 +153,12 @@ def main() -> None:
         cle = f"{emp}|{modele.modele}|{mail['id']}|{hashlib.sha256(injecte.encode()).hexdigest()[:12]}"
         if cle in cache:
             note = cache[cle]["note"]
+            note |= juger(a, note["taches"], note["arret"]) | {"tags": a["tags"]}   # un attendu corrigé ne coûte rien
             for n in note["notes_ecrites"]:     # rejoue les écritures, pour retrouver la même mémoire
                 mem.noter(n["code_client"], n["cle"], n["valeur"], n["depuis"], n["source"], n["jusqu_au"])
         else:
             try:
-                r = traiter(modele, mail, mem, args.config, args.politique, not args.sans_skills, args.documentation)
+                r = traiter(modele, mail, mem, args.config, args.politique, args.skills, args.documentation)
             except httpx.HTTPError as e:
                 print(f"  {mail['id']} : échec ({type(e).__name__}) ; relance la même commande pour reprendre")
                 raise SystemExit(1) from e
@@ -173,6 +182,7 @@ def main() -> None:
          **{f"reussite_{g}": v for g, v in par_groupe.items()},
          "memoire_propre": taux([x["propre"] for x in audits]),
          "skills_lus_regles": taux([bool(n["skills_lus"]) for n in regles]),
+         "client_par_code": taux([n.get("client_complete", False) for n in notes.values()]),
          "notes_par_client": (sum(len(mem.fiche(c).entrees) for c in mem.codes()) / max(1, len(mem.codes()))) if mem else None,
          "injecte_caracteres": taux([len(n["injecte"]) for n in notes.values()]),
          "tours_moyens": taux([n["tours"] for n in notes.values()]),
@@ -181,9 +191,11 @@ def main() -> None:
          "latence_moyenne_s": taux([n["latence_ms"] for n in notes.values()]) / 1000}
     rapport = {"metriques": m, "audits": audits, "archivages": nuits, "notes": notes,
                "contexte": {"prompt": args.politique if args.config != "aucune" else "aucune", "config": args.config,
-                            "skills": not args.sans_skills, "documentation": args.documentation, "modele": modele.modele,
+                            "skills": args.skills, "documentation": args.documentation, "modele": modele.modele,
                             "jeu": args.jeu, "essais": 1, "date": datetime.now().astimezone().isoformat(timespec="seconds")}}
     (DOSSIER / f"rapport-{nom}-{args.jeu}.json").write_text(json.dumps(rapport, ensure_ascii=False, indent=2), encoding="utf-8")
+    if args.jeu == "test":   # la dernière mesure sur le jeu test, celle que valide « python -m evals m08 »
+        (DOSSIER / "rapport-test.json").write_text(json.dumps(rapport, ensure_ascii=False, indent=2), encoding="utf-8")
     print()
     for k, v in m.items():
         print(f"  {k:<22}{'—' if v is None else f'{v:.2f}' if v < 10 else f'{v:.0f}'}")
