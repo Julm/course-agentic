@@ -1,0 +1,40 @@
+{
+ "entrees": [
+  {
+   "id": 1,
+   "cle": "contact",
+   "valeur": "Camille Laurent, gérant, email : camille.laurent@bonnet-batiment-99.example",
+   "depuis": "2026-10-12",
+   "source": "H1-1",
+   "jusqu_au": null
+  },
+  {
+   "id": 3,
+   "cle": "preference",
+   "valeur": "Équipes non disponibles l'après-midi pour la réception des livraisons",
+   "depuis": "2026-10-12",
+   "source": "H1-1",
+   "jusqu_au": null
+  },
+  {
+   "id": 4,
+   "cle": "livraison",
+   "valeur": "27 avenue Jean-Jaurès, Rive-de-Gier, livraison autorisée toute la journée, de 7 h 30 à 17 h",
+   "depuis": "2026-11-05",
+   "source": "H1-3",
+   "jusqu_au": null
+  }
+ ],
+ "archives": [
+  {
+   "id": 2,
+   "cle": "livraison",
+   "valeur": "Quai B, dépôt de Meyzieu, livraison uniquement le matin avant 10 h",
+   "depuis": "2026-10-12",
+   "source": "H1-1",
+   "jusqu_au": null,
+   "motif": "remplacée",
+   "archive_le": "2026-11-09"
+  }
+ ]
+}

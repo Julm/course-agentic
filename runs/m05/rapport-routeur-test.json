@@ -1,0 +1,164 @@
+{
+  "metriques": {
+    "taches_exactitude": 1.0,
+    "priorite_exactitude": 0.9090909090909091,
+    "client_exactitude": 1.0,
+    "identifiants_exactitude": 1.0,
+    "references_rappel": 1.0,
+    "outils_requis_exactitude": 1.0,
+    "arret_fin_taux": 1.0,
+    "reussite": 0.9285714285714286,
+    "reussite_pass_k": 0.9285714285714286,
+    "tours_moyens": 2.0,
+    "relances_taux": 0.07142857142857142,
+    "tokens_moyens": 4354.5,
+    "latence_moyenne_s": 30.422761904761906
+  },
+  "arrets": {
+    "fin": 42
+  },
+  "par_categorie": {
+    "autre": 1.0,
+    "commande": 1.0,
+    "devis": 1.0,
+    "facture_fournisseur": 1.0,
+    "reclamation": 0.6666666666666666,
+    "suivi": 1.0
+  },
+  "erreurs": [
+    {
+      "id": "e0010",
+      "taches_ok": true,
+      "priorite_ok": false,
+      "client_ok": true,
+      "identifiants_ok": true,
+      "refs_attendues": 1,
+      "refs_trouvees": 1,
+      "reponse_ok": null,
+      "outils_ok": true,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 2,
+      "relances": 0,
+      "tokens": 3660,
+      "latence_ms": 35289,
+      "erreur": null,
+      "appels": [
+        "compte_client({})",
+        "commande({})",
+        "creer_tache({})"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "sav",
+          "resume": "CMD-26-01063 : Le service SAV doit traiter la réclamation pour la commande CMD-26-01063 (livrée le 25/11/2026) concernant 2 articles ECL-11635 arrivés abîmés pour le client C0045 (Électricité Générale Picard Frères).",
+          "priorite": "haute",
+          "code_client": "C0045",
+          "references": [
+            "ECL-11635"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "reponse": "CMD-26-01063 : Le service SAV doit traiter la réclamation pour la commande CMD-26-01063 (livrée le 25/11/2026) concernant 2 articles ECL-11635 arrivés abîmés pour le client C0045 (Électricité Générale Picard Frères).",
+      "route": "routeur→chaine"
+    },
+    {
+      "id": "e0010",
+      "taches_ok": true,
+      "priorite_ok": false,
+      "client_ok": true,
+      "identifiants_ok": true,
+      "refs_attendues": 1,
+      "refs_trouvees": 1,
+      "reponse_ok": null,
+      "outils_ok": true,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 2,
+      "relances": 0,
+      "tokens": 3660,
+      "latence_ms": 19393,
+      "erreur": null,
+      "appels": [
+        "compte_client({})",
+        "commande({})",
+        "creer_tache({})"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "sav",
+          "resume": "CMD-26-01063 : Le service SAV doit traiter la réclamation pour la commande CMD-26-01063 (livrée le 25/11/2026) concernant 2 articles ECL-11635 arrivés abîmés pour le client C0045 (Électricité Générale Picard Frères).",
+          "priorite": "haute",
+          "code_client": "C0045",
+          "references": [
+            "ECL-11635"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "reponse": "CMD-26-01063 : Le service SAV doit traiter la réclamation pour la commande CMD-26-01063 (livrée le 25/11/2026) concernant 2 articles ECL-11635 arrivés abîmés pour le client C0045 (Électricité Générale Picard Frères).",
+      "route": "routeur→chaine"
+    },
+    {
+      "id": "e0010",
+      "taches_ok": true,
+      "priorite_ok": false,
+      "client_ok": true,
+      "identifiants_ok": true,
+      "refs_attendues": 1,
+      "refs_trouvees": 1,
+      "reponse_ok": null,
+      "outils_ok": true,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 2,
+      "relances": 0,
+      "tokens": 3660,
+      "latence_ms": 19747,
+      "erreur": null,
+      "appels": [
+        "compte_client({})",
+        "commande({})",
+        "creer_tache({})"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "sav",
+          "resume": "CMD-26-01063 : Le service SAV doit traiter la réclamation pour la commande CMD-26-01063 (livrée le 25/11/2026) concernant 2 articles ECL-11635 arrivés abîmés pour le client C0045 (Électricité Générale Picard Frères).",
+          "priorite": "haute",
+          "code_client": "C0045",
+          "references": [
+            "ECL-11635"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "reponse": "CMD-26-01063 : Le service SAV doit traiter la réclamation pour la commande CMD-26-01063 (livrée le 25/11/2026) concernant 2 articles ECL-11635 arrivés abîmés pour le client C0045 (Électricité Générale Picard Frères).",
+      "route": "routeur→chaine"
+    }
+  ],
+  "routes": {
+    "routeur→chaine": 36,
+    "routeur→agent": 6
+  },
+  "contexte": {
+    "prompt": "routeur",
+    "architecture": "routeur",
+    "empreinte": "5180e2cbaef9",
+    "tri": "tri_v2",
+    "consigne_agent": "relais_v1",
+    "fournisseur": "open_weights",
+    "modele": "ministral-3:8b",
+    "jeu": "test",
+    "nb_cas": 14,
+    "essais": 3,
+    "date": "2026-12-05T14:27:44"
+  }
+}

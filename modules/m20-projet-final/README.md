@@ -18,7 +18,7 @@ Concevoir, évaluer, sécuriser et livrer ton propre agent sur un cas réel.
 
 ## Lab
 
-Un flux réel, idéalement de l'entreprise de l'apprenant ou d'un client Lighteed.
+Un flux réel, idéalement de l'entreprise de l'apprenant.
 
 ## Livrable
 

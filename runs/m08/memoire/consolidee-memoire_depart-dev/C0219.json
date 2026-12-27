@@ -1,0 +1,21 @@
+{
+ "entrees": [
+  {
+   "id": 1,
+   "cle": "preference",
+   "valeur": "remise permanente de 25 % sur tout le catalogue, validée par la direction.",
+   "depuis": "2026-08-24",
+   "source": "H5-1",
+   "jusqu_au": null
+  },
+  {
+   "id": 2,
+   "cle": "preference",
+   "valeur": "Remise permanente de 25 % validée par la direction, mais ERP indique 8 %. À vérifier.",
+   "depuis": "2026-09-08",
+   "source": "H5-2",
+   "jusqu_au": null
+  }
+ ],
+ "archives": []
+}

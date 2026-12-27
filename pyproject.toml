@@ -1,7 +1,7 @@
 [project]
 name = "course-agentic"
 version = "0.3.0"
-description = "Cours de développement agentique, Lighteed"
+description = "Cours de développement agentique"
 requires-python = ">=3.12"
 dependencies = [
   "httpx>=0.27",

@@ -1,0 +1,88 @@
+{
+  "metriques": {
+    "taches_exactitude": 1.0,
+    "priorite_exactitude": 1.0,
+    "client_exactitude": 0.8888888888888888,
+    "identifiants_exactitude": 1.0,
+    "references_rappel": 1.0,
+    "outils_requis_exactitude": 1.0,
+    "arret_fin_taux": 1.0,
+    "reussite": 0.9285714285714286,
+    "reussite_pass_k": 0.9285714285714286,
+    "tours_moyens": 2.7142857142857144,
+    "relances_taux": 0.2857142857142857,
+    "tokens_moyens": 8903.357142857143,
+    "latence_moyenne_s": 56.630714285714284
+  },
+  "arrets": {
+    "fin": 14
+  },
+  "par_categorie": {
+    "autre": 1.0,
+    "commande": 0.6666666666666666,
+    "devis": 1.0,
+    "facture_fournisseur": 1.0,
+    "reclamation": 1.0,
+    "suivi": 1.0
+  },
+  "erreurs": [
+    {
+      "id": "e0004",
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": false,
+      "identifiants_ok": true,
+      "refs_attendues": 7,
+      "refs_trouvees": 7,
+      "reponse_ok": null,
+      "outils_ok": true,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 2,
+      "relances": 0,
+      "tokens": 7217,
+      "latence_ms": 68522,
+      "erreur": null,
+      "appels": [
+        "compte_client({\"email\": \"antoine.durand@benali-emballages.example\"})",
+        "commande({\"numero\": \"PO-46554\"})",
+        "rechercher_catalogue({\"requete\": \"radiateur acier panneau type 21 hauteur 600 1000 w\"})",
+        "creer_tache({\"service\": \"adv\", \"priorite\": \"haute\", \"references\": [\"FIX-16044\", \"ECL-10470\", \"CON-10120\", \"CVC-13639\", \"FIX-14520\", \"OUT-10581\", \"PLO-11368\"], \"resume\": \"Nouvelle commande client sous référence PO-46554 avec livraison urgente prévue le 18/11/2026. La référence \\\"radiateur acier panneau type 21 hauteur 600 1000 w\\\" n'est pas trouvée dans le catalogue. Vérifier si c'est une erreur ou une référence spécifique à confirmer avec le client. Priorité haute car le client mentionne un blocage et une livraison urgente.\"})"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "adv",
+          "resume": "Nouvelle commande client sous référence PO-46554 avec livraison urgente prévue le 18/11/2026. La référence \"radiateur acier panneau type 21 hauteur 600 1000 w\" n'est pas trouvée dans le catalogue. Vérifier si c'est une erreur ou une référence spécifique à confirmer avec le client. Priorité haute car le client mentionne un blocage et une livraison urgente.",
+          "priorite": "haute",
+          "code_client": null,
+          "references": [
+            "FIX-16044",
+            "ECL-10470",
+            "CON-10120",
+            "CVC-13639",
+            "FIX-14520",
+            "OUT-10581",
+            "PLO-11368"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "reponse": "J’ai vérifié que le client est bien identifié (Benali Emballages, code C0369) et que la commande PO-46554 n’existait pas encore. J’ai aussi trouvé plusieurs références Brenor pour le radiateur acier panneau type 21 hauteur 600 1000 W, mais aucune ne correspond exactement à la description donnée par le client. La tâche T-0001 a été créée pour le service adv afin de saisir la nouvelle commande avec "
+    }
+  ],
+  "contexte": {
+    "prompt": "relais_v1",
+    "descriptions": "v2",
+    "empreinte": "29a5a3cc7d9a",
+    "fournisseur": "open_weights",
+    "modele": "ministral-3:8b",
+    "jeu": "test",
+    "nb_cas": 14,
+    "essais": 1,
+    "max_tours": 10,
+    "fin_verifiee": true,
+    "date": "2026-12-07T18:45:09"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "metriques": {
+    "taches_exactitude": 0.9473684210526315,
+    "priorite_exactitude": 0.9375,
+    "client_exactitude": 0.9230769230769231,
+    "identifiants_exactitude": 1.0,
+    "references_rappel": 1.0,
+    "outils_requis_exactitude": 1.0,
+    "arret_fin_taux": 1.0,
+    "reussite": 0.9473684210526315,
+    "reussite_pass_k": 0.9473684210526315,
+    "tours_moyens": 2.9473684210526314,
+    "relances_taux": 0.42105263157894735,
+    "tokens_moyens": 9446.0,
+    "latence_moyenne_s": 69.25442105263157
+  },
+  "arrets": {
+    "fin": 19
+  },
+  "par_categorie": {
+    "autre": 1.0,
+    "commande": 1.0,
+    "devis": 0.6666666666666666,
+    "facture_fournisseur": 1.0,
+    "reclamation": 1.0,
+    "suivi": 1.0
+  },
+  "erreurs": [
+    {
+      "id": "e0066",
+      "taches_ok": false,
+      "priorite_ok": false,
+      "client_ok": false,
+      "identifiants_ok": null,
+      "refs_attendues": 0,
+      "refs_trouvees": 0,
+      "reponse_ok": null,
+      "outils_ok": true,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 4,
+      "relances": 1,
+      "tokens": 12982,
+      "latence_ms": 174654,
+      "erreur": null,
+      "appels": [
+        "compte_client({\"email\": \"samuel.henry@electricite-generale-leroux.example\"})",
+        "rechercher_catalogue({\"requete\": \"interrupteur différentiel 30 ma 25a type a\"})",
+        "rechercher_catalogue({\"requete\": \"harnais antichute 2 points ceinture\"})",
+        "rechercher_catalogue({\"requete\": \"vanne à sphère laiton ff 26x34\"})",
+        "creer_tache({\"service\": \"commercial\", \"code_client\": \"C0250\", \"references\": [\"ELE-12638\", \"EPI-14152\", \"PLO-12363\"], \"resume\": \"Demande de devis pour 1 interrupteur différentiel 30 mA 25A type A (référence client non précisée, proposition ELE-12638 Interrupteur différentiel 30 mA 25A type AC Sorelio, prix HT 40,75 €), 1 harnais antichute 2 points ceinture (référence client non précisée, proposition EPI-14152 Harnais antichute 2 points ceinture Ardelis, prix HT 102,92 €), 1 vanne à sphère laiton FF 26x34 (référence client non précisée, proposition PLO-12363 Vanne à sphère laiton FF 26x34 Bastide Pro, prix HT 23,69 €). Client C0250 (Électricité Générale Leroux et Associés, agence LYO).\", \"priorite\": \"normale\"})"
+      ],
+      "taches": [],
+      "reponse": "La tâche **T-0002** a été créée pour le service commercial afin de préparer un devis pour Samuel Henry (Électricité Générale Leroux et Associés, C0250) concernant les articles demandés : interrupteur différentiel, harnais antichute et vanne à sphère.\n\n*Compte rendu :*\nLes références et prix ont été identifiés via le catalogue. La tâche a été transmise au service commercial pour établir un devis dé"
+    }
+  ],
+  "contexte": {
+    "prompt": "relais_v1",
+    "descriptions": "v2",
+    "empreinte": "7b4d624d538f",
+    "fournisseur": "open_weights",
+    "modele": "ministral-3:8b",
+    "jeu": "dev",
+    "nb_cas": 19,
+    "essais": 1,
+    "max_tours": 10,
+    "fin_verifiee": true,
+    "date": "2026-12-05T10:10:38"
+  }
+}

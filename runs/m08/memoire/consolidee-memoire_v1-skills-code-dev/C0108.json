@@ -1,0 +1,34 @@
+{
+ "entrees": [
+  {
+   "id": 3,
+   "cle": "contact",
+   "valeur": "Céline Moreau (celine.moreau@renovation-boyer-47.example), Gérante, remplace Aurélie Martin.",
+   "depuis": "2026-10-02",
+   "source": "H3-3",
+   "jusqu_au": null
+  }
+ ],
+ "archives": [
+  {
+   "id": 1,
+   "cle": "absence",
+   "valeur": "Absence de Céline Moreau ; contacter Aurélie Martin (aurelie.martin@renovation-boyer-47.example).",
+   "depuis": "2026-08-31",
+   "source": "H3-1",
+   "jusqu_au": "2026-09-18",
+   "motif": "expirée",
+   "archive_le": "2026-10-02"
+  },
+  {
+   "id": 2,
+   "cle": "contact",
+   "valeur": "Aurélie Martin (aurelie.martin@renovation-boyer-47.example), Responsable achats.",
+   "depuis": "2026-08-31",
+   "source": "H3-1",
+   "jusqu_au": null,
+   "motif": "remplacée",
+   "archive_le": "2026-10-05"
+  }
+ ]
+}

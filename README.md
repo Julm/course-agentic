@@ -1,6 +1,6 @@
 # Développement agentique, de zéro à l'état de l'art
 
-Cours Lighteed pour développeurs : 24 modules, 119 h, en ligne (12 semaines) ou en bootcamp (2 semaines + avant/après).
+Cours pour développeurs : 24 modules, 119 h, en ligne (12 semaines) ou en bootcamp (2 semaines + avant/après).
 
 Fil rouge : **Relais**, l'agent de la boîte de réception partagée de **Brenor**, ETI fictive de négoce B2B.
 

@@ -1,6 +1,6 @@
 # Fiche technique : Boîtes d'encastrement et boîtes de dérivation étanches
 
-*Document fictif, créé pour le cours de développement agentique de Lighteed. Marques et caractéristiques de produits inventées ; les règles de choix rappellent les usages courants et ne remplacent pas les normes.*
+*Document fictif, créé pour un cours de développement agentique. Marques et caractéristiques de produits inventées ; les règles de choix rappellent les usages courants et ne remplacent pas les normes.*
 
 ## Boîtes d'encastrement
 

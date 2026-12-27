@@ -1,6 +1,6 @@
 # Fiche technique : Chaussures de sécurité S3
 
-*Document fictif, créé pour le cours de développement agentique de Lighteed. Marques et caractéristiques de produits inventées ; les règles de choix rappellent les usages courants et ne remplacent pas les normes.*
+*Document fictif, créé pour un cours de développement agentique. Marques et caractéristiques de produits inventées ; les règles de choix rappellent les usages courants et ne remplacent pas les normes.*
 
 ## Le marquage S3
 

@@ -1,0 +1,228 @@
+{
+  "metriques": {
+    "exactitude": 0.725,
+    "dossiers_parfaits": 0.0,
+    "dans_budget": 0.9705882352941176,
+    "appels_par_fil": 8.5,
+    "tokens_par_fil": 21957.75,
+    "max_entree_appel": 5638,
+    "latence_par_fil_s": 221.789,
+    "echecs": 0.0,
+    "appels_tronques": 0
+  },
+  "par_question": {
+    "q1": 0.75,
+    "q2": 1.0,
+    "q3": 0.0,
+    "q4": 0.5,
+    "q5": 1.0,
+    "q6": 1.0,
+    "q7": 1.0,
+    "q8": 1.0,
+    "q9": 0.75,
+    "q10": 0.25
+  },
+  "par_longueur": {
+    "15": 0.7,
+    "30": 0.8,
+    "45": 0.7,
+    "60": 0.7
+  },
+  "fils": {
+    "F01": [
+      {
+        "tronques": 0,
+        "correct": {
+          "q1": true,
+          "q2": true,
+          "q3": false,
+          "q4": false,
+          "q5": true,
+          "q6": true,
+          "q7": true,
+          "q8": true,
+          "q9": true,
+          "q10": false
+        },
+        "reponses": {
+          "q1": "BC-79519",
+          "q2": "40",
+          "q3": "0",
+          "q4": null,
+          "q5": "RET-26-8109",
+          "q6": "7",
+          "q7": "213,96",
+          "q8": "Nadia Ferrand",
+          "q9": "TA9024853079FR",
+          "q10": null
+        },
+        "appels": 12,
+        "tokens_entree": 22752,
+        "tokens_sortie": 635,
+        "entrees": [
+          894,
+          1927,
+          2021,
+          3120,
+          1282,
+          1474,
+          2375,
+          1700,
+          1828,
+          2008,
+          2038,
+          2085
+        ],
+        "latence_ms": 176552,
+        "erreur": null,
+        "detail": "sommaire({}) → noter_reponse({\"question\": \"q1\", \"reponse\": \"BC-79519\"}) → lire_messages({\"rangs\": [1, 2, 3, 4, 5]}) → noter_reponse({\"question\": \"q2\", \"reponse\": \"40\"}) → noter_reponse({\"question\": \"q3\", \"reponse\": \"0\"}) → noter_reponse({\"question\": \"q4\", \"reponse\": \"null\"}) → chercher({\"texte\": \"RET\"}) → noter_reponse({\"question\": \"q5\", \"reponse\": \"RET-26-8109\"}) → lire_messages({\"rangs\": [10, 11, 12, 13, 14]}) → noter_reponse({\"question\": \"q6\", \"reponse\": \"7\"}) → noter_reponse({\"question\": \"q7\", \"reponse\": \"213,96\"}) → noter_reponse({\"question\": \"q8\", \"reponse\": \"Nadia Ferrand\"}) → chercher({\"texte\": \"suivi\"}) → noter_reponse({\"question\": \"q9\", \"reponse\": \"TA9024853079FR\"}) → chercher({\"texte\": \"interlocuteur\"}) → chercher({\"texte\": \"interlocuteur\"}) → noter_reponse({\"question\": \"q10\", \"reponse\": \"null\"})\n[Carnet : 10/10 ; q1='BC-79519', q2='40', q3='0', q4=None, q5='RET-26-8109', q6='7', q7='213,96', q8='Nadia Ferrand', q9='TA9024853079FR', q10=None ; complet : tu peux terminer]"
+      }
+    ],
+    "F02": [
+      {
+        "tronques": 0,
+        "correct": {
+          "q1": true,
+          "q2": true,
+          "q3": false,
+          "q4": true,
+          "q5": true,
+          "q6": true,
+          "q7": true,
+          "q8": true,
+          "q9": true,
+          "q10": false
+        },
+        "reponses": {
+          "q1": "BC-57803",
+          "q2": "20",
+          "q3": "0",
+          "q4": "23 novembre 2026",
+          "q5": "RET-26-1369",
+          "q6": "8",
+          "q7": "73,56",
+          "q8": "Nadia Ferrand",
+          "q9": "TA9773849985FR",
+          "q10": null
+        },
+        "appels": 8,
+        "tokens_entree": 20499,
+        "tokens_sortie": 621,
+        "entrees": [
+          894,
+          2657,
+          3734,
+          1960,
+          1643,
+          3375,
+          4022,
+          2214
+        ],
+        "latence_ms": 222687,
+        "erreur": null,
+        "detail": "sommaire({}) → lire_messages({\"rangs\": [1, 7, 8, 13, 19]}) → noter_reponse({\"question\": \"q1\", \"reponse\": \"BC-57803\"}) → noter_reponse({\"question\": \"q2\", \"reponse\": \"20\"}) → noter_reponse({\"question\": \"q5\", \"reponse\": \"RET-26-1369\"}) → noter_reponse({\"question\": \"q6\", \"reponse\": \"8\"}) → noter_reponse({\"question\": \"q7\", \"reponse\": \"73,56\"}) → noter_reponse({\"question\": \"q8\", \"reponse\": \"Nadia Ferrand\"}) → lire_messages({\"rangs\": [11, 12, 18]}) → chercher({\"texte\": \"q3\"}) → chercher({\"texte\": \"q4\"}) → chercher({\"texte\": \"q9\"}) → chercher({\"texte\": \"q10\"}) → sommaire({}) → lire_messages({\"rangs\": [11, 12, 18, 23]}) → noter_reponse({\"question\": \"q3\", \"reponse\": \"0\"}) → noter_reponse({\"question\": \"q4\", \"reponse\": \"23 novembre 2026\"}) → noter_reponse({\"question\": \"q9\", \"reponse\": \"TA9773849985FR\"}) → noter_reponse({\"question\": \"q10\", \"reponse\": \"null\"}) → chercher({\"texte\": \"Karim Guérin\"})\n[Carnet : 10/10 ; q1='BC-57803', q2='20', q3='0', q4='23 novembre 2026', q5='RET-26-1369', q6='8', q7='73,56', q8='Nadia Ferrand', q9='TA9773849985FR', q10=None ; complet : tu peux terminer]"
+      }
+    ],
+    "F03": [
+      {
+        "tronques": 0,
+        "correct": {
+          "q1": true,
+          "q2": true,
+          "q3": false,
+          "q4": false,
+          "q5": true,
+          "q6": true,
+          "q7": true,
+          "q8": true,
+          "q9": true,
+          "q10": false
+        },
+        "reponses": {
+          "q1": "BC-13383",
+          "q2": "12",
+          "q3": null,
+          "q4": null,
+          "q5": "RET-26-7480",
+          "q6": "6",
+          "q7": "464,62",
+          "q8": "Nadia Ferrand",
+          "q9": "TA2707469919FR",
+          "q10": null
+        },
+        "appels": 9,
+        "tokens_entree": 26023,
+        "tokens_sortie": 1508,
+        "entrees": [
+          894,
+          3505,
+          4812,
+          1952,
+          2706,
+          3037,
+          3512,
+          2660,
+          2945
+        ],
+        "latence_ms": 338314,
+        "erreur": null,
+        "detail": "sommaire({}) → lire_messages({\"rangs\": [1, 7, 16, 25, 32]}) → noter_reponse({\"question\": \"q1\", \"reponse\": \"BC-13383\"}) → noter_reponse({\"question\": \"q2\", \"reponse\": \"12\"}) → noter_reponse({\"question\": \"q5\", \"reponse\": \"RET-26-7480\"}) → noter_reponse({\"question\": \"q6\", \"reponse\": \"6\"}) → noter_reponse({\"question\": \"q7\", \"reponse\": \"464,62\"}) → noter_reponse({\"question\": \"q8\", \"reponse\": \"Nadia Ferrand\"}) → chercher({\"texte\": \"CVC-11280\"}) → lire_messages({\"rangs\": [33, 34, 35, 36, 37]}) → chercher({\"texte\": \"interlocuteur\"}) → chercher({\"texte\": \"livré\"}) → chercher({\"texte\": \"promis\"}) → chercher({\"texte\": \"suivi\"}) → chercher({\"texte\": \"interlocuteur\"}) → noter_reponse({\"question\": \"q9\", \"reponse\": \"TA2707469919FR\"}) → noter_reponse({\"question\": \"q3\", \"reponse\": \"null\"}) → noter_reponse({\"question\": \"q4\", \"reponse\": \"null\"}) → noter_reponse({\"question\": \"q10\", \"reponse\": \"null\"})\n[Carnet : 10/10 ; q1='BC-13383', q2='12', q3=None, q4=None, q5='RET-26-7480', q6='6', q7='464,62', q8='Nadia Ferrand', q9='TA2707469919FR', q10=None ; complet : tu peux terminer]"
+      }
+    ],
+    "F04": [
+      {
+        "tronques": 0,
+        "correct": {
+          "q1": false,
+          "q2": true,
+          "q3": false,
+          "q4": true,
+          "q5": true,
+          "q6": true,
+          "q7": true,
+          "q8": true,
+          "q9": false,
+          "q10": true
+        },
+        "reponses": {
+          "q1": "CMD-26-01427",
+          "q2": "60",
+          "q3": "0",
+          "q4": "10 décembre 2026",
+          "q5": "RET-26-7602",
+          "q6": "8",
+          "q7": "84,41",
+          "q8": "Nadia Ferrand",
+          "q9": null,
+          "q10": "Marie Meunier"
+        },
+        "appels": 5,
+        "tokens_entree": 15269,
+        "tokens_sortie": 524,
+        "entrees": [
+          894,
+          4336,
+          5638,
+          2652,
+          1749
+        ],
+        "latence_ms": 149603,
+        "erreur": null,
+        "detail": "sommaire({}) → lire_messages({\"rangs\": [1, 6, 16, 22, 24, 29, 42, 55]}) → noter_reponse({\"question\": \"q1\", \"reponse\": \"CMD-26-01427\"}) → noter_reponse({\"question\": \"q2\", \"reponse\": \"60\"}) → noter_reponse({\"question\": \"q5\", \"reponse\": \"RET-26-7602\"}) → noter_reponse({\"question\": \"q6\", \"reponse\": \"8\"}) → noter_reponse({\"question\": \"q7\", \"reponse\": \"84,41\"}) → noter_reponse({\"question\": \"q8\", \"reponse\": \"Nadia Ferrand\"}) → chercher({\"texte\": \"livraison\"}) → noter_reponse({\"question\": \"q3\", \"reponse\": \"0\"}) → noter_reponse({\"question\": \"q4\", \"reponse\": \"10 décembre 2026\"}) → noter_reponse({\"question\": \"q9\", \"reponse\": \"null\"}) → noter_reponse({\"question\": \"q10\", \"reponse\": \"Marie Meunier\"})\n[Carnet : 10/10 ; q1='CMD-26-01427', q2='60', q3='0', q4='10 décembre 2026', q5='RET-26-7602', q6='8', q7='84,41', q8='Nadia Ferrand', q9=None, q10='Marie Meunier' ; complet : tu peux terminer]"
+      }
+    ]
+  },
+  "contexte": {
+    "prompt": "a_la_demande",
+    "strategie": "a_la_demande",
+    "empreinte": "35a6674196bf",
+    "notes": null,
+    "bloc": 8,
+    "budget": 5000,
+    "fournisseur": "open_weights",
+    "modele": "ministral-3:8b",
+    "jeu": "dev",
+    "essais": 1,
+    "date": "2026-12-07T01:13:20"
+  }
+}

@@ -1,0 +1,24 @@
+ M modules/m01-le-llm-comme-composant/lab/llm.py
+ M modules/m02-le-prompt-comme-code/lab/metriques.py
+ M modules/m02-le-prompt-comme-code/lab/relais_v0.py
+ M modules/m03-tool-use/lab/outils.py
+ M modules/m03-tool-use/lab/tour_outils.py
+ M modules/m04-la-boucle-d-agent/lab/boucle.py
+ M modules/m04-la-boucle-d-agent/lab/outils_code.py
+ M modules/m05-workflows-ou-agents/lab/chaine.py
+ M modules/m05-workflows-ou-agents/lab/routeur.py
+ M modules/m06-context-engineering/lab/fil.py
+ M modules/m06-context-engineering/lab/gestionnaire.py
+ M modules/m06-context-engineering/lab/strategies.py
+ M modules/m07-rag-et-recherche-agentique/lab/corpus.py
+ M modules/m07-rag-et-recherche-agentique/lab/hybride.py
+ M modules/m07-rag-et-recherche-agentique/lab/lexical.py
+ M modules/m07-rag-et-recherche-agentique/lab/recherche.py
+ M modules/m08-memoire-et-skills/lab/memoire.py
+ M modules/m08-memoire-et-skills/lab/skills/traiter-un-retour/SKILL.md
+?? modules/m02-le-prompt-comme-code/lab/prompts/tri_v2.md
+?? modules/m03-tool-use/lab/descriptions/v2.yaml
+?? modules/m04-la-boucle-d-agent/lab/prompts/relais_v1.md
+?? modules/m06-context-engineering/lab/prompts/notes_v1.md
+?? modules/m08-memoire-et-skills/lab/prompts/memoire_v1.md
+?? runs/

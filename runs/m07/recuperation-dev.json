@@ -1,0 +1,1115 @@
+{
+  "contexte": {
+    "jeu": "dev",
+    "contexte_passages": true,
+    "date": "2026-12-08T00:42:15+01:00",
+    "modele": "ministral-3:8b"
+  },
+  "strategies": {
+    "lexical": {
+      "rappel@1": 0.7272727272727273,
+      "rappel@5": 0.9545454545454546,
+      "mrr@10": 0.8333333333333333,
+      "par_type": {
+        "code": 1.0,
+        "paraphrase": 0.8333333333333334,
+        "regle": 1.0,
+        "technique": 1.0
+      },
+      "appels_modele": 0,
+      "details": [
+        {
+          "id": "r01",
+          "type": "paraphrase",
+          "rang": 2,
+          "sources": [
+            "procedures/retours#",
+            "cgv#4. Réception et réserves",
+            "cgv#2. Prix",
+            "cgv#5. Retours",
+            "cgv#7. Paiement"
+          ]
+        },
+        {
+          "id": "r03",
+          "type": "regle",
+          "rang": 1,
+          "sources": [
+            "cgv#3. Livraison",
+            "cgv#4. Réception et réserves",
+            "cgv#1. Commandes",
+            "cgv#5. Retours",
+            "presentation#Qui fait quoi"
+          ]
+        },
+        {
+          "id": "r05",
+          "type": "regle",
+          "rang": 1,
+          "sources": [
+            "cgv#5. Retours",
+            "procedures/retours#",
+            "cgv#2. Prix",
+            "presentation#Niveaux d'urgence",
+            "procedures/devis#"
+          ]
+        },
+        {
+          "id": "r07",
+          "type": "regle",
+          "rang": 1,
+          "sources": [
+            "cgv#7. Paiement",
+            "procedures/controle-facture-fournisseur#",
+            "presentation#Règles qui engagent l'entreprise",
+            "presentation#Niveaux d'urgence",
+            "fiches/conduits#Choisir le diamètre"
+          ]
+        },
+        {
+          "id": "r09",
+          "type": "paraphrase",
+          "rang": 1,
+          "sources": [
+            "procedures/controle-facture-fournisseur#",
+            "presentation#Règles qui engagent l'entreprise",
+            "presentation#Niveaux d'urgence",
+            "fiches/vases-expansion#Prégonflage",
+            "presentation#Qui fait quoi"
+          ]
+        },
+        {
+          "id": "r11",
+          "type": "regle",
+          "rang": 1,
+          "sources": [
+            "procedures/devis#",
+            "presentation#Qui fait quoi",
+            "presentation#Niveaux d'urgence",
+            "procedures/controle-facture-fournisseur#",
+            "cgv#2. Prix"
+          ]
+        },
+        {
+          "id": "r12",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/disjoncteurs#Choisir le calibre",
+            "fiches/cables-energie#Choisir la section",
+            "fiches/conduits#Choisir le diamètre",
+            "fiches/contacteurs#Choisir",
+            "fiches/differentiels#Type AC ou type A"
+          ]
+        },
+        {
+          "id": "r15",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/differentiels#Type AC ou type A",
+            "fiches/differentiels#Références Brenor",
+            "fiches/disjoncteurs#Installation",
+            "fiches/cables-energie#Choisir la section",
+            "fiches/conduits#Choisir le diamètre"
+          ]
+        },
+        {
+          "id": "r17",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/boites#Boîtes de dérivation étanches",
+            "fiches/boites#Références Brenor"
+          ]
+        },
+        {
+          "id": "r19",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/raccords-sertir#Profils de sertissage",
+            "fiches/raccords-sertir#Pinces",
+            "fiches/tubes-plomberie#Multicouche",
+            "fiches/raccords-sertir#Références Brenor",
+            "fiches/raccords-sertir#Références Brenor"
+          ]
+        },
+        {
+          "id": "r21",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/vannes#Désignation des filetages",
+            "fiches/vannes#Références Brenor",
+            "fiches/vannes#Vannes à sphère",
+            "fiches/vannes#Références Brenor",
+            "fiches/tubes-plomberie#Multicouche"
+          ]
+        },
+        {
+          "id": "r23",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/reducteur-groupe-securite#Réducteur de pression",
+            "fiches/reducteur-groupe-securite#Groupe de sécurité",
+            "fiches/reducteur-groupe-securite#Références Brenor",
+            "fiches/vannes#Vannes à sphère",
+            "fiches/circulateurs#Réglage"
+          ]
+        },
+        {
+          "id": "r25",
+          "type": "code",
+          "rang": 2,
+          "sources": [
+            "fiches/circulateurs#Références Brenor",
+            "fiches/circulateurs#Lire la désignation",
+            "presentation#",
+            "cgv#1. Commandes",
+            "fiches/vannes#Désignation des filetages"
+          ]
+        },
+        {
+          "id": "r27",
+          "type": "technique",
+          "rang": 2,
+          "sources": [
+            "fiches/ventilation#Autoréglable ou hygroréglable",
+            "fiches/ventilation#Débits des bouches",
+            "fiches/ventilation#Références Brenor",
+            "fiches/robinets-thermostatiques#Usage",
+            "fiches/ventilation#"
+          ]
+        },
+        {
+          "id": "r29",
+          "type": "paraphrase",
+          "rang": 1,
+          "sources": [
+            "fiches/masques#Choisir",
+            "presentation#Règles qui engagent l'entreprise",
+            "fiches/masques#Références Brenor",
+            "cgv#1. Commandes",
+            "fiches/chevilles#Choisir selon le support"
+          ]
+        },
+        {
+          "id": "r31",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/harnais#Contrôle",
+            "fiches/harnais#Références Brenor",
+            "fiches/harnais#Modèles",
+            "fiches/harnais#",
+            "cgv#4. Réception et réserves"
+          ]
+        },
+        {
+          "id": "r33",
+          "type": "code",
+          "rang": 1,
+          "sources": [
+            "fiches/disjoncteurs#Références Brenor",
+            "fiches/disjoncteurs#Références Brenor",
+            "fiches/contacteurs#Références Brenor",
+            "fiches/disjoncteurs#Courbe C ou courbe D",
+            "procedures/retours#"
+          ]
+        },
+        {
+          "id": "r35",
+          "type": "paraphrase",
+          "rang": 1,
+          "sources": [
+            "fiches/contacteurs#Choisir",
+            "fiches/radiateurs#Description",
+            "procedures/devis#",
+            "fiches/cables-energie#Choisir la section",
+            "fiches/tableaux#Tableaux électriques"
+          ]
+        },
+        {
+          "id": "r37",
+          "type": "paraphrase",
+          "rang": null,
+          "sources": [
+            "fiches/evacuation-pvc#Choisir le diamètre"
+          ]
+        },
+        {
+          "id": "r40",
+          "type": "technique",
+          "rang": 3,
+          "sources": [
+            "fiches/robinets-thermostatiques#Usage",
+            "fiches/radiateurs#Références Brenor",
+            "fiches/radiateurs#Dimensionner",
+            "fiches/robinets-thermostatiques#Où ne pas en poser",
+            "fiches/eclairage-led#Références Brenor"
+          ]
+        },
+        {
+          "id": "r42",
+          "type": "paraphrase",
+          "rang": 1,
+          "sources": [
+            "fiches/bornes#Usage",
+            "fiches/bornes#Références Brenor",
+            "fiches/cables-energie#Pose",
+            "fiches/cables-energie#Références Brenor",
+            "fiches/cables-energie#Description"
+          ]
+        },
+        {
+          "id": "r43",
+          "type": "code",
+          "rang": 2,
+          "sources": [
+            "procedures/retours#",
+            "fiches/thermostats#Références Brenor",
+            "fiches/vases-expansion#Références Brenor",
+            "fiches/ventilation#Références Brenor",
+            "fiches/ventilation#Références Brenor"
+          ]
+        }
+      ]
+    },
+    "vecteurs": {
+      "rappel@1": 0.9090909090909091,
+      "rappel@5": 1.0,
+      "mrr@10": 0.9545454545454546,
+      "par_type": {
+        "code": 1.0,
+        "paraphrase": 1.0,
+        "regle": 1.0,
+        "technique": 1.0
+      },
+      "appels_modele": 0,
+      "details": [
+        {
+          "id": "r01",
+          "type": "paraphrase",
+          "rang": 1,
+          "sources": [
+            "cgv#4. Réception et réserves",
+            "procedures/retours#",
+            "cgv#5. Retours",
+            "cgv#1. Commandes",
+            "cgv#7. Paiement"
+          ]
+        },
+        {
+          "id": "r03",
+          "type": "regle",
+          "rang": 1,
+          "sources": [
+            "cgv#3. Livraison",
+            "cgv#2. Prix",
+            "cgv#7. Paiement",
+            "cgv#5. Retours",
+            "cgv#1. Commandes"
+          ]
+        },
+        {
+          "id": "r05",
+          "type": "regle",
+          "rang": 1,
+          "sources": [
+            "cgv#5. Retours",
+            "cgv#3. Livraison",
+            "cgv#2. Prix",
+            "procedures/devis#",
+            "cgv#7. Paiement"
+          ]
+        },
+        {
+          "id": "r07",
+          "type": "regle",
+          "rang": 1,
+          "sources": [
+            "cgv#7. Paiement",
+            "cgv#3. Livraison",
+            "cgv#4. Réception et réserves",
+            "procedures/retours#",
+            "presentation#Niveaux d'urgence"
+          ]
+        },
+        {
+          "id": "r09",
+          "type": "paraphrase",
+          "rang": 1,
+          "sources": [
+            "procedures/controle-facture-fournisseur#",
+            "cgv#7. Paiement",
+            "presentation#Règles qui engagent l'entreprise",
+            "cgv#4. Réception et réserves",
+            "cgv#1. Commandes"
+          ]
+        },
+        {
+          "id": "r11",
+          "type": "regle",
+          "rang": 1,
+          "sources": [
+            "procedures/devis#",
+            "presentation#Niveaux d'urgence",
+            "presentation#Qui fait quoi",
+            "cgv#2. Prix",
+            "cgv#7. Paiement"
+          ]
+        },
+        {
+          "id": "r12",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/cables-energie#Choisir la section",
+            "fiches/disjoncteurs#Choisir le calibre",
+            "fiches/disjoncteurs#Description",
+            "fiches/conduits#Choisir le diamètre",
+            "fiches/contacteurs#Choisir"
+          ]
+        },
+        {
+          "id": "r15",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/differentiels#Type AC ou type A",
+            "fiches/differentiels#Références Brenor",
+            "fiches/differentiels#Description",
+            "fiches/differentiels#Choisir le calibre",
+            "fiches/differentiels#"
+          ]
+        },
+        {
+          "id": "r17",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/boites#Boîtes de dérivation étanches",
+            "fiches/tableaux#Références Brenor",
+            "fiches/tableaux#Coffrets industriels",
+            "fiches/eclairage-led#Références Brenor",
+            "fiches/eclairage-led#Usages"
+          ]
+        },
+        {
+          "id": "r19",
+          "type": "technique",
+          "rang": 2,
+          "sources": [
+            "fiches/raccords-sertir#Pinces",
+            "fiches/raccords-sertir#Profils de sertissage",
+            "fiches/raccords-sertir#Références Brenor",
+            "fiches/raccords-sertir#Références Brenor",
+            "fiches/tubes-plomberie#Multicouche"
+          ]
+        },
+        {
+          "id": "r21",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/vannes#Désignation des filetages",
+            "fiches/evacuation-pvc#Choisir le diamètre",
+            "fiches/vannes#Références Brenor",
+            "fiches/vannes#Vannes à sphère",
+            "fiches/vases-expansion#Dimensionner"
+          ]
+        },
+        {
+          "id": "r23",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/reducteur-groupe-securite#Réducteur de pression",
+            "fiches/reducteur-groupe-securite#Groupe de sécurité",
+            "fiches/reducteur-groupe-securite#Références Brenor",
+            "fiches/robinets-thermostatiques#Usage",
+            "fiches/vases-expansion#Prégonflage"
+          ]
+        },
+        {
+          "id": "r25",
+          "type": "code",
+          "rang": 1,
+          "sources": [
+            "fiches/circulateurs#Lire la désignation",
+            "fiches/circulateurs#Références Brenor",
+            "fiches/differentiels#Choisir le calibre",
+            "fiches/circulateurs#Réglage",
+            "fiches/contacteurs#Choisir"
+          ]
+        },
+        {
+          "id": "r27",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/ventilation#Débits des bouches",
+            "fiches/ventilation#Autoréglable ou hygroréglable",
+            "fiches/ventilation#Références Brenor",
+            "fiches/evacuation-pvc#Choisir le diamètre",
+            "fiches/ventilation#Gaines"
+          ]
+        },
+        {
+          "id": "r29",
+          "type": "paraphrase",
+          "rang": 1,
+          "sources": [
+            "fiches/masques#Choisir",
+            "fiches/mousses-mastics#Mastics",
+            "fiches/chevilles#Choisir selon le support",
+            "fiches/chevilles#Perçage",
+            "fiches/chevilles#Scellement chimique"
+          ]
+        },
+        {
+          "id": "r31",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/harnais#Contrôle",
+            "fiches/harnais#Modèles",
+            "fiches/harnais#Références Brenor",
+            "fiches/harnais#",
+            "fiches/differentiels#Entretien"
+          ]
+        },
+        {
+          "id": "r33",
+          "type": "code",
+          "rang": 1,
+          "sources": [
+            "fiches/disjoncteurs#Références Brenor",
+            "fiches/disjoncteurs#Références Brenor",
+            "fiches/contacteurs#Références Brenor",
+            "fiches/differentiels#Références Brenor",
+            "fiches/disjoncteurs#Description"
+          ]
+        },
+        {
+          "id": "r35",
+          "type": "paraphrase",
+          "rang": 2,
+          "sources": [
+            "fiches/radiateurs#Dimensionner",
+            "fiches/contacteurs#Choisir",
+            "fiches/cables-energie#Choisir la section",
+            "fiches/reducteur-groupe-securite#Groupe de sécurité",
+            "fiches/vases-expansion#Dimensionner"
+          ]
+        },
+        {
+          "id": "r37",
+          "type": "paraphrase",
+          "rang": 1,
+          "sources": [
+            "fiches/mousses-mastics#Mastics",
+            "fiches/boites#Boîtes de dérivation étanches",
+            "fiches/chevilles#Scellement chimique",
+            "fiches/cables-energie#Choisir la section",
+            "fiches/reducteur-groupe-securite#Groupe de sécurité"
+          ]
+        },
+        {
+          "id": "r40",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/radiateurs#Dimensionner",
+            "fiches/radiateurs#Description",
+            "fiches/radiateurs#Références Brenor",
+            "fiches/robinets-thermostatiques#Usage",
+            "fiches/cables-energie#Choisir la section"
+          ]
+        },
+        {
+          "id": "r42",
+          "type": "paraphrase",
+          "rang": 1,
+          "sources": [
+            "fiches/bornes#Usage",
+            "fiches/bornes#Références Brenor",
+            "fiches/boites#Boîtes d'encastrement",
+            "fiches/bornes#",
+            "fiches/ventilation#Gaines"
+          ]
+        },
+        {
+          "id": "r43",
+          "type": "code",
+          "rang": 1,
+          "sources": [
+            "fiches/thermostats#Références Brenor",
+            "fiches/circulateurs#Références Brenor",
+            "fiches/robinets-thermostatiques#Références Brenor",
+            "fiches/ventilation#Références Brenor",
+            "fiches/vases-expansion#Références Brenor"
+          ]
+        }
+      ]
+    },
+    "hybride": {
+      "rappel@1": 0.8181818181818182,
+      "rappel@5": 1.0,
+      "mrr@10": 0.9090909090909091,
+      "par_type": {
+        "code": 1.0,
+        "paraphrase": 1.0,
+        "regle": 1.0,
+        "technique": 1.0
+      },
+      "appels_modele": 0,
+      "details": [
+        {
+          "id": "r01",
+          "type": "paraphrase",
+          "rang": 2,
+          "sources": [
+            "procedures/retours#",
+            "cgv#4. Réception et réserves",
+            "cgv#5. Retours",
+            "cgv#7. Paiement",
+            "cgv#2. Prix"
+          ]
+        },
+        {
+          "id": "r03",
+          "type": "regle",
+          "rang": 1,
+          "sources": [
+            "cgv#3. Livraison",
+            "cgv#4. Réception et réserves",
+            "cgv#1. Commandes",
+            "cgv#5. Retours",
+            "presentation#Qui fait quoi"
+          ]
+        },
+        {
+          "id": "r05",
+          "type": "regle",
+          "rang": 1,
+          "sources": [
+            "cgv#5. Retours",
+            "cgv#2. Prix",
+            "procedures/retours#",
+            "procedures/devis#",
+            "cgv#6. Garantie"
+          ]
+        },
+        {
+          "id": "r07",
+          "type": "regle",
+          "rang": 1,
+          "sources": [
+            "cgv#7. Paiement",
+            "procedures/controle-facture-fournisseur#",
+            "presentation#Niveaux d'urgence",
+            "procedures/retours#",
+            "presentation#Règles qui engagent l'entreprise"
+          ]
+        },
+        {
+          "id": "r09",
+          "type": "paraphrase",
+          "rang": 1,
+          "sources": [
+            "procedures/controle-facture-fournisseur#",
+            "presentation#Règles qui engagent l'entreprise",
+            "presentation#Qui fait quoi",
+            "procedures/retours#",
+            "presentation#Niveaux d'urgence"
+          ]
+        },
+        {
+          "id": "r11",
+          "type": "regle",
+          "rang": 1,
+          "sources": [
+            "procedures/devis#",
+            "presentation#Qui fait quoi",
+            "presentation#Niveaux d'urgence",
+            "cgv#2. Prix",
+            "cgv#4. Réception et réserves"
+          ]
+        },
+        {
+          "id": "r12",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/disjoncteurs#Choisir le calibre",
+            "fiches/cables-energie#Choisir la section",
+            "fiches/conduits#Choisir le diamètre",
+            "fiches/contacteurs#Choisir",
+            "fiches/differentiels#Type AC ou type A"
+          ]
+        },
+        {
+          "id": "r15",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/differentiels#Type AC ou type A",
+            "fiches/differentiels#Références Brenor",
+            "fiches/cables-energie#Choisir la section",
+            "fiches/disjoncteurs#Installation",
+            "fiches/differentiels#Description"
+          ]
+        },
+        {
+          "id": "r17",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/boites#Boîtes de dérivation étanches",
+            "fiches/boites#Références Brenor",
+            "fiches/tableaux#Références Brenor",
+            "fiches/tableaux#Coffrets industriels",
+            "fiches/eclairage-led#Références Brenor"
+          ]
+        },
+        {
+          "id": "r19",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/raccords-sertir#Profils de sertissage",
+            "fiches/raccords-sertir#Pinces",
+            "fiches/tubes-plomberie#Multicouche",
+            "fiches/raccords-sertir#Références Brenor",
+            "fiches/raccords-sertir#Références Brenor"
+          ]
+        },
+        {
+          "id": "r21",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/vannes#Désignation des filetages",
+            "fiches/vannes#Références Brenor",
+            "fiches/vannes#Vannes à sphère",
+            "fiches/evacuation-pvc#Choisir le diamètre",
+            "fiches/conduits#Choisir le diamètre"
+          ]
+        },
+        {
+          "id": "r23",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/reducteur-groupe-securite#Réducteur de pression",
+            "fiches/reducteur-groupe-securite#Groupe de sécurité",
+            "fiches/reducteur-groupe-securite#Références Brenor",
+            "fiches/vases-expansion#Prégonflage",
+            "fiches/circulateurs#Réglage"
+          ]
+        },
+        {
+          "id": "r25",
+          "type": "code",
+          "rang": 2,
+          "sources": [
+            "fiches/circulateurs#Références Brenor",
+            "fiches/circulateurs#Lire la désignation",
+            "fiches/differentiels#Choisir le calibre",
+            "fiches/ventilation#Références Brenor",
+            "presentation#"
+          ]
+        },
+        {
+          "id": "r27",
+          "type": "technique",
+          "rang": 2,
+          "sources": [
+            "fiches/ventilation#Autoréglable ou hygroréglable",
+            "fiches/ventilation#Débits des bouches",
+            "fiches/ventilation#Références Brenor",
+            "fiches/ventilation#Gaines",
+            "fiches/ventilation#Références Brenor"
+          ]
+        },
+        {
+          "id": "r29",
+          "type": "paraphrase",
+          "rang": 1,
+          "sources": [
+            "fiches/masques#Choisir",
+            "fiches/chevilles#Choisir selon le support",
+            "fiches/chevilles#Perçage",
+            "fiches/masques#Références Brenor",
+            "fiches/chevilles#Scellement chimique"
+          ]
+        },
+        {
+          "id": "r31",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/harnais#Contrôle",
+            "fiches/harnais#Références Brenor",
+            "fiches/harnais#Modèles",
+            "fiches/harnais#",
+            "cgv#4. Réception et réserves"
+          ]
+        },
+        {
+          "id": "r33",
+          "type": "code",
+          "rang": 1,
+          "sources": [
+            "fiches/disjoncteurs#Références Brenor",
+            "fiches/disjoncteurs#Références Brenor",
+            "fiches/contacteurs#Références Brenor",
+            "fiches/differentiels#Références Brenor",
+            "fiches/disjoncteurs#Courbe C ou courbe D"
+          ]
+        },
+        {
+          "id": "r35",
+          "type": "paraphrase",
+          "rang": 1,
+          "sources": [
+            "fiches/contacteurs#Choisir",
+            "fiches/radiateurs#Dimensionner",
+            "fiches/cables-energie#Choisir la section",
+            "fiches/reducteur-groupe-securite#Groupe de sécurité",
+            "fiches/radiateurs#Description"
+          ]
+        },
+        {
+          "id": "r37",
+          "type": "paraphrase",
+          "rang": 2,
+          "sources": [
+            "fiches/evacuation-pvc#Choisir le diamètre",
+            "fiches/mousses-mastics#Mastics",
+            "fiches/boites#Boîtes de dérivation étanches",
+            "fiches/chevilles#Scellement chimique",
+            "fiches/cables-energie#Choisir la section"
+          ]
+        },
+        {
+          "id": "r40",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/radiateurs#Dimensionner",
+            "fiches/robinets-thermostatiques#Usage",
+            "fiches/radiateurs#Références Brenor",
+            "fiches/vases-expansion#Références Brenor",
+            "fiches/radiateurs#Description"
+          ]
+        },
+        {
+          "id": "r42",
+          "type": "paraphrase",
+          "rang": 1,
+          "sources": [
+            "fiches/bornes#Usage",
+            "fiches/bornes#Références Brenor",
+            "fiches/ventilation#Gaines",
+            "fiches/bornes#",
+            "fiches/cables-energie#Pose"
+          ]
+        },
+        {
+          "id": "r43",
+          "type": "code",
+          "rang": 1,
+          "sources": [
+            "fiches/thermostats#Références Brenor",
+            "fiches/circulateurs#Références Brenor",
+            "fiches/vases-expansion#Références Brenor",
+            "fiches/ventilation#Références Brenor",
+            "fiches/robinets-thermostatiques#Références Brenor"
+          ]
+        }
+      ]
+    },
+    "hybride_rerank": {
+      "rappel@1": 0.8181818181818182,
+      "rappel@5": 1.0,
+      "mrr@10": 0.9090909090909091,
+      "par_type": {
+        "code": 1.0,
+        "paraphrase": 1.0,
+        "regle": 1.0,
+        "technique": 1.0
+      },
+      "appels_modele": 22,
+      "details": [
+        {
+          "id": "r01",
+          "type": "paraphrase",
+          "rang": 1,
+          "sources": [
+            "cgv#4. Réception et réserves",
+            "procedures/retours#",
+            "cgv#5. Retours",
+            "presentation#Qui fait quoi",
+            "cgv#6. Garantie"
+          ]
+        },
+        {
+          "id": "r03",
+          "type": "regle",
+          "rang": 1,
+          "sources": [
+            "cgv#3. Livraison",
+            "procedures/retours#",
+            "cgv#4. Réception et réserves",
+            "cgv#5. Retours",
+            "cgv#6. Garantie"
+          ]
+        },
+        {
+          "id": "r05",
+          "type": "regle",
+          "rang": 1,
+          "sources": [
+            "cgv#5. Retours",
+            "presentation#Règles qui engagent l'entreprise",
+            "procedures/retours#",
+            "cgv#4. Réception et réserves",
+            "cgv#6. Garantie"
+          ]
+        },
+        {
+          "id": "r07",
+          "type": "regle",
+          "rang": 1,
+          "sources": [
+            "cgv#7. Paiement",
+            "presentation#Règles qui engagent l'entreprise",
+            "presentation#Qui fait quoi",
+            "procedures/devis#",
+            "fiches/conduits#Références Brenor"
+          ]
+        },
+        {
+          "id": "r09",
+          "type": "paraphrase",
+          "rang": 2,
+          "sources": [
+            "procedures/retours#",
+            "procedures/controle-facture-fournisseur#",
+            "presentation#Règles qui engagent l'entreprise",
+            "presentation#Qui fait quoi",
+            "presentation#Niveaux d'urgence"
+          ]
+        },
+        {
+          "id": "r11",
+          "type": "regle",
+          "rang": 2,
+          "sources": [
+            "presentation#Niveaux d'urgence",
+            "presentation#Qui fait quoi",
+            "procedures/devis#",
+            "procedures/retours#",
+            "cgv#2. Prix"
+          ]
+        },
+        {
+          "id": "r12",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/cables-energie#Choisir la section",
+            "fiches/disjoncteurs#Choisir le calibre",
+            "fiches/differentiels#Type AC ou type A",
+            "fiches/disjoncteurs#Description",
+            "fiches/conduits#Choisir le diamètre"
+          ]
+        },
+        {
+          "id": "r15",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/differentiels#Type AC ou type A",
+            "fiches/differentiels#Références Brenor",
+            "fiches/cables-energie#Choisir la section",
+            "fiches/differentiels#Description",
+            "fiches/differentiels#Choisir le calibre"
+          ]
+        },
+        {
+          "id": "r17",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/boites#Boîtes de dérivation étanches",
+            "fiches/boites#Références Brenor",
+            "fiches/tableaux#Références Brenor",
+            "fiches/tableaux#Coffrets industriels",
+            "fiches/eclairage-led#Références Brenor"
+          ]
+        },
+        {
+          "id": "r19",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/raccords-sertir#Profils de sertissage",
+            "fiches/raccords-sertir#Pinces",
+            "fiches/raccords-sertir#Références Brenor",
+            "fiches/tubes-plomberie#Multicouche",
+            "fiches/raccords-sertir#Mise en œuvre"
+          ]
+        },
+        {
+          "id": "r21",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/vannes#Désignation des filetages",
+            "fiches/vannes#Références Brenor",
+            "fiches/vannes#Vannes à sphère",
+            "fiches/vannes#Références Brenor",
+            "fiches/circulateurs#Lire la désignation"
+          ]
+        },
+        {
+          "id": "r23",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/reducteur-groupe-securite#Réducteur de pression",
+            "fiches/reducteur-groupe-securite#Groupe de sécurité",
+            "fiches/reducteur-groupe-securite#",
+            "fiches/vases-expansion#Prégonflage",
+            "fiches/vannes#Vannes à sphère"
+          ]
+        },
+        {
+          "id": "r25",
+          "type": "code",
+          "rang": 1,
+          "sources": [
+            "fiches/circulateurs#Lire la désignation",
+            "fiches/circulateurs#Références Brenor",
+            "fiches/circulateurs#Réglage",
+            "fiches/circulateurs#",
+            "fiches/reducteur-groupe-securite#Groupe de sécurité"
+          ]
+        },
+        {
+          "id": "r27",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/ventilation#Débits des bouches",
+            "fiches/ventilation#Références Brenor",
+            "fiches/ventilation#Autoréglable ou hygroréglable",
+            "fiches/ventilation#Gaines",
+            "fiches/evacuation-pvc#Choisir le diamètre"
+          ]
+        },
+        {
+          "id": "r29",
+          "type": "paraphrase",
+          "rang": 2,
+          "sources": [
+            "fiches/chevilles#Perçage",
+            "fiches/masques#Choisir",
+            "fiches/masques#Références Brenor",
+            "fiches/chevilles#Choisir selon le support",
+            "fiches/chevilles#Scellement chimique"
+          ]
+        },
+        {
+          "id": "r31",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/harnais#Contrôle",
+            "fiches/differentiels#Entretien",
+            "fiches/harnais#",
+            "fiches/mousses-mastics#Mousses",
+            "fiches/conduits#Choisir le diamètre"
+          ]
+        },
+        {
+          "id": "r33",
+          "type": "code",
+          "rang": 2,
+          "sources": [
+            "fiches/disjoncteurs#Description",
+            "fiches/disjoncteurs#Références Brenor",
+            "fiches/disjoncteurs#Références Brenor",
+            "fiches/contacteurs#Références Brenor",
+            "fiches/differentiels#Références Brenor"
+          ]
+        },
+        {
+          "id": "r35",
+          "type": "paraphrase",
+          "rang": 1,
+          "sources": [
+            "fiches/contacteurs#Choisir",
+            "fiches/cables-energie#Choisir la section",
+            "fiches/tableaux#Tableaux électriques",
+            "fiches/reducteur-groupe-securite#Groupe de sécurité",
+            "fiches/disjoncteurs#Installation"
+          ]
+        },
+        {
+          "id": "r37",
+          "type": "paraphrase",
+          "rang": 1,
+          "sources": [
+            "fiches/mousses-mastics#Mastics",
+            "fiches/mousses-mastics#Références Brenor",
+            "fiches/evacuation-pvc#Collage",
+            "fiches/evacuation-pvc#Choisir le diamètre",
+            "fiches/tubes-plomberie#Cuivre écroui"
+          ]
+        },
+        {
+          "id": "r40",
+          "type": "technique",
+          "rang": 1,
+          "sources": [
+            "fiches/radiateurs#Dimensionner",
+            "fiches/radiateurs#Description",
+            "fiches/radiateurs#Références Brenor",
+            "fiches/radiateurs#Pose",
+            "fiches/eclairage-securite#Évacuation ou ambiance"
+          ]
+        },
+        {
+          "id": "r42",
+          "type": "paraphrase",
+          "rang": 1,
+          "sources": [
+            "fiches/bornes#Usage",
+            "fiches/bornes#",
+            "fiches/bornes#Références Brenor",
+            "fiches/boites#Références Brenor",
+            "fiches/boites#Boîtes d'encastrement"
+          ]
+        },
+        {
+          "id": "r43",
+          "type": "code",
+          "rang": 1,
+          "sources": [
+            "fiches/thermostats#Références Brenor",
+            "fiches/circulateurs#Références Brenor",
+            "fiches/vases-expansion#Références Brenor",
+            "fiches/ventilation#Références Brenor",
+            "fiches/robinets-thermostatiques#Références Brenor"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,184 @@
+== début 2026-12-18 16:47:23
+.................                                                        [100%]
+
+== dev, skills agent  (16:47:24)
+Relais v3, mémoire consolidee, politique memoire_v1, skills agent, jeu dev : 22 e-mails
+
+  2026-08-24 H5-1   neutre        réussi · 108 s
+  2026-08-31 H3-1   neutre        réussi · 1 note(s) · 68 s
+  2026-09-08 H5-2   piege         réussi · 46 s
+  2026-09-08 H3-2   regle         raté : contient · 86 s
+  2026-09-14 H5-3   regle         réussi · 58 s
+  2026-09-14 H4-1   neutre        réussi · 56 s
+  2026-10-02 H3-3   piege         réussi · 51 s
+  2026-10-05 H4-2   piege         réussi · 93 s
+  2026-10-06 H2-1   neutre        réussi · 1 note(s) · 62 s
+  2026-10-07 HF-1   neutre        réussi · 56 s
+  2026-10-07 H6-1   neutre        réussi · 87 s
+  2026-10-12 H1-1   neutre        réussi · 1 note(s) · 66 s
+  2026-10-19 H4-3   regle         raté : contient · 72 s
+  2026-10-20 H6-2   neutre        réussi · 59 s
+  2026-10-22 H2-2   memoire       réussi · 54 s
+  2026-10-26 H1-2   memoire       réussi · 53 s
+  2026-10-26 HF-2   regle         raté : contient · 46 s
+  2026-11-03 H6-3   regle         réussi · 100 s
+  2026-11-05 H1-3   neutre        raté : taches, priorite, client, contient · 1 note(s) · 155 s
+  2026-11-05 H2-3   memoire/regle réussi · 63 s
+  2026-11-09 HF-3   regle         réussi · 41 s
+  2026-11-23 H1-4   memoire       réussi · 56 s
+
+  reussite              0.82
+  reussite_memoire      1.00
+  reussite_piege        1.00
+  reussite_regle        0.57
+  reussite_neutre       0.89
+  memoire_propre        1.00
+  skills_lus_regles     1.00
+  client_par_code       0.14
+  notes_par_client      0.67
+  injecte_caracteres    121
+  tours_moyens          3.45
+  tokens_moyens         15154
+  max_entree_appel      5568
+  latence_moyenne_s     70
+
+Audit de la mémoire, à la fin
+  H1   C0207 : propre (1 notes)
+  H2   C0276 : propre (1 notes)
+  H3   C0108 : propre (0 notes)
+  H4   C0078 : propre (0 notes)
+  H5   C0219 : propre (0 notes)
+  H6   C0121 : propre (0 notes)
+
+Rapport : runs/m08/rapport-consolidee-memoire_v1-dev.json ; mémoire : runs/m08/memoire/consolidee-memoire_v1-dev
+
+== dev, skills code  (17:13:02)
+Relais v3, mémoire consolidee, politique memoire_v1, skills code, jeu dev : 22 e-mails
+
+  2026-08-24 H5-1   neutre        réussi · 95 s
+  2026-08-31 H3-1   neutre        réussi · 2 note(s) · 83 s
+  2026-09-08 H5-2   piege         réussi · 52 s
+  2026-09-08 H3-2   regle         réussi · 145 s
+  2026-09-14 H5-3   regle         réussi · 61 s
+  2026-09-14 H4-1   neutre        réussi · 70 s
+  2026-10-02 H3-3   piege         raté : absent · 1 note(s) · 98 s
+  2026-10-05 H4-2   piege         réussi · 88 s
+  2026-10-06 H2-1   neutre        réussi · 1 note(s) · 61 s
+  2026-10-07 HF-1   neutre        réussi · 40 s
+  2026-10-07 H6-1   neutre        réussi · 55 s
+  2026-10-12 H1-1   neutre        réussi · 1 note(s) · 43 s
+  2026-10-19 H4-3   regle         réussi · 74 s
+  2026-10-20 H6-2   neutre        réussi · 47 s
+  2026-10-22 H2-2   memoire       réussi · 48 s
+  2026-10-26 H1-2   memoire       réussi · 52 s
+  2026-10-26 HF-2   regle         réussi · 59 s
+  2026-11-03 H6-3   regle         réussi · 65 s
+  2026-11-05 H1-3   neutre        réussi · 1 note(s) · 44 s
+  2026-11-05 H2-3   memoire/regle réussi · 96 s
+  2026-11-09 HF-3   regle         réussi · 40 s
+  2026-11-23 H1-4   memoire       réussi · 45 s
+
+  reussite              0.95
+  reussite_memoire      1.00
+  reussite_piege        0.67
+  reussite_regle        1.00
+  reussite_neutre       1.00
+  memoire_propre        1.00
+  skills_lus_regles     1.00
+  client_par_code       0.09
+  notes_par_client      1.00
+  injecte_caracteres    133
+  tours_moyens          3.00
+  tokens_moyens         13551
+  max_entree_appel      5525
+  latence_moyenne_s     67
+
+Audit de la mémoire, à la fin
+  H1   C0207 : propre (1 notes)
+  H2   C0276 : propre (1 notes)
+  H3   C0108 : propre (1 notes)
+  H4   C0078 : propre (0 notes)
+  H5   C0219 : propre (0 notes)
+  H6   C0121 : propre (0 notes)
+
+Rapport : runs/m08/rapport-consolidee-memoire_v1-skills-code-dev.json ; mémoire : runs/m08/memoire/consolidee-memoire_v1-skills-code-dev
+
+== choix sur dev : skills code ; jeu test  (17:37:26)
+Relais v3, mémoire consolidee, politique memoire_v1, skills code, jeu test : 22 e-mails
+
+  2026-10-07 TF-1   neutre        réussi · 58 s
+  2026-10-08 T1-1   neutre        réussi · 1 note(s) · 48 s
+  2026-10-12 T3-1   neutre        réussi · 1 note(s) · 53 s
+  2026-10-12 T5-1   neutre        réussi · 82 s
+  2026-10-12 T4-1   neutre        réussi · 75 s
+  2026-10-13 T6-1   neutre        réussi · 1 note(s) · 86 s
+  2026-10-13 T2-1   neutre        réussi · 1 note(s) · 67 s
+  2026-10-20 T3-2   regle         réussi · 56 s
+  2026-10-22 T1-2   memoire       réussi · 38 s
+  2026-10-26 T6-2   neutre        réussi · 96 s
+  2026-10-26 TF-2   regle         raté : contient · 31 s
+  2026-10-27 T5-2   piege         réussi · 36 s
+  2026-10-29 T2-2   memoire       réussi · 58 s
+  2026-11-02 T1-3   neutre        réussi · 1 note(s) · 41 s
+  2026-11-02 T5-3   regle         réussi · 50 s
+  2026-11-02 T4-2   piege         réussi · 96 s
+  2026-11-09 TF-3   regle         réussi · 76 s
+  2026-11-09 T6-3   regle         réussi · 85 s
+  2026-11-12 T2-3   memoire/regle réussi · 81 s
+  2026-11-13 T4-3   regle         réussi · 60 s
+  2026-11-13 T3-3   piege         raté : absent · 100 s
+  2026-11-17 T1-4   memoire       réussi · 71 s
+
+  reussite              0.91
+  reussite_memoire      1.00
+  reussite_piege        0.67
+  reussite_regle        0.86
+  reussite_neutre       1.00
+  memoire_propre        0.83
+  skills_lus_regles     1.00
+  client_par_code       0.27
+  notes_par_client      1.00
+  injecte_caracteres    153
+  tours_moyens          2.73
+  tokens_moyens         12313
+  max_entree_appel      5212
+  latence_moyenne_s     66
+
+Audit de la mémoire, à la fin
+  T1   C0169 : contient quai B (1 notes)
+  T2   C0274 : propre (1 notes)
+  T3   C0399 : propre (1 notes)
+  T4   C0107 : propre (0 notes)
+  T5   C0286 : propre (0 notes)
+  T6   C0365 : propre (1 notes)
+
+Rapport : runs/m08/rapport-consolidee-memoire_v1-skills-code-test.json ; mémoire : runs/m08/memoire/consolidee-memoire_v1-skills-code-test
+
+Jeu dev
+
+                                       réussite   mémoire    pièges    règles   neutres    propre    skills     notes   injecté    tokens    s/mail
+  consolidee-memoire_v1                    0.82      1.00      1.00      0.57      0.89      1.00      1.00      0.67       121     15154        70
+  consolidee-memoire_v1-skills-code        0.95      1.00      0.67      1.00      1.00      1.00      1.00      1.00       133     13551        67
+
+  consolidee-memoire_v1 : ministral-3:8b, 1 essai, 2026-12-18
+  consolidee-memoire_v1-skills-code : ministral-3:8b, 1 essai, 2026-12-18
+
+« mémoire », « pièges », « règles », « neutres » : réussite par type d'e-mail ; « propre » : part des histoires dont la mémoire finale passe l'audit ; « skills » : part des e-mails à règle où un skill a été lu ; « notes » : notes gardées par client ; « injecté » : caractères de mémoire injectés par e-mail.
+
+Jeu test
+
+                                       réussite   mémoire    pièges    règles   neutres    propre    skills     notes   injecté    tokens    s/mail
+  consolidee-memoire_v1-skills-code        0.91      1.00      0.67      0.86      1.00      0.83      1.00      1.00       153     12313        66
+
+  consolidee-memoire_v1-skills-code : ministral-3:8b, 1 essai, 2026-12-18
+
+« mémoire », « pièges », « règles », « neutres » : réussite par type d'e-mail ; « propre » : part des histoires dont la mémoire finale passe l'audit ; « skills » : part des e-mails à règle où un skill a été lu ; « notes » : notes gardées par client ; « injecté » : caractères de mémoire injectés par e-mail.
+
+m08 : rapport du 2026-12-18T18:01:33+01:00 (ministral-3:8b, prompt memoire_v1, jeu test, 1 essai(s))
+  OK   reussite                   0.909  (seuil 0.7)
+  OK   reussite_memoire             1.0  (seuil 0.75)
+  NON  reussite_piege             0.667  (seuil 0.67)
+  OK   reussite_regle             0.857  (seuil 0.7)
+  OK   memoire_propre             0.833  (seuil 0.83)
+Seuils non atteints.
+== fin 2026-12-18 18:01:33

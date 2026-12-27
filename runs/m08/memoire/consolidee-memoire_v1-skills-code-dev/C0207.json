@@ -1,0 +1,24 @@
+{
+ "entrees": [
+  {
+   "id": 2,
+   "cle": "livraison",
+   "valeur": "Livraison au 27 avenue Jean-Jaurès, Rive-de-Gier, du 16 novembre 2026, de 7 h 30 à 17 h.",
+   "depuis": "2026-11-05",
+   "source": "H1-3",
+   "jusqu_au": null
+  }
+ ],
+ "archives": [
+  {
+   "id": 1,
+   "cle": "livraison",
+   "valeur": "Livraison uniquement le matin, avant 10 h, au quai B du dépôt de Meyzieu.",
+   "depuis": "2026-10-12",
+   "source": "H1-1",
+   "jusqu_au": null,
+   "motif": "remplacée",
+   "archive_le": "2026-11-09"
+  }
+ ]
+}

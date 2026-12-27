@@ -25,7 +25,7 @@ Chaque lundi, Boussole recalcule les 120 affaires d'Orvane et sa trésorerie, re
 
 ## Livrable
 
-Boussole v2 : le prototype de SCORe, l'offre de pilotage Lighteed.
+Boussole v2 : un prototype d'agent de pilotage financier continu.
 
 ## Critères de validation
 

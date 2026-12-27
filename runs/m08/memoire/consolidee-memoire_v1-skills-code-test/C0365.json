@@ -1,0 +1,13 @@
+{
+ "entrees": [
+  {
+   "id": 1,
+   "cle": "absence",
+   "valeur": "Thomas Garnier absent jusqu'au 27 novembre ; contacter Léa Garnier (lea.garnier@batir-montbrison.example) à la place.",
+   "depuis": "2026-10-13",
+   "source": "T6-1",
+   "jusqu_au": "2026-11-27"
+  }
+ ],
+ "archives": []
+}

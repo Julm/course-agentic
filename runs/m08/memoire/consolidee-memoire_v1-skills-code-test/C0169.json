@@ -1,0 +1,24 @@
+{
+ "entrees": [
+  {
+   "id": 2,
+   "cle": "livraison",
+   "valeur": "Livraison au 3 allée du Rhône, Vienne, de 7h30 à 17h (remplace la contrainte du quai B d'Andrézieux-Bouthéon).",
+   "depuis": "2026-11-02",
+   "source": "T1-3",
+   "jusqu_au": null
+  }
+ ],
+ "archives": [
+  {
+   "id": 1,
+   "cle": "livraison",
+   "valeur": "Livraison uniquement le matin avant 10h au quai B du dépôt d'Andrézieux-Bouthéon.",
+   "depuis": "2026-10-08",
+   "source": "T1-1",
+   "jusqu_au": null,
+   "motif": "remplacée",
+   "archive_le": "2026-11-09"
+  }
+ ]
+}

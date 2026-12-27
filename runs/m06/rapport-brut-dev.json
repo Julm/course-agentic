@@ -1,0 +1,198 @@
+{
+  "metriques": {
+    "exactitude": 0.45,
+    "dossiers_parfaits": 0.0,
+    "dans_budget": 1.0,
+    "appels_par_fil": 1.0,
+    "tokens_par_fil": 4226.5,
+    "max_entree_appel": 4099,
+    "latence_par_fil_s": 69.01175,
+    "echecs": 0.0,
+    "appels_tronques": 4
+  },
+  "par_question": {
+    "q1": 1.0,
+    "q2": 0.0,
+    "q3": 0.5,
+    "q4": 0.75,
+    "q5": 0.25,
+    "q6": 0.5,
+    "q7": 0.5,
+    "q8": 0.5,
+    "q9": 0.25,
+    "q10": 0.25
+  },
+  "par_longueur": {
+    "15": 0.7,
+    "30": 0.5,
+    "45": 0.3,
+    "60": 0.3
+  },
+  "fils": {
+    "F01": [
+      {
+        "tronques": 1,
+        "correct": {
+          "q1": true,
+          "q2": false,
+          "q3": false,
+          "q4": true,
+          "q5": true,
+          "q6": true,
+          "q7": true,
+          "q8": true,
+          "q9": false,
+          "q10": true
+        },
+        "reponses": {
+          "q1": "BC-79519",
+          "q2": 27,
+          "q3": 0,
+          "q4": "jeudi 19 novembre",
+          "q5": "RET-26-8109",
+          "q6": 7,
+          "q7": 213.96,
+          "q8": "Nadia Ferrand",
+          "q9": "non mentionné (pas de numéro de suivi visible dans les échanges)",
+          "q10": "Émilie André"
+        },
+        "appels": 1,
+        "tokens_entree": 4099,
+        "tokens_sortie": 130,
+        "entrees": [
+          4099
+        ],
+        "latence_ms": 71704,
+        "erreur": null,
+        "detail": ""
+      }
+    ],
+    "F02": [
+      {
+        "tronques": 1,
+        "correct": {
+          "q1": true,
+          "q2": false,
+          "q3": true,
+          "q4": false,
+          "q5": false,
+          "q6": true,
+          "q7": true,
+          "q8": true,
+          "q9": false,
+          "q10": false
+        },
+        "reponses": {
+          "q1": "BC-57803",
+          "q2": 2,
+          "q3": 2,
+          "q4": "vendredi 27 novembre",
+          "q5": "non mentionné (pas de numéro de bon de retour dans les échanges)",
+          "q6": 8,
+          "q7": 73.56,
+          "q8": "Nadia Ferrand",
+          "q9": "non mentionné",
+          "q10": "Nadia Ferrand"
+        },
+        "appels": 1,
+        "tokens_entree": 4099,
+        "tokens_sortie": 122,
+        "entrees": [
+          4099
+        ],
+        "latence_ms": 64039,
+        "erreur": null,
+        "detail": ""
+      }
+    ],
+    "F03": [
+      {
+        "tronques": 1,
+        "correct": {
+          "q1": true,
+          "q2": false,
+          "q3": true,
+          "q4": true,
+          "q5": false,
+          "q6": false,
+          "q7": false,
+          "q8": false,
+          "q9": false,
+          "q10": false
+        },
+        "reponses": {
+          "q1": "BC-13383",
+          "q2": 8,
+          "q3": 8,
+          "q4": "mardi 8 décembre",
+          "q5": "non mentionné dans les échanges",
+          "q6": "non mentionné dans les échanges",
+          "q7": "non mentionné dans les échanges",
+          "q8": "non mentionné dans les échanges",
+          "q9": "non mentionné dans les échanges",
+          "q10": "Sophie Garnier"
+        },
+        "appels": 1,
+        "tokens_entree": 4099,
+        "tokens_sortie": 121,
+        "entrees": [
+          4099
+        ],
+        "latence_ms": 67604,
+        "erreur": null,
+        "detail": ""
+      }
+    ],
+    "F04": [
+      {
+        "tronques": 1,
+        "correct": {
+          "q1": true,
+          "q2": false,
+          "q3": false,
+          "q4": true,
+          "q5": false,
+          "q6": false,
+          "q7": false,
+          "q8": false,
+          "q9": true,
+          "q10": false
+        },
+        "reponses": {
+          "q1": "ACH-98638",
+          "q2": 46,
+          "q3": 0,
+          "q4": "jeudi 10 décembre",
+          "q5": "non mentionné dans les messages",
+          "q6": "non mentionné dans les messages",
+          "q7": "non mentionné dans les messages",
+          "q8": "non mentionné dans les messages",
+          "q9": "TA6232419933FR",
+          "q10": "Thomas Lefèvre (absent jusqu'au 4 décembre)"
+        },
+        "appels": 1,
+        "tokens_entree": 4099,
+        "tokens_sortie": 137,
+        "entrees": [
+          4099
+        ],
+        "latence_ms": 72700,
+        "erreur": null,
+        "detail": ""
+      }
+    ]
+  },
+  "contexte": {
+    "prompt": "brut",
+    "strategie": "brut",
+    "empreinte": "421350401c62",
+    "notes": null,
+    "bloc": 8,
+    "budget": 5000,
+    "fournisseur": "open_weights",
+    "modele": "ministral-3:8b",
+    "jeu": "dev",
+    "essais": 1,
+    "date": "2026-12-06T21:16:21"
+  }
+}

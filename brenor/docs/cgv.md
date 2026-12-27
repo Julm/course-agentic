@@ -1,6 +1,6 @@
 # Conditions générales de vente de Brenor (extrait)
 
-*Document fictif, créé pour le cours de développement agentique de Lighteed. Il ne constitue pas un modèle juridique.*
+*Document fictif, créé pour un cours de développement agentique. Il ne constitue pas un modèle juridique.*
 
 ## 1. Commandes
 

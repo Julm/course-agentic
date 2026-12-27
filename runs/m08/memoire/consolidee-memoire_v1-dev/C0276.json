@@ -1,0 +1,13 @@
+{
+ "entrees": [
+  {
+   "id": 1,
+   "cle": "contact",
+   "valeur": "Chloé Collet (chloe.collet@fournier-industrie.example), acheteuse",
+   "depuis": "2026-10-06",
+   "source": "H2-1",
+   "jusqu_au": null
+  }
+ ],
+ "archives": []
+}

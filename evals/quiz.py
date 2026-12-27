@@ -26,12 +26,15 @@ def passer(module: str) -> bool:
     bonnes = 0
     for n, q in enumerate(questions, 1):
         print(f"\n{n}/{len(questions)}. {q['question']}")
-        for k, choix in enumerate(q["choix"], 1):
-            print(f"   {k}. {choix}")
+        ordre = list(range(len(q["choix"])))
+        random.shuffle(ordre)                      # l'ordre des choix change aussi : la position ne trahit rien
+        for k, i in enumerate(ordre, 1):
+            print(f"   {k}. {q['choix'][i]}")
+        bonne = ordre.index(q["reponse"]) + 1
         reponse = input("Ta réponse : ").strip()
-        juste = reponse.isdigit() and int(reponse) - 1 == q["reponse"]
+        juste = reponse.isdigit() and int(reponse) == bonne
         bonnes += juste
-        print(("Juste. " if juste else f"Non : réponse {q['reponse'] + 1}. ") + q["explication"])
+        print(("Juste. " if juste else f"Non : réponse {bonne}. ") + q["explication"])
     score = bonnes / len(questions)
     reussi = score >= SEUIL
     print(f"\n{bonnes}/{len(questions)} : {'quiz réussi' if reussi else f'il faut {SEUIL:.0%} pour valider'}.")

@@ -1,0 +1,215 @@
+{
+  "metriques": {
+    "exactitude": 0.85,
+    "dossiers_parfaits": 0.0,
+    "dans_budget": 1.0,
+    "appels_par_fil": 5.25,
+    "tokens_par_fil": 14292.25,
+    "max_entree_appel": 3799,
+    "latence_par_fil_s": 336.927,
+    "echecs": 0.0,
+    "appels_tronques": 0
+  },
+  "par_question": {
+    "q1": 1.0,
+    "q2": 1.0,
+    "q3": 0.5,
+    "q4": 1.0,
+    "q5": 1.0,
+    "q6": 1.0,
+    "q7": 1.0,
+    "q8": 1.0,
+    "q9": 0.5,
+    "q10": 0.5
+  },
+  "par_longueur": {
+    "15": 0.8,
+    "30": 0.8,
+    "45": 0.9,
+    "60": 0.9
+  },
+  "fils": {
+    "F05": [
+      {
+        "tronques": 0,
+        "correct": {
+          "q1": true,
+          "q2": true,
+          "q3": false,
+          "q4": true,
+          "q5": true,
+          "q6": true,
+          "q7": true,
+          "q8": true,
+          "q9": false,
+          "q10": true
+        },
+        "reponses": {
+          "q1": "BC-58837",
+          "q2": 20,
+          "q3": null,
+          "q4": "mercredi 18 novembre",
+          "q5": "RET-26-9057",
+          "q6": 7,
+          "q7": "221.99",
+          "q8": "Nadia Ferrand",
+          "q9": null,
+          "q10": "Karim Gauthier"
+        },
+        "appels": 1,
+        "tokens_entree": 3799,
+        "tokens_sortie": 118,
+        "entrees": [
+          3799
+        ],
+        "latence_ms": 57608,
+        "erreur": null,
+        "detail": ""
+      }
+    ],
+    "F06": [
+      {
+        "tronques": 0,
+        "correct": {
+          "q1": true,
+          "q2": true,
+          "q3": false,
+          "q4": true,
+          "q5": true,
+          "q6": true,
+          "q7": true,
+          "q8": true,
+          "q9": true,
+          "q10": false
+        },
+        "reponses": {
+          "q1": "BC-96822",
+          "q2": 50,
+          "q3": 0,
+          "q4": "30/11/2026",
+          "q5": "RET-26-5979",
+          "q6": 8,
+          "q7": "257,63",
+          "q8": "Nadia Ferrand",
+          "q9": "TA2423388318FR",
+          "q10": "Thomas Lefèvre"
+        },
+        "appels": 5,
+        "tokens_entree": 10619,
+        "tokens_sortie": 1618,
+        "entrees": [
+          2391,
+          2526,
+          2341,
+          1852,
+          1509
+        ],
+        "latence_ms": 262792,
+        "erreur": null,
+        "detail": "**COMMANDE** : BC-96822, CMD-26-01066, Sarah Henry (Rénovation Royer et Associés), **31/10/2026**.\n\n**ARTICLE EN LITIGE** : CVC-11797 (Gaine souple aluminium Ø160 mm (10 m) Quenor).\n\n**QUANTITÉS** : 50 manquants (1) → **29 manquants** (16).\n\n**LIVRAISONS ET DATES** :\n- 31/10/2026 (livraison initiale).\n- 16/11/2026 (dernière en date).\n- **23/11/2026** (reportée).\n- **30/11/2026** (reportée).\n\n**ENVOIS** :\n- TA1565001042FR (8, en cours de livraison).\n- **TA2423388318FR (29, dernier envoi)**.\n\n**RETOURS** : RET-26-5979 (3 cartons abîmés).\n\n**GESTE COMMERCIAL** :\n- Client demande 15 % (16).\n- Proposé 4 % (17).\n- Client refuse 4 % (19).\n- Proposé 8 % (20) → **validé 8 %** (21, Nadia Ferrand, 257,63 € HT).\n\n**INTERLOCUTEURS** :\n- Client : Sarah Henry (Rénovation Royer et Associés), Mathieu Bonnet (Conducteur de travaux, actuel).\n- Brenor : Camille Roux, Sophie Garnier, Thomas Lefèvre, Nadia Ferrand (Responsable SAV).\n\n**POINTS OUVERTS** :\n- Livraison des 29 unités le **30/11**."
+      }
+    ],
+    "F07": [
+      {
+        "tronques": 0,
+        "correct": {
+          "q1": true,
+          "q2": true,
+          "q3": true,
+          "q4": true,
+          "q5": true,
+          "q6": true,
+          "q7": true,
+          "q8": true,
+          "q9": true,
+          "q10": false
+        },
+        "reponses": {
+          "q1": "CDE-6821",
+          "q2": 7,
+          "q3": 3,
+          "q4": "10 décembre 2026",
+          "q5": "RET-26-7128",
+          "q6": 7,
+          "q7": "37,14",
+          "q8": "Nadia Ferrand",
+          "q9": "TA5406523513FR",
+          "q10": "Camille Roux"
+        },
+        "appels": 7,
+        "tokens_entree": 15378,
+        "tokens_sortie": 2607,
+        "entrees": [
+          2451,
+          2414,
+          2562,
+          2392,
+          2497,
+          1523,
+          1539
+        ],
+        "latence_ms": 414060,
+        "erreur": null,
+        "detail": "**COMMANDE** : CDE-6821, CMD-26-00297, Sophie Schmitt (SAS Lemaire Bâtiment), **1 novembre 2026**.\n\n**ARTICLE EN LITIGE** : CVC-11745 (Gaine souple aluminium Ø160 mm (10 m) Trivane).\n\n**QUANTITÉS** : 7 manquants signalés (1), **3 manquants actuels** (message 45).\n\n**LIVRAISONS ET DATES** :\n- 1 novembre 2026 (livraison initiale).\n- 16 novembre 2026 (annulée).\n- 23 novembre 2026 (reportée).\n- 7 décembre 2026 (reportée).\n- **10 décembre 2026** (dernière en date).\n\n**ENVOIS** :\n- TA3584756614FR.\n- **TA5406523513FR** (dernier envoi).\n- TA8133910897FR.\n\n**RETOURS** : RET-26-7128 (3 cartons abîmés).\n\n**GESTE COMMERCIAL** :\n- Avoir de **7 %** (37,14 € HT) validé par Nadia Ferrand (message 23).\n\n**INTERLOCUTEURS** :\n- Client : Sophie Schmitt (assistante), Bruno Brun (assistante administrative) – **Bruno Brun** (actuelle).\n- Brenor : Thomas Lefèvre (technico-commercial), Camille Roux (Administration des ventes), Nadia Ferrand (SAV), Marc Delmas – **Camille Roux** (actuelle).\n\n**POINTS OUVERTS** :\n- Livraison des 3 CVC-11745 avant le 10/12. Gestion des retours RET-26-7128. Suivi des photos des emballages. **Sensibilisation client compte important (message 45)**."
+      }
+    ],
+    "F08": [
+      {
+        "tronques": 0,
+        "correct": {
+          "q1": true,
+          "q2": true,
+          "q3": true,
+          "q4": true,
+          "q5": true,
+          "q6": true,
+          "q7": true,
+          "q8": true,
+          "q9": false,
+          "q10": true
+        },
+        "reponses": {
+          "q1": "CDE-93168",
+          "q2": 15,
+          "q3": 8,
+          "q4": "2026-11-27",
+          "q5": "RET-26-5414",
+          "q6": 8,
+          "q7": "83,34",
+          "q8": "Nadia Ferrand",
+          "q9": "TA1341567274FR",
+          "q10": "Maxime Boyer"
+        },
+        "appels": 8,
+        "tokens_entree": 19085,
+        "tokens_sortie": 3945,
+        "entrees": [
+          2501,
+          2381,
+          2482,
+          2503,
+          2529,
+          2525,
+          2393,
+          1771
+        ],
+        "latence_ms": 613248,
+        "erreur": null,
+        "detail": "**COMMANDE** : CDE-93168, CMD-26-00278, Franck Perrin (Métallerie Lambert), **2026-10-23** (dernière livraison initiale) ; **2026-11-10** (complément) ; **2026-11-16** (dernière en date).\n\n**ARTICLE EN LITIGE** : ELE-12162 (Disjoncteur modulaire 16A courbe D Ardelis).\n**QUANTITÉS** : 15 manquants (message 1) → **8 manquants actuels** (message 9).\n\n**LIVRAISONS ET DATES** :\n- 2026-10-23 (livraison initiale).\n- 2026-11-10 (complément).\n- 2026-11-16 (livraison complémentaire).\n- **2026-11-27** (reportée, dernière en date).\n\n**ENVOIS** :\n- TA1341567274FR (dernier envoi).\n- **TA6685483621FR** (livraison le 16/11).\n- **TA1111311137FR** (en route, estimé 16/11).\n- **TA1437627527FR** (en route, estimé 16/11, dernier envoi).\n\n**RETOURS** :\n- RET-26-5414 (4 cartons abîmés).\n\n**GESTE COMMERCIAL** :\n- Client demande **15 %** (message 14).\n- Proposé **3 %** (Thomas Lefèvre, message 15) → non validé.\n- Proposé **8 %** (Thomas Lefèvre, message 18) → validé (Nadia Ferrand, message 20) : **83,34 € HT**.\n\n**INTERLOCUTEURS** :\n- Client : Franck Perrin (Métallerie Lambert), **Maxime Boyer** (interlocuteur actuel).\n- Brenor : Sophie Garnier (Assistante SAV), Camille Roux (Administration), Thomas Lefèvre (Technico-commercial), Nadia Ferrand (Responsable SAV), Marc Delmas (copie info).\n\n**POINTS OUVERT** :\n- **Photos livraison 27/11 reçues** (message 53).\n- **Urgence client : livraison des 8 unités avant le 9/12** (message 58).\n- **Préparation appel téléphonique avec Sophie Garnier** (urgence client : délai serré 1/12).\n- **Suivi des envois TA1111311137FR et TA1437627527FR** (reportés au 27/11).\n- **Réunion avec Marc Delmas prévue lundi** (message 57"
+      }
+    ]
+  },
+  "contexte": {
+    "prompt": "gestionnaire",
+    "strategie": "gestionnaire",
+    "empreinte": "06a70dee43c8",
+    "notes": null,
+    "bloc": 8,
+    "budget": 5000,
+    "fournisseur": "open_weights",
+    "modele": "ministral-3:8b",
+    "jeu": "test",
+    "essais": 1,
+    "date": "2026-12-06T23:12:51"
+  }
+}

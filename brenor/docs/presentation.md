@@ -1,6 +1,6 @@
 # Brenor en bref
 
-*Entreprise fictive, créée pour le cours de développement agentique de Lighteed.*
+*Entreprise fictive, créée pour un cours de développement agentique.*
 
 Brenor distribue des fournitures techniques aux professionnels : électricité, plomberie, chauffage et ventilation, visserie et fixations, équipements de protection, outillage, éclairage et consommables de chantier. Environ 2 000 références actives, achetées auprès d'une trentaine de fournisseurs.
 

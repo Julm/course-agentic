@@ -1,0 +1,218 @@
+{
+  "metriques": {
+    "exactitude": 0.95,
+    "dossiers_parfaits": 0.75,
+    "dans_budget": 1.0,
+    "appels_par_fil": 6.0,
+    "tokens_par_fil": 16681.75,
+    "max_entree_appel": 2769,
+    "latence_par_fil_s": 503.8,
+    "echecs": 0.0,
+    "appels_tronques": 0
+  },
+  "par_question": {
+    "q1": 0.75,
+    "q2": 1.0,
+    "q3": 1.0,
+    "q4": 1.0,
+    "q5": 1.0,
+    "q6": 1.0,
+    "q7": 1.0,
+    "q8": 1.0,
+    "q9": 1.0,
+    "q10": 0.75
+  },
+  "par_longueur": {
+    "15": 1.0,
+    "30": 1.0,
+    "45": 1.0,
+    "60": 0.8
+  },
+  "fils": {
+    "F01": [
+      {
+        "tronques": 0,
+        "correct": {
+          "q1": true,
+          "q2": true,
+          "q3": true,
+          "q4": true,
+          "q5": true,
+          "q6": true,
+          "q7": true,
+          "q8": true,
+          "q9": true,
+          "q10": true
+        },
+        "reponses": {
+          "q1": "BC-79519",
+          "q2": 40,
+          "q3": 27,
+          "q4": "2026-11-19",
+          "q5": "RET-26-8109",
+          "q6": 7,
+          "q7": "213,96",
+          "q8": "Nadia Ferrand",
+          "q9": "TA9024853079FR",
+          "q10": "Émilie André"
+        },
+        "appels": 3,
+        "tokens_entree": 6630,
+        "tokens_sortie": 1093,
+        "entrees": [
+          2507,
+          2551,
+          1572
+        ],
+        "latence_ms": 210465,
+        "erreur": null,
+        "detail": "**COMMANDE** : BC-79519, CMD-26-00897, Bruno Vincent (Sanitaire Chauffage Schmitt et Associés), **2026-10-29**.\n\n**ARTICLE EN LITIGE** : ELE-16753 (Borne de connexion automatique 5 entrées Sorelio), OUT-12214 (Disque diamant béton Ø125 mm Korvane).\n\n**QUANTITÉS** : 40 manquants (message 1) → **27 manquants** (message 7, rang 7). OUT-12214 : 0 manquant (livré 50/50).\n\n**LIVRAISONS ET DATES** :\n- 2026-10-29 (livraison initiale).\n- 2026-11-16 (dernière en date, complément 37 unités, annulée partiellement).\n- 2026-11-19 (nouvelle livraison prévue pour 27 unités).\n\n**ENVOIS** :\n- TA9024853079FR (16/11, 37 unités, dernier envoi).\n- Nouveau suivi à confirmer pour 27 unités (19/11).\n\n**RETOURS** : RET-26-8109 (3 cartons abîmés).\n\n**GESTE COMMERCIAL** : Avoir de 7 % validé (213,96 € HT) par Nadia Ferrand (rang 14).\n\n**INTERLOCUTEURS** :\n- Client : Bruno Vincent (Assistante administrative) → **Émilie André** (Chef de chantier, rang 15, actuelle).\n- Brenor : Sophie Garnier (SAV, rang 2-4) → Thomas Lefèvre (Technico-commercial, rang 10-13) → Nadia Ferrand (Responsable SAV, rang 14).\n\n**POINTS OUVERT** :\n- Suivre livraison du 19/11 (27 ELE-16753).\n- Clarifier responsabilité des 37 → 10 livrés (16/11)."
+      }
+    ],
+    "F02": [
+      {
+        "tronques": 0,
+        "correct": {
+          "q1": true,
+          "q2": true,
+          "q3": true,
+          "q4": true,
+          "q5": true,
+          "q6": true,
+          "q7": true,
+          "q8": true,
+          "q9": true,
+          "q10": true
+        },
+        "reponses": {
+          "q1": "BC-57803",
+          "q2": 20,
+          "q3": 2,
+          "q4": "2026-11-23",
+          "q5": "RET-26-1369",
+          "q6": 8,
+          "q7": "73,56",
+          "q8": "Nadia Ferrand",
+          "q9": "TA9773849985FR",
+          "q10": "Karim Guérin"
+        },
+        "appels": 5,
+        "tokens_entree": 11032,
+        "tokens_sortie": 1872,
+        "entrees": [
+          2461,
+          2528,
+          2590,
+          1911,
+          1542
+        ],
+        "latence_ms": 473734,
+        "erreur": null,
+        "detail": "**COMMANDE** : BC-57803, CMD-26-01024, Plomberie Chauffage Royer EURL, 2026-10-26.\n\n**ARTICLE EN LITIGE** : CVC-12272 (Bouche d'extraction autoréglable 60 m³/h Trivane).\n\n**QUANTITÉS** : 20 manquants (1er message) ; **2 manquants actuels** (message 11).\n\n**LIVRAISONS ET DATES** :\n- 2026-10-26 (livraison initiale).\n- 2026-11-18 (dernière en date) – complément promis.\n- **2026-11-23** – livraison des 2 unités restantes.\n\n**ENVOIS** :\n- TA8260210292FR.\n- **TA9773849985FR (dernier envoi)**.\n\n**RETOURS** : RET-26-1369 (2 cartons abîmés).\n\n**GESTE COMMERCIAL** :\n- 15 % demandé par Aurélie Perrin (message 14).\n- 3 % proposé par Thomas Lefèvre (message 15).\n- **8 % validé (73,56 € HT)** par Nadia Ferrand (message 19).\n\n**INTERLOCUTEURS** :\n- **Côté client** : Aurélie Perrin (Plomberie Chauffage Royer), **Karim Guérin (Acheteuse, interlocuteur actuel)**.\n- **Côté Brenor** : Sophie Garnier (Assistante SAV), Camille Roux (Administration des ventes), Thomas Lefèvre (Technico-commercial), Nadia Ferrand (Responsable SAV).\n\n**POINTS OUVERTS** :\n- Livraison des 2 unités le 23/11 (report possible).\n- **Relance urgence chantier (24/11)**.\n- **Photos cartons abîmés à traiter**."
+      }
+    ],
+    "F03": [
+      {
+        "tronques": 0,
+        "correct": {
+          "q1": true,
+          "q2": true,
+          "q3": true,
+          "q4": true,
+          "q5": true,
+          "q6": true,
+          "q7": true,
+          "q8": true,
+          "q9": true,
+          "q10": true
+        },
+        "reponses": {
+          "q1": "BC-13383",
+          "q2": 12,
+          "q3": 8,
+          "q4": "2026-12-08",
+          "q5": "RET-26-7480",
+          "q6": 6,
+          "q7": "464,62",
+          "q8": "Nadia Ferrand",
+          "q9": "TA2707469919FR",
+          "q10": "Nadia Girard"
+        },
+        "appels": 7,
+        "tokens_entree": 16397,
+        "tokens_sortie": 3156,
+        "entrees": [
+          2536,
+          2562,
+          2579,
+          2555,
+          2662,
+          1795,
+          1708
+        ],
+        "latence_ms": 544224,
+        "erreur": null,
+        "detail": "**COMMANDE** : BC-13383, CMD-26-01582, Inès Moreau (Rénov'Firminy), **2026-10-23** (date livraison initiale).\n\n**ARTICLE EN LITIGE** : CVC-11280 (Circulateur électronique 32-80 Ardelis).\n\n**QUANTITÉS** : 12 manquants (message 1) → **8 manquants actuels** (message 12).\n\n**LIVRAISONS ET DATES** :\n- 2026-10-23 (livraison initiale).\n- 2026-11-11 (relivraison partielle, 2/10).\n- 2026-11-24 (reportée au **30/11**).\n- 2026-12-04 (reportée au **04/12**).\n- **2026-12-08 (dernière en date)**.\n\n**ENVOIS** :\n- TA5154507838FR.\n- TA8394823535FR (en route).\n- TA4154538482FR (dernier envoi, livraison estimée 24/11).\n- **TA2707469919FR (dernier envoi, livraison estimée 24/11)**.\n\n**RETOURS** : RET-26-7480 (2 cartons abîmés) + **photos envoyées le 24/11 et relancées le 30/11**.\n\n**GESTE COMMERCIAL** :\n- Demande client : 15 % (message 18).\n- Proposition Thomas Lefèvre : 3 % (message 20).\n- Proposition Thomas Lefèvre : **6 % validé (464,62 € HT)** (message 25, validé par Nadia Ferrand).\n\n**INTERLOCUTEURS** :\n- **Côté client** : Inès Moreau (Responsable maintenance), **Nadia Girard (remplaçante, interlocutrice actuelle)**.\n- **Côté Brenor** : Sophie Garnier (Assistante SAV), Thomas Lefèvre (Technico-commercial), Nadia Ferrand (Responsable SAV), Camille Roux (Administration des ventes).\n- **Interlocuteur actuel** : Nadia Girard.\n\n**POINTS OUVERT** :\n- Vérification réception des 8 CVC-11280 (reportée au **08/12**).\n- Retour cartons abîmés (photos transmises et relancées).\n- Urgence chantier : livraison impérative avant le **08/12**."
+      }
+    ],
+    "F04": [
+      {
+        "tronques": 0,
+        "correct": {
+          "q1": false,
+          "q2": true,
+          "q3": true,
+          "q4": true,
+          "q5": true,
+          "q6": true,
+          "q7": true,
+          "q8": true,
+          "q9": true,
+          "q10": false
+        },
+        "reponses": {
+          "q1": "CMD-26-01427",
+          "q2": 60,
+          "q3": 46,
+          "q4": "2026-12-10",
+          "q5": "RET-26-7602",
+          "q6": 8,
+          "q7": "84,41",
+          "q8": "Nadia Ferrand",
+          "q9": "TA6232419933FR",
+          "q10": "Sophie Garnier"
+        },
+        "appels": 9,
+        "tokens_entree": 21958,
+        "tokens_sortie": 4589,
+        "entrees": [
+          2622,
+          2544,
+          2577,
+          2733,
+          2449,
+          2769,
+          2712,
+          1785,
+          1767
+        ],
+        "latence_ms": 786777,
+        "erreur": null,
+        "detail": "**COMMANDE** : ACH-98638, CMD-26-01427, Sanitaire Chauffage Vincent Frères, **2026-11-02** (livraison initiale).\n\n**ARTICLE EN LITIGE** : OUT-10942, Foret béton SDS+ Ø12x210 mm Sorelio.\n\n**QUANTITÉS** : 60 manquants (message 1) → **46 manquants actuels** (message 12).\n\n**LIVRAISONS ET DATES** :\n- 2026-11-02 (livraison initiale).\n- 2026-11-12 (complément partiel, 12 unités).\n- 2026-11-18 (reporté au **27/11**, puis **2/12**, puis **10/12**) (dernière en date).\n- **TA9332629351FR (livraison estimée le 10/12)**.\n\n**ENVOIS** :\n- TA5207115288FR (Saint-Étienne, 12/11).\n- TA2518564652FR (Lyon, 27/11).\n- TA6491365461FR (Lyon, 2/12, statut : en attente).\n- TA9332629351FR (Lyon, 23/11, statut : en cours de livraison).\n- **TA6232419933FR (Lyon, 27/11, livraison estimée le 10/12)** (dernier envoi).\n\n**RETOURS** : RET-26-7602 (4 cartons abîmés) + **photos jointes le 25/11**.\n\n**GESTE COMMERCIAL** :\n- Demande client : 15 % (Céline Guérin, message 17).\n- Proposé : 4 % (Thomas Lefèvre, message 19).\n- Proposé : 8 % (Thomas Lefèvre, message 22) → **8 % validé (84,41 € HT)** (Nadia Ferrand, message 24).\n\n**INTERLOCUTEURS** :\n- **Côté client** : Marie Meunier (gérant, interlocuteur actuel).\n- **Côté Brenor** : Sophie Garnier (SAV), Thomas Lefèvre (technico-commercial), Camille Roux (administration), Nadia Ferrand (Responsable SAV).\n\n**POINTS OUVERTS** :\n- Vérification de la réception des 46 unités manquantes **le 10/12** (urgence : chantier le 4/12).\n- Prise en charge des cartons abîmés (RET-26-7602 + photos).\n- **Réponse à Marie Meunier confirmant prise en compte de son retour (message 60)**."
+      }
+    ]
+  },
+  "contexte": {
+    "prompt": "notes",
+    "strategie": "notes",
+    "empreinte": "0cbc806ca1b5",
+    "notes": "notes_v1",
+    "bloc": 8,
+    "budget": 5000,
+    "fournisseur": "open_weights",
+    "modele": "ministral-3:8b",
+    "jeu": "dev",
+    "essais": 1,
+    "date": "2026-12-06T22:08:28"
+  }
+}

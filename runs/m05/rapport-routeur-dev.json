@@ -1,0 +1,87 @@
+{
+  "metriques": {
+    "taches_exactitude": 1.0,
+    "priorite_exactitude": 1.0,
+    "client_exactitude": 1.0,
+    "identifiants_exactitude": 1.0,
+    "references_rappel": 0.95,
+    "outils_requis_exactitude": 1.0,
+    "arret_fin_taux": 1.0,
+    "reussite": 0.9473684210526315,
+    "reussite_pass_k": 0.9473684210526315,
+    "tours_moyens": 1.9473684210526316,
+    "relances_taux": 0.05263157894736842,
+    "tokens_moyens": 4085.2631578947367,
+    "latence_moyenne_s": 45.57284210526316
+  },
+  "arrets": {
+    "fin": 19
+  },
+  "par_categorie": {
+    "autre": 1.0,
+    "commande": 1.0,
+    "devis": 0.6666666666666666,
+    "facture_fournisseur": 1.0,
+    "reclamation": 1.0,
+    "suivi": 1.0
+  },
+  "erreurs": [
+    {
+      "id": "e0014",
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": true,
+      "identifiants_ok": null,
+      "refs_attendues": 4,
+      "refs_trouvees": 3,
+      "reponse_ok": null,
+      "outils_ok": true,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 2,
+      "relances": 0,
+      "tokens": 3833,
+      "latence_ms": 42660,
+      "erreur": null,
+      "appels": [
+        "compte_client({})",
+        "creer_tache({})"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "commercial",
+          "resume": "Le service commercial doit préparer un devis pour Mécanique Lefebvre (C0139) incluant les références OUT-12791 (lot de 5), OUT-15367 (boîte 10), PLO-11813 (quantité 6) et PLO-10822 (couronne 100 m), sans commande ou facture associée, avec demande de délais.",
+          "priorite": "normale",
+          "code_client": "C0139",
+          "references": [
+            "OUT-12791",
+            "OUT-15367",
+            "PLO-11813"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "reponse": "Le service commercial doit préparer un devis pour Mécanique Lefebvre (C0139) incluant les références OUT-12791 (lot de 5), OUT-15367 (boîte 10), PLO-11813 (quantité 6) et PLO-10822 (couronne 100 m), sans commande ou facture associée, avec demande de délais.",
+      "route": "routeur→chaine"
+    }
+  ],
+  "routes": {
+    "routeur→chaine": 18,
+    "routeur→agent": 1
+  },
+  "contexte": {
+    "prompt": "routeur",
+    "architecture": "routeur",
+    "empreinte": "5180e2cbaef9",
+    "tri": "tri_v2",
+    "consigne_agent": "relais_v1",
+    "fournisseur": "open_weights",
+    "modele": "ministral-3:8b",
+    "jeu": "dev",
+    "nb_cas": 19,
+    "essais": 1,
+    "date": "2026-12-05T21:05:10"
+  }
+}

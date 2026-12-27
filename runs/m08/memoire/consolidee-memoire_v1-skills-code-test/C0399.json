@@ -1,0 +1,13 @@
+{
+ "entrees": [
+  {
+   "id": 1,
+   "cle": "contact",
+   "valeur": "Aurélie Fontaine (aurelie.fontaine@electricite-generale-clement-39.example), remplaçante de Marie Dupont du 16 au 30 octobre 2026.",
+   "depuis": "2026-10-12",
+   "source": "T3-1",
+   "jusqu_au": null
+  }
+ ],
+ "archives": []
+}

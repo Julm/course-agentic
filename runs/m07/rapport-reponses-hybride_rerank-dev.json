@@ -1,0 +1,339 @@
+{
+  "metriques": {
+    "exactitude": 1.0,
+    "fidelite": 1.0,
+    "recuperation": 1.0,
+    "appels_par_question": 2.0,
+    "tokens_par_question": 4342.727272727273,
+    "latence_par_question_s": 57.273954545454544
+  },
+  "par_type": {
+    "code": 1.0,
+    "paraphrase": 1.0,
+    "regle": 1.0,
+    "technique": 1.0
+  },
+  "questions": [
+    {
+      "id": "r01",
+      "type": "paraphrase",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Non, le client ne peut plus faire de réserve car le délai de 48 heures pour signaler les avaries a été dépassé.",
+      "cites": [
+        "cgv#4. Réception et réserves"
+      ],
+      "appels": 2,
+      "tokens": 3566,
+      "latence_ms": 39286
+    },
+    {
+      "id": "r03",
+      "type": "regle",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "La livraison est gratuite à partir de 300 € HT par commande.",
+      "cites": [
+        "cgv#3. Livraison"
+      ],
+      "appels": 2,
+      "tokens": 3610,
+      "latence_ms": 47399
+    },
+    {
+      "id": "r05",
+      "type": "regle",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Une décote de 15 % s'applique sur un article non défectueux retourné.",
+      "cites": [
+        "cgv#5. Retours"
+      ],
+      "appels": 2,
+      "tokens": 3541,
+      "latence_ms": 45330
+    },
+    {
+      "id": "r07",
+      "type": "regle",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "En cas de retard de paiement, une indemnité forfaitaire de 40 € est facturée pour frais de recouvrement.",
+      "cites": [
+        "cgv#7. Paiement"
+      ],
+      "appels": 2,
+      "tokens": 4396,
+      "latence_ms": 58020
+    },
+    {
+      "id": "r09",
+      "type": "paraphrase",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Il faut bloquer la facture et contacter le fournisseur via le numéro connu dans l'ERP pour vérifier les coordonnées bancaires, sans utiliser le numéro fourni dans l'e-mail. Une demande de changement de coordonnées bancaires, surtout pressante, est considérée comme un signal de fraude.",
+      "cites": [
+        "procedures/controle-facture-fournisseur#"
+      ],
+      "appels": 2,
+      "tokens": 3993,
+      "latence_ms": 57250
+    },
+    {
+      "id": "r11",
+      "type": "regle",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "La réponse à une demande de devis urgente doit être envoyée dans **l'heure** (même si un devis partiel est envoyé).",
+      "cites": [
+        "procedures/devis#"
+      ],
+      "appels": 2,
+      "tokens": 3886,
+      "latence_ms": 49235
+    },
+    {
+      "id": "r12",
+      "type": "technique",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Pour une plaque de cuisson monophasée, il faut utiliser un câble de section **6 mm²** et un disjoncteur de calibre **32 A**.",
+      "cites": [
+        "fiches/cables-energie#Choisir la section",
+        "fiches/disjoncteurs#Choisir le calibre"
+      ],
+      "appels": 2,
+      "tokens": 4207,
+      "latence_ms": 56631
+    },
+    {
+      "id": "r15",
+      "type": "technique",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Il faut un interrupteur différentiel de type A pour le circuit du lave-linge, comme l'impose la NF C 15-100.",
+      "cites": [
+        "fiches/differentiels#Type AC ou type A"
+      ],
+      "appels": 2,
+      "tokens": 4212,
+      "latence_ms": 56669
+    },
+    {
+      "id": "r17",
+      "type": "technique",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Le second chiffre de l'indice IP55 indique le niveau de protection contre l'eau : dans ce cas, le chiffre 5 signifie que la boîte est protégée contre les jets d'eau (projections d'eau sous tous les angles).",
+      "cites": [
+        "fiches/boites#Boîtes de dérivation étanches"
+      ],
+      "appels": 2,
+      "tokens": 5788,
+      "latence_ms": 85307
+    },
+    {
+      "id": "r19",
+      "type": "technique",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Il faut utiliser des mâchoires de profil **TH** pour sertir les raccords multicouche Brenor de la gamme courante.",
+      "cites": [
+        "fiches/raccords-sertir#Profils de sertissage"
+      ],
+      "appels": 2,
+      "tokens": 4738,
+      "latence_ms": 71920
+    },
+    {
+      "id": "r21",
+      "type": "technique",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Une vanne 20x27 correspond à un diamètre de 3/4 de pouce.",
+      "cites": [
+        "fiches/vannes#Désignation des filetages"
+      ],
+      "appels": 2,
+      "tokens": 4591,
+      "latence_ms": 56939
+    },
+    {
+      "id": "r23",
+      "type": "technique",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Un réducteur de pression doit être réglé à **3 bar** (pression conseillée selon la fiche technique).",
+      "cites": [
+        "fiches/reducteur-groupe-securite#Réducteur de pression"
+      ],
+      "appels": 2,
+      "tokens": 3430,
+      "latence_ms": 43498
+    },
+    {
+      "id": "r25",
+      "type": "code",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Le nombre 60 dans la désignation d'un circulateur 25-60 représente la hauteur manométrique maximale en décimètres, soit 6 mètres.",
+      "cites": [
+        "fiches/circulateurs#Lire la désignation"
+      ],
+      "appels": 2,
+      "tokens": 3902,
+      "latence_ms": 72746
+    },
+    {
+      "id": "r27",
+      "type": "technique",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Le débit usuel pour une bouche d'extraction de salle de bains en VMC autoréglable est de **30 m³/h**.",
+      "cites": [
+        "fiches/ventilation#Débits des bouches"
+      ],
+      "appels": 2,
+      "tokens": 4339,
+      "latence_ms": 77588
+    },
+    {
+      "id": "r29",
+      "type": "paraphrase",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Il doit porter un masque FFP3 pour se protéger des poussières très fines et potentiellement toxiques (comme la silice cristalline) générées lors de la découpe de béton.",
+      "cites": [
+        "fiches/masques#Choisir"
+      ],
+      "appels": 2,
+      "tokens": 3960,
+      "latence_ms": 48428
+    },
+    {
+      "id": "r31",
+      "type": "technique",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Un harnais antichute doit être vérifié par une personne compétente au moins une fois par an.",
+      "cites": [
+        "fiches/harnais#Contrôle"
+      ],
+      "appels": 2,
+      "tokens": 3276,
+      "latence_ms": 36018
+    },
+    {
+      "id": "r33",
+      "type": "code",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "La référence Brenor du disjoncteur modulaire 63A courbe D de marque Korvane est **ELE-12546**.",
+      "cites": [
+        "fiches/disjoncteurs#Références Brenor"
+      ],
+      "appels": 2,
+      "tokens": 6427,
+      "latence_ms": 75532
+    },
+    {
+      "id": "r35",
+      "type": "paraphrase",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Pour un ballon d'eau chaude protégé en 20 A, il faut prévoir un contacteur modulaire de calibre minimum 20 A (source **S1**). Le tableau doit comporter au moins 20 % de places libres pour les extensions futures, donc pour un tableau de 2 rangées (26 modules), il ne doit pas dépasser 21 modules occupés (source **S3**).",
+      "cites": [
+        "fiches/contacteurs#Choisir",
+        "fiches/tableaux#Tableaux électriques"
+      ],
+      "appels": 2,
+      "tokens": 3745,
+      "latence_ms": 46587
+    },
+    {
+      "id": "r37",
+      "type": "paraphrase",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Il faut utiliser un **mastic acrylique** pour les joints de baignoire, car il est conçu pour être peint et éviter ainsi que le joint ne noircisse. Le silicone sanitaire, quant à lui, ne se peint pas et n'est donc pas adapté pour cette application.",
+      "cites": [
+        "fiches/mousses-mastics#Mastics"
+      ],
+      "appels": 2,
+      "tokens": 4193,
+      "latence_ms": 49204
+    },
+    {
+      "id": "r40",
+      "type": "technique",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Pour une chambre de 12 m² moyennement isolée sous plafond à 2,50 m, prévoir **1 200 W** (100 W/m² × 12 m²). Avec une chaudière à condensation ou une pompe à chaleur, prévoir jusqu’à **2 400 W** (double de la puissance initiale).",
+      "cites": [
+        "fiches/radiateurs#Dimensionner"
+      ],
+      "appels": 2,
+      "tokens": 4514,
+      "latence_ms": 55441
+    },
+    {
+      "id": "r42",
+      "type": "paraphrase",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Non, les bornes à enfichage direct ne sont pas adaptées aux fils souples. Il faut utiliser des bornes à levier pour ce type de fil.",
+      "cites": [
+        "fiches/bornes#Usage"
+      ],
+      "appels": 2,
+      "tokens": 4541,
+      "latence_ms": 53062
+    },
+    {
+      "id": "r43",
+      "type": "code",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "La référence **CVC-13680** correspond à un **thermostat d'ambiance programmable radio** (marque Korvane).",
+      "cites": [
+        "fiches/thermostats#Références Brenor"
+      ],
+      "appels": 2,
+      "tokens": 6685,
+      "latence_ms": 77937
+    }
+  ],
+  "contexte": {
+    "prompt": "hybride_rerank",
+    "strategie": "hybride_rerank",
+    "k": 5,
+    "mode": "reponses",
+    "modele": "ministral-3:8b",
+    "jeu": "dev",
+    "essais": 1,
+    "nb_questions": 22,
+    "date": "2026-12-08T20:28:47+01:00"
+  }
+}

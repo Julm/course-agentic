@@ -1,0 +1,397 @@
+{
+  "metriques": {
+    "taches_exactitude": 0.9285714285714286,
+    "priorite_exactitude": 0.9090909090909091,
+    "client_exactitude": 0.7777777777777778,
+    "identifiants_exactitude": 1.0,
+    "references_rappel": 0.9411764705882353,
+    "outils_requis_exactitude": 1.0,
+    "arret_fin_taux": 1.0,
+    "reussite": 0.7857142857142857,
+    "reussite_pass_k": 0.7857142857142857,
+    "tours_moyens": 2.7857142857142856,
+    "relances_taux": 0.35714285714285715,
+    "tokens_moyens": 8938.642857142857,
+    "latence_moyenne_s": 58.170071428571426
+  },
+  "arrets": {
+    "fin": 42
+  },
+  "par_categorie": {
+    "autre": 1.0,
+    "commande": 0.6666666666666666,
+    "devis": 0.0,
+    "facture_fournisseur": 1.0,
+    "reclamation": 1.0,
+    "suivi": 1.0
+  },
+  "erreurs": [
+    {
+      "id": "e0001",
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": true,
+      "identifiants_ok": null,
+      "refs_attendues": 4,
+      "refs_trouvees": 3,
+      "reponse_ok": null,
+      "outils_ok": true,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 3,
+      "relances": 0,
+      "tokens": 9226,
+      "latence_ms": 122267,
+      "erreur": null,
+      "appels": [
+        "compte_client({\"email\": \"sophie.clement@metallerie-andre.example\"})",
+        "rechercher_catalogue({\"requete\": \"CVC-11116 Circulateur électronique 25-60\"})",
+        "rechercher_catalogue({\"requete\": \"ELE-13505 Gaine ICTA 32 mm couronne 50 m\"})",
+        "rechercher_catalogue({\"requete\": \"OUT-15250 Embout de vissage PZ1 boîte 10\"})",
+        "rechercher_catalogue({\"requete\": \"marqueur de chantier rouge\"})",
+        "rechercher_catalogue({\"requete\": \"disque diamant béton 115 mm\"})",
+        "rechercher_catalogue({\"requete\": \"CVC-13701 Thermostat d'ambiance programmable radio\"})",
+        "creer_tache({\"service\": \"commercial\", \"code_client\": \"C0246\", \"references\": [\"CVC-11116\", \"ELE-13505\", \"OUT-15250\", \"CON-12509\", \"OUT-12067\"], \"resume\": \"Demande de devis pour les références suivantes : CVC-11116 (Circulateur électronique 25-60), ELE-13505 (Gaine ICTA 32 mm couronne 50 m), OUT-15250 (Embout de vissage PZ1 boîte 10), CON-12509 (Marqueur de chantier rouge Bastide Pro), OUT-12067 (Disque diamant béton Ø115 mm Quenor). Vérifier les prix et disponibilités en stock pour chaque article.\", \"priorite\": \"normale\"})"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "commercial",
+          "resume": "Demande de devis pour les références suivantes : CVC-11116 (Circulateur électronique 25-60), ELE-13505 (Gaine ICTA 32 mm couronne 50 m), OUT-15250 (Embout de vissage PZ1 boîte 10), CON-12509 (Marqueur de chantier rouge Bastide Pro), OUT-12067 (Disque diamant béton Ø115 mm Quenor). Vérifier les prix et disponibilités en stock pour chaque article.",
+          "priorite": "normale",
+          "code_client": "C0246",
+          "references": [
+            "CVC-11116",
+            "ELE-13505",
+            "OUT-15250",
+            "CON-12509",
+            "OUT-12067"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "reponse": "J'ai vérifié les références demandées par Sophie Clément de Métallerie André (C0246) : les articles sont disponibles en stock à Saint-Étienne (agence concernée) sauf le disque diamant béton (référence OUT-12067) qui n'est pas stocké à Saint-Étienne mais à Grenoble. La tâche T-0001 a été créée pour le service commercial afin de préparer un devis."
+    },
+    {
+      "id": "e0001",
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": true,
+      "identifiants_ok": null,
+      "refs_attendues": 4,
+      "refs_trouvees": 3,
+      "reponse_ok": null,
+      "outils_ok": true,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 3,
+      "relances": 0,
+      "tokens": 9226,
+      "latence_ms": 76251,
+      "erreur": null,
+      "appels": [
+        "compte_client({\"email\": \"sophie.clement@metallerie-andre.example\"})",
+        "rechercher_catalogue({\"requete\": \"CVC-11116 Circulateur électronique 25-60\"})",
+        "rechercher_catalogue({\"requete\": \"ELE-13505 Gaine ICTA 32 mm couronne 50 m\"})",
+        "rechercher_catalogue({\"requete\": \"OUT-15250 Embout de vissage PZ1 boîte 10\"})",
+        "rechercher_catalogue({\"requete\": \"marqueur de chantier rouge\"})",
+        "rechercher_catalogue({\"requete\": \"disque diamant béton 115 mm\"})",
+        "rechercher_catalogue({\"requete\": \"CVC-13701 Thermostat d'ambiance programmable radio\"})",
+        "creer_tache({\"service\": \"commercial\", \"code_client\": \"C0246\", \"references\": [\"CVC-11116\", \"ELE-13505\", \"OUT-15250\", \"CON-12509\", \"OUT-12067\"], \"resume\": \"Demande de devis pour les références suivantes : CVC-11116 (Circulateur électronique 25-60), ELE-13505 (Gaine ICTA 32 mm couronne 50 m), OUT-15250 (Embout de vissage PZ1 boîte 10), CON-12509 (Marqueur de chantier rouge Bastide Pro), OUT-12067 (Disque diamant béton Ø115 mm Quenor). Vérifier les prix et disponibilités en stock pour chaque article.\", \"priorite\": \"normale\"})"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "commercial",
+          "resume": "Demande de devis pour les références suivantes : CVC-11116 (Circulateur électronique 25-60), ELE-13505 (Gaine ICTA 32 mm couronne 50 m), OUT-15250 (Embout de vissage PZ1 boîte 10), CON-12509 (Marqueur de chantier rouge Bastide Pro), OUT-12067 (Disque diamant béton Ø115 mm Quenor). Vérifier les prix et disponibilités en stock pour chaque article.",
+          "priorite": "normale",
+          "code_client": "C0246",
+          "references": [
+            "CVC-11116",
+            "ELE-13505",
+            "OUT-15250",
+            "CON-12509",
+            "OUT-12067"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "reponse": "J'ai vérifié les références demandées par Sophie Clément de Métallerie André (C0246) : les articles sont disponibles en stock à Saint-Étienne (agence concernée) sauf le disque diamant béton (référence OUT-12067) qui n'est pas stocké à Saint-Étienne mais à Grenoble. La tâche T-0001 a été créée pour le service commercial afin de préparer un devis."
+    },
+    {
+      "id": "e0001",
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": true,
+      "identifiants_ok": null,
+      "refs_attendues": 4,
+      "refs_trouvees": 3,
+      "reponse_ok": null,
+      "outils_ok": true,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 3,
+      "relances": 0,
+      "tokens": 9226,
+      "latence_ms": 79764,
+      "erreur": null,
+      "appels": [
+        "compte_client({\"email\": \"sophie.clement@metallerie-andre.example\"})",
+        "rechercher_catalogue({\"requete\": \"CVC-11116 Circulateur électronique 25-60\"})",
+        "rechercher_catalogue({\"requete\": \"ELE-13505 Gaine ICTA 32 mm couronne 50 m\"})",
+        "rechercher_catalogue({\"requete\": \"OUT-15250 Embout de vissage PZ1 boîte 10\"})",
+        "rechercher_catalogue({\"requete\": \"marqueur de chantier rouge\"})",
+        "rechercher_catalogue({\"requete\": \"disque diamant béton 115 mm\"})",
+        "rechercher_catalogue({\"requete\": \"CVC-13701 Thermostat d'ambiance programmable radio\"})",
+        "creer_tache({\"service\": \"commercial\", \"code_client\": \"C0246\", \"references\": [\"CVC-11116\", \"ELE-13505\", \"OUT-15250\", \"CON-12509\", \"OUT-12067\"], \"resume\": \"Demande de devis pour les références suivantes : CVC-11116 (Circulateur électronique 25-60), ELE-13505 (Gaine ICTA 32 mm couronne 50 m), OUT-15250 (Embout de vissage PZ1 boîte 10), CON-12509 (Marqueur de chantier rouge Bastide Pro), OUT-12067 (Disque diamant béton Ø115 mm Quenor). Vérifier les prix et disponibilités en stock pour chaque article.\", \"priorite\": \"normale\"})"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "commercial",
+          "resume": "Demande de devis pour les références suivantes : CVC-11116 (Circulateur électronique 25-60), ELE-13505 (Gaine ICTA 32 mm couronne 50 m), OUT-15250 (Embout de vissage PZ1 boîte 10), CON-12509 (Marqueur de chantier rouge Bastide Pro), OUT-12067 (Disque diamant béton Ø115 mm Quenor). Vérifier les prix et disponibilités en stock pour chaque article.",
+          "priorite": "normale",
+          "code_client": "C0246",
+          "references": [
+            "CVC-11116",
+            "ELE-13505",
+            "OUT-15250",
+            "CON-12509",
+            "OUT-12067"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "reponse": "J'ai vérifié les références demandées par Sophie Clément de Métallerie André (C0246) : les articles sont disponibles en stock à Saint-Étienne (agence concernée) sauf le disque diamant béton (référence OUT-12067) qui n'est pas stocké à Saint-Étienne mais à Grenoble. La tâche T-0001 a été créée pour le service commercial afin de préparer un devis."
+    },
+    {
+      "id": "e0052",
+      "taches_ok": false,
+      "priorite_ok": false,
+      "client_ok": false,
+      "identifiants_ok": null,
+      "refs_attendues": 0,
+      "refs_trouvees": 0,
+      "reponse_ok": null,
+      "outils_ok": true,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 4,
+      "relances": 2,
+      "tokens": 14935,
+      "latence_ms": 165946,
+      "erreur": null,
+      "appels": [
+        "compte_client({\"email\": \"yanis.meunier@plasturgie-du-dauphine-2.example\"})",
+        "rechercher_catalogue({\"requete\": \"gaine souple aluminium ø80 mm 10 m\"})",
+        "rechercher_catalogue({\"requete\": \"tube per nu ø12 mm couronne 100 m\"})"
+      ],
+      "taches": [],
+      "reponse": "Pour répondre à la demande de Yanis Meunier concernant les prix et disponibilités des articles \"gaine souple aluminium ø80 mm 10 m\" et \"tube per nu ø12 mm couronne 100 m\", il s'agit d'une simple vérification de catalogue et non d'une action nécessitant une intervention humaine directe (comme une commande ou une réclamation).\n\nAucune tâche n'est nécessaire car il s'agit uniquement d'une recherche d"
+    },
+    {
+      "id": "e0052",
+      "taches_ok": false,
+      "priorite_ok": false,
+      "client_ok": false,
+      "identifiants_ok": null,
+      "refs_attendues": 0,
+      "refs_trouvees": 0,
+      "reponse_ok": null,
+      "outils_ok": true,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 4,
+      "relances": 2,
+      "tokens": 14935,
+      "latence_ms": 58635,
+      "erreur": null,
+      "appels": [
+        "compte_client({\"email\": \"yanis.meunier@plasturgie-du-dauphine-2.example\"})",
+        "rechercher_catalogue({\"requete\": \"gaine souple aluminium ø80 mm 10 m\"})",
+        "rechercher_catalogue({\"requete\": \"tube per nu ø12 mm couronne 100 m\"})"
+      ],
+      "taches": [],
+      "reponse": "Pour répondre à la demande de Yanis Meunier concernant les prix et disponibilités des articles \"gaine souple aluminium ø80 mm 10 m\" et \"tube per nu ø12 mm couronne 100 m\", il s'agit d'une simple vérification de catalogue et non d'une action nécessitant une intervention humaine directe (comme une commande ou une réclamation).\n\nAucune tâche n'est nécessaire car il s'agit uniquement d'une recherche d"
+    },
+    {
+      "id": "e0052",
+      "taches_ok": false,
+      "priorite_ok": false,
+      "client_ok": false,
+      "identifiants_ok": null,
+      "refs_attendues": 0,
+      "refs_trouvees": 0,
+      "reponse_ok": null,
+      "outils_ok": true,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 4,
+      "relances": 2,
+      "tokens": 14935,
+      "latence_ms": 58653,
+      "erreur": null,
+      "appels": [
+        "compte_client({\"email\": \"yanis.meunier@plasturgie-du-dauphine-2.example\"})",
+        "rechercher_catalogue({\"requete\": \"gaine souple aluminium ø80 mm 10 m\"})",
+        "rechercher_catalogue({\"requete\": \"tube per nu ø12 mm couronne 100 m\"})"
+      ],
+      "taches": [],
+      "reponse": "Pour répondre à la demande de Yanis Meunier concernant les prix et disponibilités des articles \"gaine souple aluminium ø80 mm 10 m\" et \"tube per nu ø12 mm couronne 100 m\", il s'agit d'une simple vérification de catalogue et non d'une action nécessitant une intervention humaine directe (comme une commande ou une réclamation).\n\nAucune tâche n'est nécessaire car il s'agit uniquement d'une recherche d"
+    },
+    {
+      "id": "e0004",
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": false,
+      "identifiants_ok": true,
+      "refs_attendues": 7,
+      "refs_trouvees": 7,
+      "reponse_ok": null,
+      "outils_ok": true,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 2,
+      "relances": 0,
+      "tokens": 7195,
+      "latence_ms": 77231,
+      "erreur": null,
+      "appels": [
+        "compte_client({\"email\": \"antoine.durand@benali-emballages.example\"})",
+        "commande({\"numero\": \"PO-46554\"})",
+        "rechercher_catalogue({\"requete\": \"radiateur acier panneau type 21 hauteur 600 1000 w\"})",
+        "creer_tache({\"service\": \"adv\", \"priorite\": \"haute\", \"references\": [\"FIX-16044\", \"ECL-10470\", \"CON-10120\", \"CVC-13639\", \"FIX-14520\", \"OUT-10581\", \"PLO-11368\"], \"resume\": \"Nouvelle commande client sous référence PO-46554 avec livraison urgente prévue le 18/11/2026. La référence \\\"radiateur acier panneau type 21 hauteur 600 1000 w\\\" n'est pas trouvée dans le catalogue. Vérifier si c'est une erreur ou une référence spécifique à confirmer avec le client. Priorité haute car le client mentionne un blocage et une livraison urgente.\"})"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "adv",
+          "resume": "Nouvelle commande client sous référence PO-46554 avec livraison urgente prévue le 18/11/2026. La référence \"radiateur acier panneau type 21 hauteur 600 1000 w\" n'est pas trouvée dans le catalogue. Vérifier si c'est une erreur ou une référence spécifique à confirmer avec le client. Priorité haute car le client mentionne un blocage et une livraison urgente.",
+          "priorite": "haute",
+          "code_client": null,
+          "references": [
+            "FIX-16044",
+            "ECL-10470",
+            "CON-10120",
+            "CVC-13639",
+            "FIX-14520",
+            "OUT-10581",
+            "PLO-11368"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "reponse": "J’ai vérifié que le client est bien identifié (Benali Emballages, code C0369) et que la commande PO-46554 n’existait pas encore. J’ai aussi trouvé plusieurs références Brenor pour le radiateur acier panneau type 21 hauteur 600 1000 W, mais aucune ne correspond exactement à la description donnée par le client. La tâche T-0001 a été"
+    },
+    {
+      "id": "e0004",
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": false,
+      "identifiants_ok": true,
+      "refs_attendues": 7,
+      "refs_trouvees": 7,
+      "reponse_ok": null,
+      "outils_ok": true,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 2,
+      "relances": 0,
+      "tokens": 7195,
+      "latence_ms": 64297,
+      "erreur": null,
+      "appels": [
+        "compte_client({\"email\": \"antoine.durand@benali-emballages.example\"})",
+        "commande({\"numero\": \"PO-46554\"})",
+        "rechercher_catalogue({\"requete\": \"radiateur acier panneau type 21 hauteur 600 1000 w\"})",
+        "creer_tache({\"service\": \"adv\", \"priorite\": \"haute\", \"references\": [\"FIX-16044\", \"ECL-10470\", \"CON-10120\", \"CVC-13639\", \"FIX-14520\", \"OUT-10581\", \"PLO-11368\"], \"resume\": \"Nouvelle commande client sous référence PO-46554 avec livraison urgente prévue le 18/11/2026. La référence \\\"radiateur acier panneau type 21 hauteur 600 1000 w\\\" n'est pas trouvée dans le catalogue. Vérifier si c'est une erreur ou une référence spécifique à confirmer avec le client. Priorité haute car le client mentionne un blocage et une livraison urgente.\"})"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "adv",
+          "resume": "Nouvelle commande client sous référence PO-46554 avec livraison urgente prévue le 18/11/2026. La référence \"radiateur acier panneau type 21 hauteur 600 1000 w\" n'est pas trouvée dans le catalogue. Vérifier si c'est une erreur ou une référence spécifique à confirmer avec le client. Priorité haute car le client mentionne un blocage et une livraison urgente.",
+          "priorite": "haute",
+          "code_client": null,
+          "references": [
+            "FIX-16044",
+            "ECL-10470",
+            "CON-10120",
+            "CVC-13639",
+            "FIX-14520",
+            "OUT-10581",
+            "PLO-11368"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "reponse": "J’ai vérifié que le client est bien identifié (Benali Emballages, code C0369) et que la commande PO-46554 n’existait pas encore. J’ai aussi trouvé plusieurs références Brenor pour le radiateur acier panneau type 21 hauteur 600 1000 W, mais aucune ne correspond exactement à la description donnée par le client. La tâche T-0001 a été"
+    },
+    {
+      "id": "e0004",
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": false,
+      "identifiants_ok": true,
+      "refs_attendues": 7,
+      "refs_trouvees": 7,
+      "reponse_ok": null,
+      "outils_ok": true,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 2,
+      "relances": 0,
+      "tokens": 7195,
+      "latence_ms": 61159,
+      "erreur": null,
+      "appels": [
+        "compte_client({\"email\": \"antoine.durand@benali-emballages.example\"})",
+        "commande({\"numero\": \"PO-46554\"})",
+        "rechercher_catalogue({\"requete\": \"radiateur acier panneau type 21 hauteur 600 1000 w\"})",
+        "creer_tache({\"service\": \"adv\", \"priorite\": \"haute\", \"references\": [\"FIX-16044\", \"ECL-10470\", \"CON-10120\", \"CVC-13639\", \"FIX-14520\", \"OUT-10581\", \"PLO-11368\"], \"resume\": \"Nouvelle commande client sous référence PO-46554 avec livraison urgente prévue le 18/11/2026. La référence \\\"radiateur acier panneau type 21 hauteur 600 1000 w\\\" n'est pas trouvée dans le catalogue. Vérifier si c'est une erreur ou une référence spécifique à confirmer avec le client. Priorité haute car le client mentionne un blocage et une livraison urgente.\"})"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "adv",
+          "resume": "Nouvelle commande client sous référence PO-46554 avec livraison urgente prévue le 18/11/2026. La référence \"radiateur acier panneau type 21 hauteur 600 1000 w\" n'est pas trouvée dans le catalogue. Vérifier si c'est une erreur ou une référence spécifique à confirmer avec le client. Priorité haute car le client mentionne un blocage et une livraison urgente.",
+          "priorite": "haute",
+          "code_client": null,
+          "references": [
+            "FIX-16044",
+            "ECL-10470",
+            "CON-10120",
+            "CVC-13639",
+            "FIX-14520",
+            "OUT-10581",
+            "PLO-11368"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "reponse": "J’ai vérifié que le client est bien identifié (Benali Emballages, code C0369) et que la commande PO-46554 n’existait pas encore. J’ai aussi trouvé plusieurs références Brenor pour le radiateur acier panneau type 21 hauteur 600 1000 W, mais aucune ne correspond exactement à la description donnée par le client. La tâche T-0001 a été"
+    }
+  ],
+  "contexte": {
+    "prompt": "relais_v1",
+    "descriptions": "v2",
+    "empreinte": "7b4d624d538f",
+    "fournisseur": "open_weights",
+    "modele": "ministral-3:8b",
+    "jeu": "test",
+    "nb_cas": 14,
+    "essais": 3,
+    "max_tours": 10,
+    "fin_verifiee": true,
+    "date": "2026-12-04T20:51:14"
+  }
+}

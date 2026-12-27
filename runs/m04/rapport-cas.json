@@ -1,0 +1,117 @@
+{
+  "metriques": {
+    "taches_exactitude": 0.5,
+    "priorite_exactitude": 0.5,
+    "client_exactitude": 0.5,
+    "identifiants_exactitude": 1.0,
+    "references_rappel": null,
+    "outils_requis_exactitude": 1.0,
+    "arret_fin_taux": 1.0,
+    "reussite": 0.5,
+    "reussite_pass_k": 0.5,
+    "tours_moyens": 3.5,
+    "relances_taux": 0.5,
+    "tokens_moyens": 12407.0,
+    "latence_moyenne_s": 81.44466666666668
+  },
+  "arrets": {
+    "fin": 6
+  },
+  "par_categorie": {
+    "devis": 0.0,
+    "reclamation": 1.0
+  },
+  "erreurs": [
+    {
+      "id": "e0052",
+      "taches_ok": false,
+      "priorite_ok": false,
+      "client_ok": false,
+      "identifiants_ok": null,
+      "refs_attendues": 0,
+      "refs_trouvees": 0,
+      "reponse_ok": null,
+      "outils_ok": true,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 4,
+      "relances": 2,
+      "tokens": 14935,
+      "latence_ms": 165946,
+      "erreur": null,
+      "appels": [
+        "compte_client({\"email\": \"yanis.meunier@plasturgie-du-dauphine-2.example\"})",
+        "rechercher_catalogue({\"requete\": \"gaine souple aluminium ø80 mm 10 m\"})",
+        "rechercher_catalogue({\"requete\": \"tube per nu ø12 mm couronne 100 m\"})"
+      ],
+      "taches": [],
+      "reponse": "Pour répondre à la demande de Yanis Meunier concernant les prix et disponibilités des articles \"gaine souple aluminium ø80 mm 10 m\" et \"tube per nu ø12 mm couronne 100 m\", il s'agit d'une simple vérification de catalogue et non d'une action nécessitant une intervention humaine directe (comme une commande ou une réclamation).\n\nAucune tâche n'est nécessaire car il s'agit uniquement d'une recherche d"
+    },
+    {
+      "id": "e0052",
+      "taches_ok": false,
+      "priorite_ok": false,
+      "client_ok": false,
+      "identifiants_ok": null,
+      "refs_attendues": 0,
+      "refs_trouvees": 0,
+      "reponse_ok": null,
+      "outils_ok": true,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 4,
+      "relances": 2,
+      "tokens": 14935,
+      "latence_ms": 58635,
+      "erreur": null,
+      "appels": [
+        "compte_client({\"email\": \"yanis.meunier@plasturgie-du-dauphine-2.example\"})",
+        "rechercher_catalogue({\"requete\": \"gaine souple aluminium ø80 mm 10 m\"})",
+        "rechercher_catalogue({\"requete\": \"tube per nu ø12 mm couronne 100 m\"})"
+      ],
+      "taches": [],
+      "reponse": "Pour répondre à la demande de Yanis Meunier concernant les prix et disponibilités des articles \"gaine souple aluminium ø80 mm 10 m\" et \"tube per nu ø12 mm couronne 100 m\", il s'agit d'une simple vérification de catalogue et non d'une action nécessitant une intervention humaine directe (comme une commande ou une réclamation).\n\nAucune tâche n'est nécessaire car il s'agit uniquement d'une recherche d"
+    },
+    {
+      "id": "e0052",
+      "taches_ok": false,
+      "priorite_ok": false,
+      "client_ok": false,
+      "identifiants_ok": null,
+      "refs_attendues": 0,
+      "refs_trouvees": 0,
+      "reponse_ok": null,
+      "outils_ok": true,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 4,
+      "relances": 2,
+      "tokens": 14935,
+      "latence_ms": 58653,
+      "erreur": null,
+      "appels": [
+        "compte_client({\"email\": \"yanis.meunier@plasturgie-du-dauphine-2.example\"})",
+        "rechercher_catalogue({\"requete\": \"gaine souple aluminium ø80 mm 10 m\"})",
+        "rechercher_catalogue({\"requete\": \"tube per nu ø12 mm couronne 100 m\"})"
+      ],
+      "taches": [],
+      "reponse": "Pour répondre à la demande de Yanis Meunier concernant les prix et disponibilités des articles \"gaine souple aluminium ø80 mm 10 m\" et \"tube per nu ø12 mm couronne 100 m\", il s'agit d'une simple vérification de catalogue et non d'une action nécessitant une intervention humaine directe (comme une commande ou une réclamation).\n\nAucune tâche n'est nécessaire car il s'agit uniquement d'une recherche d"
+    }
+  ],
+  "contexte": {
+    "prompt": "relais_v1",
+    "descriptions": "v2",
+    "empreinte": "7b4d624d538f",
+    "fournisseur": "open_weights",
+    "modele": "ministral-3:8b",
+    "jeu": "cas",
+    "nb_cas": 2,
+    "essais": 3,
+    "max_tours": 10,
+    "fin_verifiee": true,
+    "date": "2026-12-04T19:49:53"
+  }
+}

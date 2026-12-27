@@ -1,0 +1,123 @@
+{
+  "metriques": {
+    "taches_exactitude": 1.0,
+    "priorite_exactitude": 1.0,
+    "client_exactitude": 0.9230769230769231,
+    "identifiants_exactitude": 1.0,
+    "references_rappel": 0.95,
+    "outils_requis_exactitude": 1.0,
+    "arret_fin_taux": 1.0,
+    "reussite": 0.8947368421052632,
+    "reussite_pass_k": 0.8947368421052632,
+    "tours_moyens": 1.8421052631578947,
+    "relances_taux": 0.0,
+    "tokens_moyens": 3595.3684210526317,
+    "latence_moyenne_s": 47.248894736842104
+  },
+  "arrets": {
+    "fin": 19
+  },
+  "par_categorie": {
+    "autre": 1.0,
+    "commande": 1.0,
+    "devis": 0.6666666666666666,
+    "facture_fournisseur": 1.0,
+    "reclamation": 1.0,
+    "suivi": 0.75
+  },
+  "erreurs": [
+    {
+      "id": "e0014",
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": true,
+      "identifiants_ok": null,
+      "refs_attendues": 4,
+      "refs_trouvees": 3,
+      "reponse_ok": null,
+      "outils_ok": true,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 2,
+      "relances": 0,
+      "tokens": 3833,
+      "latence_ms": 41421,
+      "erreur": null,
+      "appels": [
+        "compte_client({})",
+        "creer_tache({})"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "commercial",
+          "resume": "Le service commercial doit préparer un devis pour Mécanique Lefebvre (C0139) incluant les références OUT-12791 (lot de 5), OUT-15367 (boîte 10), PLO-11813 (quantité 6) et PLO-10822 (couronne 100 m), sans commande ou facture associée, avec demande de délais.",
+          "priorite": "normale",
+          "code_client": "C0139",
+          "references": [
+            "OUT-12791",
+            "OUT-15367",
+            "PLO-11813"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "reponse": "Le service commercial doit préparer un devis pour Mécanique Lefebvre (C0139) incluant les références OUT-12791 (lot de 5), OUT-15367 (boîte 10), PLO-11813 (quantité 6) et PLO-10822 (couronne 100 m), sans commande ou facture associée, avec demande de délais.",
+      "route": "chaine"
+    },
+    {
+      "id": "d02",
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": false,
+      "identifiants_ok": true,
+      "refs_attendues": 0,
+      "refs_trouvees": 0,
+      "reponse_ok": null,
+      "outils_ok": true,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 2,
+      "relances": 0,
+      "tokens": 3541,
+      "latence_ms": 49617,
+      "erreur": null,
+      "appels": [
+        "compte_client({})",
+        "commande({})",
+        "creer_tache({})"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "adv",
+          "resume": "CMD-26-00753 : Le service ADV doit vérifier la commande CMD-26-00753 (expediee, livraison prévue le 2026-01-19) et, si la date est dépassée, créer une tâche pour relancer le transporteur.",
+          "priorite": "normale",
+          "code_client": null,
+          "references": [],
+          "statut": "creee"
+        }
+      ],
+      "reponse": "CMD-26-00753 : Le service ADV doit vérifier la commande CMD-26-00753 (expediee, livraison prévue le 2026-01-19) et, si la date est dépassée, créer une tâche pour relancer le transporteur.",
+      "route": "chaine"
+    }
+  ],
+  "routes": {
+    "chaine": 19
+  },
+  "contexte": {
+    "prompt": "chaine",
+    "architecture": "chaine",
+    "empreinte": "294160523bef",
+    "tri": "tri_v2",
+    "consigne_agent": null,
+    "fournisseur": "open_weights",
+    "modele": "ministral-3:8b",
+    "jeu": "dev",
+    "nb_cas": 19,
+    "essais": 1,
+    "date": "2026-12-05T19:40:21"
+  }
+}

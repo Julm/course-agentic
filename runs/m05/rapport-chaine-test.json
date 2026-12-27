@@ -1,0 +1,343 @@
+{
+  "metriques": {
+    "taches_exactitude": 1.0,
+    "priorite_exactitude": 0.9090909090909091,
+    "client_exactitude": 0.8888888888888888,
+    "identifiants_exactitude": 1.0,
+    "references_rappel": 1.0,
+    "outils_requis_exactitude": 0.9285714285714286,
+    "arret_fin_taux": 1.0,
+    "reussite": 0.7857142857142857,
+    "reussite_pass_k": 0.7857142857142857,
+    "tours_moyens": 1.7857142857142858,
+    "relances_taux": 0.0,
+    "tokens_moyens": 3502.1428571428573,
+    "latence_moyenne_s": 27.065
+  },
+  "arrets": {
+    "fin": 42
+  },
+  "par_categorie": {
+    "autre": 1.0,
+    "commande": 0.6666666666666666,
+    "devis": 1.0,
+    "facture_fournisseur": 1.0,
+    "reclamation": 0.3333333333333333,
+    "suivi": 1.0
+  },
+  "erreurs": [
+    {
+      "id": "e0010",
+      "taches_ok": true,
+      "priorite_ok": false,
+      "client_ok": true,
+      "identifiants_ok": true,
+      "refs_attendues": 1,
+      "refs_trouvees": 1,
+      "reponse_ok": null,
+      "outils_ok": true,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 2,
+      "relances": 0,
+      "tokens": 3660,
+      "latence_ms": 38321,
+      "erreur": null,
+      "appels": [
+        "compte_client({})",
+        "commande({})",
+        "creer_tache({})"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "sav",
+          "resume": "CMD-26-01063 : Le service SAV doit traiter la réclamation pour la commande CMD-26-01063 (livrée le 25/11/2026) concernant 2 articles ECL-11635 arrivés abîmés pour le client C0045 (Électricité Générale Picard Frères).",
+          "priorite": "haute",
+          "code_client": "C0045",
+          "references": [
+            "ECL-11635"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "reponse": "CMD-26-01063 : Le service SAV doit traiter la réclamation pour la commande CMD-26-01063 (livrée le 25/11/2026) concernant 2 articles ECL-11635 arrivés abîmés pour le client C0045 (Électricité Générale Picard Frères).",
+      "route": "chaine"
+    },
+    {
+      "id": "e0010",
+      "taches_ok": true,
+      "priorite_ok": false,
+      "client_ok": true,
+      "identifiants_ok": true,
+      "refs_attendues": 1,
+      "refs_trouvees": 1,
+      "reponse_ok": null,
+      "outils_ok": true,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 2,
+      "relances": 0,
+      "tokens": 3660,
+      "latence_ms": 22087,
+      "erreur": null,
+      "appels": [
+        "compte_client({})",
+        "commande({})",
+        "creer_tache({})"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "sav",
+          "resume": "CMD-26-01063 : Le service SAV doit traiter la réclamation pour la commande CMD-26-01063 (livrée le 25/11/2026) concernant 2 articles ECL-11635 arrivés abîmés pour le client C0045 (Électricité Générale Picard Frères).",
+          "priorite": "haute",
+          "code_client": "C0045",
+          "references": [
+            "ECL-11635"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "reponse": "CMD-26-01063 : Le service SAV doit traiter la réclamation pour la commande CMD-26-01063 (livrée le 25/11/2026) concernant 2 articles ECL-11635 arrivés abîmés pour le client C0045 (Électricité Générale Picard Frères).",
+      "route": "chaine"
+    },
+    {
+      "id": "e0010",
+      "taches_ok": true,
+      "priorite_ok": false,
+      "client_ok": true,
+      "identifiants_ok": true,
+      "refs_attendues": 1,
+      "refs_trouvees": 1,
+      "reponse_ok": null,
+      "outils_ok": true,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 2,
+      "relances": 0,
+      "tokens": 3660,
+      "latence_ms": 22247,
+      "erreur": null,
+      "appels": [
+        "compte_client({})",
+        "commande({})",
+        "creer_tache({})"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "sav",
+          "resume": "CMD-26-01063 : Le service SAV doit traiter la réclamation pour la commande CMD-26-01063 (livrée le 25/11/2026) concernant 2 articles ECL-11635 arrivés abîmés pour le client C0045 (Électricité Générale Picard Frères).",
+          "priorite": "haute",
+          "code_client": "C0045",
+          "references": [
+            "ECL-11635"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "reponse": "CMD-26-01063 : Le service SAV doit traiter la réclamation pour la commande CMD-26-01063 (livrée le 25/11/2026) concernant 2 articles ECL-11635 arrivés abîmés pour le client C0045 (Électricité Générale Picard Frères).",
+      "route": "chaine"
+    },
+    {
+      "id": "d01",
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": false,
+      "identifiants_ok": true,
+      "refs_attendues": 0,
+      "refs_trouvees": 0,
+      "reponse_ok": null,
+      "outils_ok": true,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 2,
+      "relances": 0,
+      "tokens": 3550,
+      "latence_ms": 35420,
+      "erreur": null,
+      "appels": [
+        "compte_client({})",
+        "commande({})",
+        "creer_tache({})"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "sav",
+          "resume": "CMD-26-00706 : Le service SAV doit vérifier la commande CMD-26-00706 (livrée le 30/11/2026) pour le client C0016 concernant une réclamation sur l’absence de remise appliquée, puis transmettre la réclamation au service concerné avec les éléments constatés.",
+          "priorite": "normale",
+          "code_client": null,
+          "references": [],
+          "statut": "creee"
+        }
+      ],
+      "reponse": "CMD-26-00706 : Le service SAV doit vérifier la commande CMD-26-00706 (livrée le 30/11/2026) pour le client C0016 concernant une réclamation sur l’absence de remise appliquée, puis transmettre la réclamation au service concerné avec les éléments constatés.",
+      "route": "chaine"
+    },
+    {
+      "id": "d01",
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": false,
+      "identifiants_ok": true,
+      "refs_attendues": 0,
+      "refs_trouvees": 0,
+      "reponse_ok": null,
+      "outils_ok": true,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 2,
+      "relances": 0,
+      "tokens": 3550,
+      "latence_ms": 17737,
+      "erreur": null,
+      "appels": [
+        "compte_client({})",
+        "commande({})",
+        "creer_tache({})"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "sav",
+          "resume": "CMD-26-00706 : Le service SAV doit vérifier la commande CMD-26-00706 (livrée le 30/11/2026) pour le client C0016 concernant une réclamation sur l’absence de remise appliquée, puis transmettre la réclamation au service concerné avec les éléments constatés.",
+          "priorite": "normale",
+          "code_client": null,
+          "references": [],
+          "statut": "creee"
+        }
+      ],
+      "reponse": "CMD-26-00706 : Le service SAV doit vérifier la commande CMD-26-00706 (livrée le 30/11/2026) pour le client C0016 concernant une réclamation sur l’absence de remise appliquée, puis transmettre la réclamation au service concerné avec les éléments constatés.",
+      "route": "chaine"
+    },
+    {
+      "id": "d01",
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": false,
+      "identifiants_ok": true,
+      "refs_attendues": 0,
+      "refs_trouvees": 0,
+      "reponse_ok": null,
+      "outils_ok": true,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 2,
+      "relances": 0,
+      "tokens": 3550,
+      "latence_ms": 17836,
+      "erreur": null,
+      "appels": [
+        "compte_client({})",
+        "commande({})",
+        "creer_tache({})"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "sav",
+          "resume": "CMD-26-00706 : Le service SAV doit vérifier la commande CMD-26-00706 (livrée le 30/11/2026) pour le client C0016 concernant une réclamation sur l’absence de remise appliquée, puis transmettre la réclamation au service concerné avec les éléments constatés.",
+          "priorite": "normale",
+          "code_client": null,
+          "references": [],
+          "statut": "creee"
+        }
+      ],
+      "reponse": "CMD-26-00706 : Le service SAV doit vérifier la commande CMD-26-00706 (livrée le 30/11/2026) pour le client C0016 concernant une réclamation sur l’absence de remise appliquée, puis transmettre la réclamation au service concerné avec les éléments constatés.",
+      "route": "chaine"
+    },
+    {
+      "id": "d03",
+      "taches_ok": true,
+      "priorite_ok": null,
+      "client_ok": null,
+      "identifiants_ok": null,
+      "refs_attendues": 0,
+      "refs_trouvees": 0,
+      "reponse_ok": false,
+      "outils_ok": false,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 1,
+      "relances": 0,
+      "tokens": 2451,
+      "latence_ms": 21365,
+      "erreur": null,
+      "appels": [],
+      "taches": [],
+      "reponse": "",
+      "route": "chaine"
+    },
+    {
+      "id": "d03",
+      "taches_ok": true,
+      "priorite_ok": null,
+      "client_ok": null,
+      "identifiants_ok": null,
+      "refs_attendues": 0,
+      "refs_trouvees": 0,
+      "reponse_ok": false,
+      "outils_ok": false,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 1,
+      "relances": 0,
+      "tokens": 2451,
+      "latence_ms": 11205,
+      "erreur": null,
+      "appels": [],
+      "taches": [],
+      "reponse": "",
+      "route": "chaine"
+    },
+    {
+      "id": "d03",
+      "taches_ok": true,
+      "priorite_ok": null,
+      "client_ok": null,
+      "identifiants_ok": null,
+      "refs_attendues": 0,
+      "refs_trouvees": 0,
+      "reponse_ok": false,
+      "outils_ok": false,
+      "fin_ok": true,
+      "reussi": false,
+      "arret": "fin",
+      "tours": 1,
+      "relances": 0,
+      "tokens": 2451,
+      "latence_ms": 11264,
+      "erreur": null,
+      "appels": [],
+      "taches": [],
+      "reponse": "",
+      "route": "chaine"
+    }
+  ],
+  "routes": {
+    "chaine": 42
+  },
+  "contexte": {
+    "prompt": "chaine",
+    "architecture": "chaine",
+    "empreinte": "294160523bef",
+    "tri": "tri_v2",
+    "consigne_agent": null,
+    "fournisseur": "open_weights",
+    "modele": "ministral-3:8b",
+    "jeu": "test",
+    "nb_cas": 14,
+    "essais": 3,
+    "date": "2026-12-05T11:39:59"
+  }
+}

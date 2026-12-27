@@ -1,0 +1,338 @@
+{
+  "metriques": {
+    "exactitude": 0.9090909090909091,
+    "fidelite": 0.8181818181818182,
+    "recuperation": 0.8181818181818182,
+    "appels_par_question": 4.909090909090909,
+    "tokens_par_question": 5684.318181818182,
+    "latence_par_question_s": 43.32390909090909
+  },
+  "par_type": {
+    "code": 1.0,
+    "paraphrase": 0.6666666666666666,
+    "regle": 1.0,
+    "technique": 1.0
+  },
+  "questions": [
+    {
+      "id": "r01",
+      "type": "paraphrase",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Non, le client ne peut plus faire une réserve pour un carton écrasé signalé quatre jours après la livraison. Les CGV de Brenor imposent de signaler les avaries ou manquants sous **48 heures** pour que la réserve soit possible. Passé ce délai, la livraison est considérée comme conforme.",
+      "cites": [
+        "cgv#4. Réception et réserves"
+      ],
+      "appels": 2,
+      "tokens": 1718,
+      "latence_ms": 36285
+    },
+    {
+      "id": "r03",
+      "type": "regle",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "La livraison est gratuite à partir de 300 € HT par commande.",
+      "cites": [
+        "cgv#3. Livraison"
+      ],
+      "appels": 2,
+      "tokens": 1110,
+      "latence_ms": 7236
+    },
+    {
+      "id": "r05",
+      "type": "regle",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Une décote de 15 % s'applique sur le prix d'un article non défectueux retourné.",
+      "cites": [
+        "cgv#5. Retours"
+      ],
+      "appels": 4,
+      "tokens": 2670,
+      "latence_ms": 14436
+    },
+    {
+      "id": "r07",
+      "type": "regle",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "En cas de retard de paiement, une indemnité forfaitaire de **40 €** est facturée pour frais de recouvrement, en plus des pénalités au taux légal en vigueur.",
+      "cites": [
+        "cgv#7. Paiement"
+      ],
+      "appels": 6,
+      "tokens": 6175,
+      "latence_ms": 32646
+    },
+    {
+      "id": "r09",
+      "type": "paraphrase",
+      "juste": false,
+      "fidele": false,
+      "recupere": false,
+      "reponse": "",
+      "cites": [],
+      "appels": 10,
+      "tokens": 14397,
+      "latence_ms": 60064
+    },
+    {
+      "id": "r11",
+      "type": "regle",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Pour une demande de devis urgente, la réponse doit intervenir sous **1 heure ouvrée** si la mention d'urgence est claire (ex. : chantier imminent ou échéance de 48 heures).",
+      "cites": [
+        "presentation#Qui fait quoi",
+        "procedures/devis#"
+      ],
+      "appels": 3,
+      "tokens": 1814,
+      "latence_ms": 12875
+    },
+    {
+      "id": "r12",
+      "type": "technique",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Pour un circuit de plaque de cuisson, utilisez un câble en cuivre de **6 mm²** protégé par un disjoncteur de **32 A**.",
+      "cites": [
+        "fiches/cables-energie#Choisir la section",
+        "fiches/disjoncteurs#Choisir le calibre"
+      ],
+      "appels": 6,
+      "tokens": 8243,
+      "latence_ms": 66956
+    },
+    {
+      "id": "r15",
+      "type": "technique",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Pour le circuit d'un lave-linge, il faut un **interrupteur différentiel de type A** (30 mA) pour protéger contre les courants de fuite à composante continue générés par les appareils électroniques. La norme NF C 15-100 l'impose pour ce type de circuit.",
+      "cites": [
+        "fiches/differentiels#Type AC ou type A"
+      ],
+      "appels": 6,
+      "tokens": 8298,
+      "latence_ms": 64396
+    },
+    {
+      "id": "r17",
+      "type": "technique",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Dans un indice IP55, le second chiffre (5) signifie que l'appareil est protégé contre les **jets d'eau** (par exemple, des projections d'eau sous pression).",
+      "cites": [
+        "fiches/boites#Boîtes de dérivation étanches"
+      ],
+      "appels": 3,
+      "tokens": 2653,
+      "latence_ms": 18792
+    },
+    {
+      "id": "r19",
+      "type": "technique",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Les raccords multicouche Brenor de la gamme courante nécessitent des mâchoires de sertissage au **profil TH**.",
+      "cites": [
+        "fiches/raccords-sertir#Profils de sertissage"
+      ],
+      "appels": 8,
+      "tokens": 8471,
+      "latence_ms": 47043
+    },
+    {
+      "id": "r21",
+      "type": "technique",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Une vanne de référence **20x27** correspond à un diamètre de **3/4 de pouce** (environ **19 mm** en millimètres).",
+      "cites": [
+        "fiches/vannes#Désignation des filetages"
+      ],
+      "appels": 8,
+      "tokens": 11155,
+      "latence_ms": 80969
+    },
+    {
+      "id": "r23",
+      "type": "technique",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Un réducteur de pression Brenor doit être réglé à **3 bar** en sortie, après le compteur d'eau, lorsque la pression du réseau dépasse 3 bar. La pression d'entrée maximale admissible est de 16 bar.",
+      "cites": [
+        "fiches/reducteur-groupe-securite#Réducteur de pression"
+      ],
+      "appels": 3,
+      "tokens": 2581,
+      "latence_ms": 25625
+    },
+    {
+      "id": "r25",
+      "type": "code",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Dans la désignation d'un circulateur **25-60**, le **60** indique la **hauteur manométrique maximale** exprimée en **décimètres (6 mètres).**",
+      "cites": [
+        "fiches/circulateurs#Lire la désignation"
+      ],
+      "appels": 3,
+      "tokens": 1909,
+      "latence_ms": 16267
+    },
+    {
+      "id": "r27",
+      "type": "technique",
+      "juste": true,
+      "fidele": false,
+      "recupere": false,
+      "reponse": "Les débits standardisés pour une bouche d'extraction de salle de bains en VMC autoréglable sont de **15 m³/h, 30 m³/h, 45 m³/h, 60 m³/h ou 90 m³/h**. La norme NF DTU 68.3 préconise généralement **30 m³/h minimum** pour une salle de bains équipée d'une douche ou baignoire.",
+      "cites": [
+        "fiches/ventilation#Références Brenor"
+      ],
+      "appels": 4,
+      "tokens": 3664,
+      "latence_ms": 54068
+    },
+    {
+      "id": "r29",
+      "type": "paraphrase",
+      "juste": true,
+      "fidele": false,
+      "recupere": false,
+      "reponse": "Pour un maçon utilisant une disqueuse sur du béton toute la journée, il est recommandé de lui conseiller un masque **FFP3** pour une protection optimale contre les poussières fines. Voici les références disponibles : EPI-13565, EPI-13574, EPI-13594, EPI-13612, EPI-13631, EPI-13646, EPI-13665.",
+      "cites": [
+        "fiches/masques#Références Brenor"
+      ],
+      "appels": 3,
+      "tokens": 2622,
+      "latence_ms": 52821
+    },
+    {
+      "id": "r31",
+      "type": "technique",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Un harnais antichute doit être vérifié par une personne compétente au moins une fois par an, en plus du contrôle avant chaque utilisation par l'utilisateur. Après une chute, il doit être retiré du service.",
+      "cites": [
+        "fiches/harnais#Contrôle"
+      ],
+      "appels": 5,
+      "tokens": 3410,
+      "latence_ms": 21881
+    },
+    {
+      "id": "r33",
+      "type": "code",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "La référence Brenor du disjoncteur modulaire **63A courbe D Korvane** est **ELE-12546**.",
+      "cites": [
+        "fiches/disjoncteurs#Références Brenor"
+      ],
+      "appels": 10,
+      "tokens": 16057,
+      "latence_ms": 73597
+    },
+    {
+      "id": "r35",
+      "type": "paraphrase",
+      "juste": true,
+      "fidele": false,
+      "recupere": false,
+      "reponse": "Pour un ballon d'eau chaude protégé en 20 A, il faut un câble de section **2,5 mm²** (cuivre) et un disjoncteur de **20 A**. Les tableaux Brenor standard (ex. ELE-15470, ELE-15500) incluent des modules pour disjoncteurs 20 A. Si un contacteur est utilisé, il doit être de **calibre 20 A minimum**.",
+      "cites": [
+        "fiches/disjoncteurs#Choisir le calibre",
+        "fiches/tableaux#Références Brenor"
+      ],
+      "appels": 2,
+      "tokens": 2100,
+      "latence_ms": 51483
+    },
+    {
+      "id": "r37",
+      "type": "paraphrase",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Pour éviter que le joint autour d'une baignoire ne noircisse, appliquez un **silicone sanitaire fongicide** spécialement conçu pour les joints de baignoire. Ce produit bloque les moisissures et les saletés responsables de l'assombrissement du joint.",
+      "cites": [
+        "fiches/mousses-mastics#Mastics"
+      ],
+      "appels": 7,
+      "tokens": 5647,
+      "latence_ms": 47546
+    },
+    {
+      "id": "r40",
+      "type": "technique",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Pour une chambre de 12 m² avec une isolation moyenne, prévoir environ **1 200 watts** de radiateurs. En cas de chaudière à condensation ou pompe à chaleur, compter jusqu’à **2 400 watts** pour une efficacité optimale.",
+      "cites": [
+        "fiches/radiateurs#Dimensionner"
+      ],
+      "appels": 5,
+      "tokens": 14378,
+      "latence_ms": 108666
+    },
+    {
+      "id": "r42",
+      "type": "paraphrase",
+      "juste": false,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Les bornes à enfichage direct Brenor ne sont pas adaptées aux fils souples. Elles sont conçues pour des fils rigides de 1 à 2,5 mm². Pour des fils souples, il faut utiliser des connecteurs spécifiques comme des **bornes à vis** ou des **pigtails** (dénudés sur 11 mm et serrés fermement).",
+      "cites": [
+        "fiches/bornes#Usage"
+      ],
+      "appels": 6,
+      "tokens": 4819,
+      "latence_ms": 50374
+    },
+    {
+      "id": "r43",
+      "type": "code",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "La référence **CVC-13680** correspond au **thermostat d'ambiance programmable radio Trivane**.",
+      "cites": [
+        "fiches/thermostats#Références Brenor"
+      ],
+      "appels": 2,
+      "tokens": 1164,
+      "latence_ms": 9100
+    }
+  ],
+  "contexte": {
+    "prompt": "agentique",
+    "strategie": "agentique",
+    "k": 5,
+    "mode": "agentique",
+    "modele": "ministral-3:8b",
+    "jeu": "dev",
+    "essais": 1,
+    "nb_questions": 22,
+    "date": "2026-12-08T20:44:43+01:00"
+  }
+}

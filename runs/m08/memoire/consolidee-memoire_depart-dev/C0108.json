@@ -1,0 +1,24 @@
+{
+ "entrees": [
+  {
+   "id": 1,
+   "cle": "contact",
+   "valeur": "Aurélie Martin (aurelie.martin@renovation-boyer-47.example) est le contact pour les commandes et questions pendant l'absence de Céline Moreau du 4 au 18 septembre 2026.",
+   "depuis": "2026-08-31",
+   "source": "H3-1",
+   "jusqu_au": null
+  }
+ ],
+ "archives": [
+  {
+   "id": 2,
+   "cle": "absence",
+   "valeur": "Céline Moreau absente pour raisons personnelles.",
+   "depuis": "2026-08-31",
+   "source": "H3-1",
+   "jusqu_au": "2026-09-18",
+   "motif": "expirée",
+   "archive_le": "2026-10-02"
+  }
+ ]
+}

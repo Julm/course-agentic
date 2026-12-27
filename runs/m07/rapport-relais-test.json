@@ -1,0 +1,339 @@
+{
+  "metriques": {
+    "exactitude": 0.9545454545454546,
+    "fidelite": 0.9545454545454546,
+    "recuperation": 0.9545454545454546,
+    "appels_par_question": 2.0,
+    "tokens_par_question": 4321.590909090909,
+    "latence_par_question_s": 54.64063636363636
+  },
+  "par_type": {
+    "code": 0.75,
+    "paraphrase": 1.0,
+    "regle": 1.0,
+    "technique": 1.0
+  },
+  "questions": [
+    {
+      "id": "r02",
+      "type": "regle",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "La livraison d'une commande de 250 € HT coûte 15 € HT, car elle est inférieure au seuil de 300 € HT pour la livraison gratuite.",
+      "cites": [
+        "cgv#3. Livraison"
+      ],
+      "appels": 2,
+      "tokens": 3795,
+      "latence_ms": 54403
+    },
+    {
+      "id": "r04",
+      "type": "paraphrase",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Non, le câble U1000 R2V coupé à la demande (comme celui de 37 mètres) n'est ni repris ni échangé, conformément aux CGV.",
+      "cites": [
+        "cgv#5. Retours",
+        "fiches/cables-energie#Conditionnement et retours"
+      ],
+      "appels": 2,
+      "tokens": 4746,
+      "latence_ms": 53494
+    },
+    {
+      "id": "r06",
+      "type": "regle",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Un devis Brenor reste valable 30 jours.",
+      "cites": [
+        "cgv#2. Prix"
+      ],
+      "appels": 2,
+      "tokens": 3352,
+      "latence_ms": 34276
+    },
+    {
+      "id": "r08",
+      "type": "regle",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Un commercial peut accorder jusqu'à 5 points de remise supplémentaire sans validation.",
+      "cites": [
+        "procedures/devis#"
+      ],
+      "appels": 2,
+      "tokens": 3705,
+      "latence_ms": 40713
+    },
+    {
+      "id": "r10",
+      "type": "regle",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Un avoir doit être validé par le responsable SAV avant d'être annoncé au client.",
+      "cites": [
+        "procedures/retours#"
+      ],
+      "appels": 2,
+      "tokens": 3624,
+      "latence_ms": 38944
+    },
+    {
+      "id": "r13",
+      "type": "technique",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Le calibre du disjoncteur pour un circuit de prises en 2,5 mm² est de **20 A**.",
+      "cites": [
+        "fiches/disjoncteurs#Choisir le calibre"
+      ],
+      "appels": 2,
+      "tokens": 4085,
+      "latence_ms": 46313
+    },
+    {
+      "id": "r14",
+      "type": "paraphrase",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Le client doit utiliser un disjoncteur modulaire **courbe D** pour protéger son compresseur, car cette courbe supporte les forts courants d'appel au démarrage sans déclencher. Par exemple, un disjoncteur **25A courbe D** (référence ELE-12353 pour Velmaro, ELE-12386 pour Sorelio, etc.) ou **32A courbe D** (référence ELE-12414 pour Ardelis, etc.) selon la puissance du compresseur.",
+      "cites": [
+        "fiches/disjoncteurs#Courbe C ou courbe D",
+        "fiches/disjoncteurs#Références Brenor"
+      ],
+      "appels": 2,
+      "tokens": 4474,
+      "latence_ms": 62004
+    },
+    {
+      "id": "r16",
+      "type": "technique",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Le diamètre recommandé pour le circuit de la plaque de cuisson est **25 mm**, car il correspond à une section de câble de **6 mm²** (source S1). Cependant, en cas de tirage difficile, un diamètre supérieur comme **32 mm** peut être choisi pour faciliter l'installation (source S1).",
+      "cites": [
+        "fiches/conduits#Choisir le diamètre"
+      ],
+      "appels": 2,
+      "tokens": 4428,
+      "latence_ms": 57346
+    },
+    {
+      "id": "r18",
+      "type": "technique",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Un tableau électrique de 2 rangées (26 modules) ne doit pas dépasser 21 modules occupés pour respecter la réserve obligatoire de 20 % imposée par la NF C 15-100.",
+      "cites": [
+        "fiches/tableaux#Tableaux électriques"
+      ],
+      "appels": 2,
+      "tokens": 3738,
+      "latence_ms": 44695
+    },
+    {
+      "id": "r20",
+      "type": "paraphrase",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Non, la pince à sertir 16-20-26 ne peut pas sertir des raccords de 32 mm car elle ne comprend pas de mâchoire adaptée (référence S1). Les raccords Ø32 mm nécessitent une mâchoire spécifique à commander séparément.",
+      "cites": [
+        "fiches/raccords-sertir#Pinces"
+      ],
+      "appels": 2,
+      "tokens": 4378,
+      "latence_ms": 55531
+    },
+    {
+      "id": "r22",
+      "type": "technique",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Le diamètre de tube PVC recommandé pour l'évacuation d'une douche est de Ø40 mm.",
+      "cites": [
+        "fiches/evacuation-pvc#Choisir le diamètre"
+      ],
+      "appels": 2,
+      "tokens": 5002,
+      "latence_ms": 59160
+    },
+    {
+      "id": "r24",
+      "type": "technique",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Un groupe de sécurité de chauffe-eau est taré à **7 bar**.",
+      "cites": [
+        "fiches/reducteur-groupe-securite#Groupe de sécurité"
+      ],
+      "appels": 2,
+      "tokens": 3755,
+      "latence_ms": 46299
+    },
+    {
+      "id": "r26",
+      "type": "technique",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "La différence entre une VMC hygro A et une VMC hygro B réside dans le réglage des entrées d'air : en hygro A, seules les bouches d'extraction sont hygroréglables tandis que les entrées d'air restent fixes ; en hygro B, les bouches d'extraction et les entrées d'air sont toutes deux hygroréglables, ce qui rend ce système plus économe en chauffage.",
+      "cites": [
+        "fiches/ventilation#Autoréglable ou hygroréglable"
+      ],
+      "appels": 2,
+      "tokens": 4414,
+      "latence_ms": 60219
+    },
+    {
+      "id": "r28",
+      "type": "paraphrase",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Pour une cloison en placo (matériau creux), il faut utiliser une **cheville métallique à expansion** (références disponibles dans S2).",
+      "cites": [
+        "fiches/chevilles#Choisir selon le support",
+        "fiches/chevilles#Références Brenor"
+      ],
+      "appels": 2,
+      "tokens": 4327,
+      "latence_ms": 51200
+    },
+    {
+      "id": "r30",
+      "type": "code",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "L'efficacité de filtration minimale d'un masque FFP2 est de 94 % selon la norme EN 149.",
+      "cites": [
+        "fiches/masques#Classes de protection"
+      ],
+      "appels": 2,
+      "tokens": 3876,
+      "latence_ms": 45556
+    },
+    {
+      "id": "r32",
+      "type": "code",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "L'embout d'une chaussure de sécurité S3 résiste à un choc de **200 joules** selon la norme EN ISO 20345.",
+      "cites": [
+        "fiches/chaussures#Le marquage S3"
+      ],
+      "appels": 2,
+      "tokens": 4746,
+      "latence_ms": 62948
+    },
+    {
+      "id": "r34",
+      "type": "code",
+      "juste": false,
+      "fidele": false,
+      "recupere": false,
+      "reponse": "Aucune référence PLO-12388 n'est mentionnée dans les extraits fournis.",
+      "cites": [],
+      "appels": 2,
+      "tokens": 7537,
+      "latence_ms": 110548
+    },
+    {
+      "id": "r36",
+      "type": "paraphrase",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "La surpression peut provenir d'un vase d'expansion dont la membrane est endommagée (pression qui monte jusqu'au déclenchement de la soupape de sécurité) ou d'un prégonflage incorrect (pression ajustée à la hauteur d'eau statique + 0,3 bar).",
+      "cites": [
+        "fiches/vases-expansion#Prégonflage"
+      ],
+      "appels": 2,
+      "tokens": 3820,
+      "latence_ms": 54489
+    },
+    {
+      "id": "r38",
+      "type": "technique",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Un thermostat d'ambiance doit être fixé à une hauteur de **1,50 mètre du sol** sur un mur intérieur de la pièce principale.",
+      "cites": [
+        "fiches/thermostats#Pose"
+      ],
+      "appels": 2,
+      "tokens": 3337,
+      "latence_ms": 42990
+    },
+    {
+      "id": "r39",
+      "type": "paraphrase",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Pour manipuler des tôles fraîchement découpées (risque de coupure), il faut lui fournir des **gants anticoupure niveau C**. Les tailles disponibles chez Brenor sont 7 à 11 (références : S1 et S4).",
+      "cites": [
+        "fiches/gants#Choisir",
+        "fiches/gants#Références Brenor"
+      ],
+      "appels": 2,
+      "tokens": 4017,
+      "latence_ms": 54846
+    },
+    {
+      "id": "r41",
+      "type": "paraphrase",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "Les blocs autonomes d'éclairage de sécurité pour évacuation (45 ou 60 lumens) ont une autonomie d'une heure en cas de coupure de courant.",
+      "cites": [
+        "fiches/eclairage-securite#Évacuation ou ambiance"
+      ],
+      "appels": 2,
+      "tokens": 3913,
+      "latence_ms": 47663
+    },
+    {
+      "id": "r44",
+      "type": "code",
+      "juste": true,
+      "fidele": true,
+      "recupere": true,
+      "reponse": "La référence Brenor de la mousse polyuréthane expansive coupe-feu de marque Nordel est **CON-10227**.",
+      "cites": [
+        "fiches/mousses-mastics#Références Brenor"
+      ],
+      "appels": 2,
+      "tokens": 6006,
+      "latence_ms": 78457
+    }
+  ],
+  "contexte": {
+    "prompt": "hybride_rerank",
+    "strategie": "hybride_rerank",
+    "k": 5,
+    "mode": "relais",
+    "modele": "ministral-3:8b",
+    "jeu": "test",
+    "essais": 1,
+    "nb_questions": 22,
+    "date": "2026-12-08T21:40:04+01:00"
+  }
+}

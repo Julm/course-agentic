@@ -1,6 +1,6 @@
 # Fiche technique : Câbles R2V, U1000 R2V et fils H07V-U
 
-*Document fictif, créé pour le cours de développement agentique de Lighteed. Marques et caractéristiques de produits inventées ; les règles de choix rappellent les usages courants et ne remplacent pas les normes.*
+*Document fictif, créé pour un cours de développement agentique. Marques et caractéristiques de produits inventées ; les règles de choix rappellent les usages courants et ne remplacent pas les normes.*
 
 ## Description
 

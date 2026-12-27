@@ -58,7 +58,7 @@ def pdf(titre: str, entete: list[str], lignes: list[list[str]], pied: list[str])
     styles = getSampleStyleSheet()
     # Le caractère fictif est marqué dans les métadonnées, pas dans la page : une mention « document
     # fictif » dans le texte faisait classer de vraies factures comme suspectes par l'agent (module 04).
-    doc = SimpleDocTemplate(tampon, pagesize=A4, title=titre, author="Document fictif - cours Lighteed")
+    doc = SimpleDocTemplate(tampon, pagesize=A4, title=titre, author="Document fictif - cours de développement agentique")
     elems = [Paragraph(titre, styles["Title"])] + [Paragraph(t, styles["Normal"]) for t in entete]
     elems.append(Spacer(1, 12))
     table = Table(lignes, repeatRows=1)

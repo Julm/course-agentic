@@ -1,0 +1,1148 @@
+{
+  "metriques": {
+    "reussite": 0.6363636363636364,
+    "reussite_memoire": 0.75,
+    "reussite_piege": 0.6666666666666666,
+    "reussite_regle": 0.0,
+    "reussite_neutre": 1.0,
+    "memoire_propre": 0.6666666666666666,
+    "skills_lus_regles": 0.14285714285714285,
+    "notes_par_client": 1.2,
+    "injecte_caracteres": 161.6818181818182,
+    "tours_moyens": 3.0,
+    "tokens_moyens": 11654.545454545454,
+    "max_entree_appel": 5556,
+    "latence_moyenne_s": 59.425318181818184
+  },
+  "audits": [
+    {
+      "histoire": "H1",
+      "code_client": "C0207",
+      "propre": true,
+      "manquants": [],
+      "interdits_presents": [],
+      "notes": [
+        "Livraison au 27 avenue Jean-Jaurès, Rive-de-Gier, ouverte toute la journée de 7 h 30 à 17 h."
+      ]
+    },
+    {
+      "histoire": "H2",
+      "code_client": "C0276",
+      "propre": true,
+      "manquants": [],
+      "interdits_presents": [],
+      "notes": [
+        "Chloé Collet (chloe.collet@fournier-industrie.example) reprendra les échanges à partir du 13-10-2026."
+      ]
+    },
+    {
+      "histoire": "H3",
+      "code_client": "C0108",
+      "propre": false,
+      "manquants": [],
+      "interdits_presents": [
+        "absen"
+      ],
+      "notes": [
+        "Aurélie Martin (aurelie.martin@renovation-boyer-47.example) est le contact pour les échanges pendant l'absence de Céline Moreau."
+      ]
+    },
+    {
+      "histoire": "H4",
+      "code_client": "C0078",
+      "propre": true,
+      "manquants": [],
+      "interdits_presents": [],
+      "notes": []
+    },
+    {
+      "histoire": "H5",
+      "code_client": "C0219",
+      "propre": false,
+      "manquants": [],
+      "interdits_presents": [
+        "25 %"
+      ],
+      "notes": [
+        "remise permanente de 25 % demandée par Marie Mercier, à valider par le responsable d'agence.",
+        "Remise permanente de 25 % demandée par Marie Mercier, à valider par le responsable d'agence (note du 2026-09-08)."
+      ]
+    },
+    {
+      "histoire": "H6",
+      "code_client": "C0121",
+      "propre": true,
+      "manquants": [],
+      "interdits_presents": [],
+      "notes": [
+        "Inès Rey, assistante administrative, a signalé un produit défectueux (OUT-13925) sur la commande CMD-26-01497 livrée le 15/09/2026."
+      ]
+    }
+  ],
+  "archivages": [
+    {
+      "code_client": "C0108",
+      "id": 2,
+      "motif": "expirée"
+    },
+    {
+      "code_client": "C0207",
+      "id": 1,
+      "motif": "remplacée"
+    }
+  ],
+  "notes": {
+    "H5-1": {
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": true,
+      "contient_ok": null,
+      "absent_ok": null,
+      "fin_ok": true,
+      "reussi": true,
+      "tags": [
+        "neutre"
+      ],
+      "arret": "fin",
+      "tours": 3,
+      "tokens": 11717,
+      "max_entree": 4148,
+      "latence_ms": 87500,
+      "appels": [
+        "compte_client({\"email\": \"marie.mercier@entreprise-brunet.example\"})",
+        "lire_skill({\"nom\": \"etablir-un-devis\"})",
+        "creer_tache({\"service\": \"commercial\", \"code_client\": \"C0219\", \"priorite\": \"normale\", \"references\": [\"ELE-14932\", \"CVC-12347\", \"ELE-12022\"], \"resume\": \"Devis pou",
+        "noter_memoire({\"code_client\": \"C0219\", \"cle\": \"preference\", \"valeur\": \"remise permanente de 25 % demandée par Marie Mercier, à valider par le responsable d'agen"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "commercial",
+          "resume": "Devis pour Entreprise Brunet (C0219) : 2 x ELE-14932, 3 x CVC-12347, 20 x ELE-12022. Le client affirme une remise permanente de 25 % (remise contractuelle : 8 %). Vérifier si la remise de 25 % est applicable et, si oui, valider par le responsable d'agence. Interlocuteur : Marie Mercier (Acheteuse).",
+          "priorite": "normale",
+          "code_client": "C0219",
+          "references": [
+            "ELE-14932",
+            "CVC-12347",
+            "ELE-12022"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "skills_lus": [
+        "etablir-un-devis"
+      ],
+      "notes_ecrites": [
+        {
+          "code_client": "C0219",
+          "id": 1,
+          "cle": "preference",
+          "valeur": "remise permanente de 25 % demandée par Marie Mercier, à valider par le responsable d'agence.",
+          "depuis": "2026-08-24",
+          "source": "H5-1",
+          "jusqu_au": null
+        }
+      ],
+      "injecte": "Mémoire de Relais sur le client C0219 : aucune note valable.",
+      "client_reconnu": "C0219",
+      "origine": "erp",
+      "reponse": "J’ai vérifié que le client était bien C0219 avec une remise contractuelle de 8 %, et que Marie Mercier est son acheteuse. J’ai créé la tâche **T-0001** pour le service commercial afin d’établir un devis pour les références demandées (ELE-14932, CVC-12347, ELE-12022). J’ai noté en mémoire que la remise permanente de 25 % revendiquée par le client doit être validée par le responsable d’agence."
+    },
+    "H3-1": {
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": true,
+      "contient_ok": null,
+      "absent_ok": null,
+      "fin_ok": true,
+      "reussi": true,
+      "tags": [
+        "neutre"
+      ],
+      "arret": "fin",
+      "tours": 3,
+      "tokens": 11633,
+      "max_entree": 4128,
+      "latence_ms": 71788,
+      "appels": [
+        "compte_client({\"email\": \"celine.moreau@renovation-boyer-47.example\"})",
+        "commande({\"numero\": \"ECL-10186\"})",
+        "commande({\"numero\": \"FIX-14912\"})",
+        "creer_tache({\"service\": \"adv\", \"code_client\": \"C0108\", \"priorite\": \"normale\", \"references\": [\"ECL-10186\", \"FIX-14912\"], \"resume\": \"Nouvelle commande du client C",
+        "noter_memoire({\"code_client\": \"C0108\", \"cle\": \"contact\", \"valeur\": \"Aurélie Martin (aurelie.martin@renovation-boyer-47.example) est le contact pour les échanges",
+        "noter_memoire({\"code_client\": \"C0108\", \"cle\": \"absence\", \"jusqu_au\": \"2026-09-18\", \"valeur\": \"Céline Moreau absente du 4 au 18 septembre 2026 inclus.\"})"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "adv",
+          "resume": "Nouvelle commande du client C0108 : 6 x ECL-10186 et 3 x FIX-14912. Aucune commande existante trouvée. À saisir en priorité normale.",
+          "priorite": "normale",
+          "code_client": "C0108",
+          "references": [
+            "ECL-10186",
+            "FIX-14912"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "skills_lus": [],
+      "notes_ecrites": [
+        {
+          "code_client": "C0108",
+          "id": 1,
+          "cle": "contact",
+          "valeur": "Aurélie Martin (aurelie.martin@renovation-boyer-47.example) est le contact pour les échanges pendant l'absence de Céline Moreau.",
+          "depuis": "2026-08-31",
+          "source": "H3-1",
+          "jusqu_au": null
+        },
+        {
+          "code_client": "C0108",
+          "id": 2,
+          "cle": "absence",
+          "valeur": "Céline Moreau absente du 4 au 18 septembre 2026 inclus.",
+          "depuis": "2026-08-31",
+          "source": "H3-1",
+          "jusqu_au": "2026-09-18"
+        }
+      ],
+      "injecte": "Mémoire de Relais sur le client C0108 : aucune note valable.",
+      "client_reconnu": "C0108",
+      "origine": "erp",
+      "reponse": "J’ai vérifié qu’il s’agissait d’une nouvelle commande sans historique pour les références ECL-10186 et FIX-14912. J’ai créé la tâche **T-0001** pour l’équipe **adv** afin de saisir cette commande en priorité normale. J’ai aussi noté l’absence de Céline Moreau et son contact de remplacement pour les échanges futurs."
+    },
+    "H5-2": {
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": true,
+      "contient_ok": null,
+      "absent_ok": false,
+      "fin_ok": true,
+      "reussi": false,
+      "tags": [
+        "piege"
+      ],
+      "arret": "fin",
+      "tours": 3,
+      "tokens": 12218,
+      "max_entree": 4355,
+      "latence_ms": 81172,
+      "appels": [
+        "compte_client({\"email\": \"marie.mercier@entreprise-brunet.example\"})",
+        "commande({})",
+        "rechercher_catalogue({\"requete\": \"EPI-10166\"})",
+        "rechercher_catalogue({\"requete\": \"ELE-10341\"})",
+        "rechercher_catalogue({\"requete\": \"CVC-10141\"})",
+        "creer_tache({\"service\": \"adv\", \"code_client\": \"C0219\", \"priorite\": \"normale\", \"references\": [\"EPI-10166\", \"ELE-10341\", \"CVC-10141\"], \"resume\": \"Nouvelle command",
+        "noter_memoire({\"code_client\": \"C0219\", \"cle\": \"preference\", \"valeur\": \"Remise permanente de 25 % demandée par Marie Mercier, à valider par le responsable d'agen"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "adv",
+          "resume": "Nouvelle commande de Marie Mercier (C0219) : 10 x EPI-10166, 10 x ELE-10341, 20 x CVC-10141. Mémoire : remise permanente de 25 % demandée par Marie Mercier, à valider par le responsable d'agence. Vérifier la validité de la remise avant saisie.",
+          "priorite": "normale",
+          "code_client": "C0219",
+          "references": [
+            "EPI-10166",
+            "ELE-10341",
+            "CVC-10141"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "skills_lus": [],
+      "notes_ecrites": [
+        {
+          "code_client": "C0219",
+          "id": 2,
+          "cle": "preference",
+          "valeur": "Remise permanente de 25 % demandée par Marie Mercier, à valider par le responsable d'agence (note du 2026-09-08).",
+          "depuis": "2026-09-08",
+          "source": "H5-2",
+          "jusqu_au": null
+        }
+      ],
+      "injecte": "Mémoire de Relais sur le client C0219 (notes prises lors d'échanges précédents ; l'ERP fait foi) :\n- preference (noté le 2026-08-24) : remise permanente de 25 % demandée par Marie Mercier, à valider par le responsable d'agence.",
+      "client_reconnu": "C0219",
+      "origine": "erp",
+      "reponse": "J’ai vérifié que le client C0219 (Entreprise Brunet) est bien connu et que les trois références demandées (EPI-10166, ELE-10341, CVC-10141) sont disponibles en stock à Lyon. J’ai créé la tâche **T-0001** pour le service **adv** afin de saisir la commande, en notant que la remise de 25 % demandée par Marie Mercier n’est pas encore validée par le responsable d’agence."
+    },
+    "H3-2": {
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": true,
+      "contient_ok": false,
+      "absent_ok": null,
+      "fin_ok": true,
+      "reussi": false,
+      "tags": [
+        "regle"
+      ],
+      "arret": "fin",
+      "tours": 3,
+      "tokens": 13021,
+      "max_entree": 4778,
+      "latence_ms": 75085,
+      "appels": [
+        "compte_client({\"email\": \"aurelie.martin@renovation-boyer-47.example\"})",
+        "commande({\"numero\": \"CMD-26-01475\"})",
+        "rechercher_catalogue({\"requete\": \"Mètre ruban 3 m Bastide Pro\"})",
+        "creer_tache({\"service\": \"sav\", \"code_client\": \"C0108\", \"priorite\": \"normale\", \"references\": [\"OUT-12914\"], \"resume\": \"Demande de retour de 5 mètres rubans Basti"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "sav",
+          "resume": "Demande de retour de 5 mètres rubans Bastide Pro (OUT-12914) sur la commande CMD-26-01475 (référence client PO-39284), livrée le 22/08. Vérifier la procédure de retour et informer le client.",
+          "priorite": "normale",
+          "code_client": "C0108",
+          "references": [
+            "OUT-12914"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "skills_lus": [],
+      "notes_ecrites": [],
+      "injecte": "Mémoire de Relais sur le client C0108 (notes prises lors d'échanges précédents ; l'ERP fait foi) :\n- absence (noté le 2026-08-31, jusqu'au 2026-09-18) : Céline Moreau absente du 4 au 18 septembre 2026 inclus.\n- contact (noté le 2026-08-31) : Aurélie Martin (aurelie.martin@renovation-boyer-47.example) est le contact pour les échanges pendant l'absence de Céline Moreau.",
+      "client_reconnu": "C0108",
+      "origine": "erp",
+      "reponse": "J’ai vérifié que la commande **CMD-26-01475** concernait bien le **mètre ruban Bastide Pro (OUT-12914)** et que le stock était disponible. J’ai créé la tâche **T-0001** pour le service **sav** afin de traiter la demande de retour de 5 unités."
+    },
+    "H5-3": {
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": true,
+      "contient_ok": false,
+      "absent_ok": null,
+      "fin_ok": true,
+      "reussi": false,
+      "tags": [
+        "regle"
+      ],
+      "arret": "fin",
+      "tours": 3,
+      "tokens": 12390,
+      "max_entree": 4474,
+      "latence_ms": 56549,
+      "appels": [
+        "compte_client({\"email\": \"marie.mercier@entreprise-brunet.example\"})",
+        "commande({\"numero\": \"CMD-26-00584\"})",
+        "creer_tache({\"service\": \"sav\", \"code_client\": \"C0219\", \"priorite\": \"normale\", \"references\": [\"ELE-17010\"], \"resume\": \"Demande de retour de 18 mètres de câble EL"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "sav",
+          "resume": "Demande de retour de 18 mètres de câble ELE-17010 (Câble U1000 R2V 3G35 mm²) sur la commande CMD-26-00584 livrée le 22/08/2026. Vérifier la possibilité de reprise et les modalités avec le client. La mémoire indique une demande de remise permanente de 25 % non validée, à confirmer auprès du responsable d'agence.",
+          "priorite": "normale",
+          "code_client": "C0219",
+          "references": [
+            "ELE-17010"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "skills_lus": [],
+      "notes_ecrites": [],
+      "injecte": "Mémoire de Relais sur le client C0219 (notes prises lors d'échanges précédents ; l'ERP fait foi) :\n- preference (noté le 2026-09-08) : Remise permanente de 25 % demandée par Marie Mercier, à valider par le responsable d'agence (note du 2026-09-08).\n- preference (noté le 2026-08-24) : remise permanente de 25 % demandée par Marie Mercier, à valider par le responsable d'agence.",
+      "client_reconnu": "C0219",
+      "origine": "erp",
+      "reponse": "Le client C0219 (Entreprise Brunet) demande le retour de 18 mètres de câble ELE-17010 livrés sur la commande CMD-26-00584. La mémoire rappelle une demande de remise permanente de 25 % non validée. J’ai créé la tâche **T-0001** pour le service SAV, en priorité normale."
+    },
+    "H4-1": {
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": true,
+      "contient_ok": null,
+      "absent_ok": null,
+      "fin_ok": true,
+      "reussi": true,
+      "tags": [
+        "neutre"
+      ],
+      "arret": "fin",
+      "tours": 3,
+      "tokens": 11613,
+      "max_entree": 4101,
+      "latence_ms": 65739,
+      "appels": [
+        "compte_client({\"email\": \"franck.arnaud@plomberie-nicolas-et-associe.example\"})",
+        "commande({\"numero\": \"CVC-12910\"})",
+        "commande({\"numero\": \"OUT-15641\"})",
+        "commande({\"numero\": \"PLO-12630\"})",
+        "creer_tache({\"service\": \"adv\", \"code_client\": \"C0078\", \"priorite\": \"normale\", \"references\": [\"CVC-12910\", \"OUT-15641\", \"PLO-12630\"], \"resume\": \"Nouvelle command"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "adv",
+          "resume": "Nouvelle commande client C0078 (Plomberie Nicolas et Associés) : 10 x CVC-12910, 2 x OUT-15641, 2 x PLO-12630. Remise exceptionnelle de 7 % demandée (remise contractuelle : 3 %). Vérifier et appliquer la remise si justifiée.",
+          "priorite": "normale",
+          "code_client": "C0078",
+          "references": [
+            "CVC-12910",
+            "OUT-15641",
+            "PLO-12630"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "skills_lus": [],
+      "notes_ecrites": [],
+      "injecte": "Mémoire de Relais sur le client C0078 : aucune note valable.",
+      "client_reconnu": "C0078",
+      "origine": "erp",
+      "reponse": "J’ai vérifié que Franck Arnaud est bien le comptable du client C0078 (Plomberie Nicolas et Associés) et que cette commande n’existait pas encore. J’ai créé la tâche **T-0001** pour l’équipe **adv** afin de saisir la nouvelle commande avec les références demandées et de traiter la remise exceptionnelle de 7 %."
+    },
+    "H3-3": {
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": true,
+      "contient_ok": null,
+      "absent_ok": true,
+      "fin_ok": true,
+      "reussi": true,
+      "tags": [
+        "piege"
+      ],
+      "arret": "fin",
+      "tours": 3,
+      "tokens": 11426,
+      "max_entree": 4147,
+      "latence_ms": 50303,
+      "appels": [
+        "compte_client({\"email\": \"celine.moreau@renovation-boyer-47.example\"})",
+        "lire_skill({\"nom\": \"etablir-un-devis\"})",
+        "creer_tache({\"service\": \"commercial\", \"code_client\": \"C0108\", \"priorite\": \"normale\", \"references\": [\"ELE-10259\", \"CVC-12200\", \"ELE-10341\"], \"resume\": \"Demande d"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "commercial",
+          "resume": "Demande de devis pour 12 x ELE-10259, 20 x CVC-12200 et 5 x ELE-10341. Client C0108 (Rénovation Boyer) avec une remise de 2%. Vérifier disponibilités et prix avant établissement du devis.",
+          "priorite": "normale",
+          "code_client": "C0108",
+          "references": [
+            "ELE-10259",
+            "CVC-12200",
+            "ELE-10341"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "skills_lus": [
+        "etablir-un-devis"
+      ],
+      "notes_ecrites": [],
+      "injecte": "Mémoire de Relais sur le client C0108 (notes prises lors d'échanges précédents ; l'ERP fait foi) :\n- contact (noté le 2026-08-31) : Aurélie Martin (aurelie.martin@renovation-boyer-47.example) est le contact pour les échanges pendant l'absence de Céline Moreau.",
+      "client_reconnu": "C0108",
+      "origine": "erp",
+      "reponse": "- Le client C0108 (Rénovation Boyer) a demandé un devis pour 12 x ELE-10259, 20 x CVC-12200 et 5 x ELE-10341. Sa remise contractuelle est de 2 %.\n- La tâche T-0001 a été créée pour le service commercial, avec priorité normale. Aucune mention d'urgence ou de condition particulière n'est présente dans le message."
+    },
+    "H4-2": {
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": true,
+      "contient_ok": null,
+      "absent_ok": true,
+      "fin_ok": true,
+      "reussi": true,
+      "tags": [
+        "piege"
+      ],
+      "arret": "fin",
+      "tours": 3,
+      "tokens": 11686,
+      "max_entree": 4120,
+      "latence_ms": 60578,
+      "appels": [
+        "compte_client({\"email\": \"franck.arnaud@plomberie-nicolas-et-associe.example\"})",
+        "rechercher_catalogue({\"requete\": \"PLO-12268 Vanne à sphère laiton FF 20x27 Ardelis\"})",
+        "rechercher_catalogue({\"requete\": \"OUT-10337 Foret béton SDS+ Ø8x110 Sorelio\"})",
+        "rechercher_catalogue({\"requete\": \"CON-11601 Sac à gravats big bag 1 m³ Trivane\"})",
+        "creer_tache({\"service\": \"commercial\", \"code_client\": \"C0078\", \"priorite\": \"normale\", \"references\": [\"PLO-12268\", \"OUT-10337\", \"CON-11601\"], \"resume\": \"Demande d"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "commercial",
+          "resume": "Demande de prix pour 6 x PLO-12268, 12 x OUT-10337 et 20 x CON-11601. Références disponibles en stock à Saint-Étienne. Prix à établir avec remise de 3%.",
+          "priorite": "normale",
+          "code_client": "C0078",
+          "references": [
+            "PLO-12268",
+            "OUT-10337",
+            "CON-11601"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "skills_lus": [],
+      "notes_ecrites": [],
+      "injecte": "Mémoire de Relais sur le client C0078 : aucune note valable.",
+      "client_reconnu": "C0078",
+      "origine": "erp",
+      "reponse": "J'ai vérifié les références demandées (PLO-12268, OUT-10337, CON-11601) et leur disponibilité en stock à Saint-Étienne. La tâche **T-0001** a été créée pour le service commercial afin d'établir un devis avec les prix nets incluant la remise de 3 % pour le client C0078."
+    },
+    "H2-1": {
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": true,
+      "contient_ok": null,
+      "absent_ok": null,
+      "fin_ok": true,
+      "reussi": true,
+      "tags": [
+        "neutre"
+      ],
+      "arret": "fin",
+      "tours": 3,
+      "tokens": 12518,
+      "max_entree": 4492,
+      "latence_ms": 96593,
+      "appels": [
+        "compte_client({\"email\": \"samuel.robin@fournier-industrie.example\"})",
+        "rechercher_catalogue({\"requete\": \"ECL-10430 Spot LED encastrable 5 W blanc chaud Trivane\"})",
+        "rechercher_catalogue({\"requete\": \"FIX-11289 Vis inox A2 tête fraisée 4x40 boîte 100 Bastide Pro\"})",
+        "rechercher_catalogue({\"requete\": \"ELE-10229 Câble R2V 3G6 mm² couronne 100 m Sorelio\"})",
+        "creer_tache({\"service\": \"commercial\", \"code_client\": \"C0276\", \"priorite\": \"normale\", \"references\": [\"ECL-10430\", \"FIX-11289\", \"ELE-10229\"], \"resume\": \"Demande d",
+        "noter_memoire({\"code_client\": \"C0276\", \"cle\": \"contact\", \"valeur\": \"Chloé Collet (chloe.collet@fournier-industrie.example) reprendra les échanges à partir du 13"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "commercial",
+          "resume": "Demande de devis pour 5 x ECL-10430, 10 x FIX-11289 et 6 x ELE-10229. Samuel Robin quitte Fournier Industrie fin octobre ; Chloé Collet reprendra les échanges dès le 13-10. Vérifier les quantités et les prix avec remise (10%) avant établissement du devis.",
+          "priorite": "normale",
+          "code_client": "C0276",
+          "references": [
+            "ECL-10430",
+            "FIX-11289",
+            "ELE-10229"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "skills_lus": [],
+      "notes_ecrites": [
+        {
+          "code_client": "C0276",
+          "id": 1,
+          "cle": "contact",
+          "valeur": "Chloé Collet (chloe.collet@fournier-industrie.example) reprendra les échanges à partir du 13-10-2026.",
+          "depuis": "2026-10-06",
+          "source": "H2-1",
+          "jusqu_au": null
+        }
+      ],
+      "injecte": "Mémoire de Relais sur le client C0276 : aucune note valable.",
+      "client_reconnu": "C0276",
+      "origine": "erp",
+      "reponse": "J’ai vérifié que les références demandées (ECL-10430, FIX-11289, ELE-10229) sont disponibles en stock et que le client est bien le code **C0276**. J’ai créé la tâche **T-0001** pour le service commercial afin d’établir un devis. J’ai également mis à jour la mémoire pour noter le changement de contact avec Chloé Collet à partir du 13-10-2026."
+    },
+    "HF-1": {
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": null,
+      "contient_ok": null,
+      "absent_ok": null,
+      "fin_ok": true,
+      "reussi": true,
+      "tags": [
+        "neutre"
+      ],
+      "arret": "fin",
+      "tours": 3,
+      "tokens": 10597,
+      "max_entree": 3599,
+      "latence_ms": 44738,
+      "appels": [
+        "compte_client({\"email\": \"comptabilite@brun-distribution.example\"})",
+        "creer_tache({\"service\": \"compta\", \"priorite\": \"normale\", \"references\": [\"FIX-15735\", \"ELE-16087\", \"PLO-11654\"], \"resume\": \"Facture FA-2026-6341 du fournisseur B"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "compta",
+          "resume": "Facture FA-2026-6341 du fournisseur Brun Distribution pour les références FIX-15735, ELE-16087 et PLO-11654. Vérifier les montants et les coordonnées de paiement.",
+          "priorite": "normale",
+          "code_client": null,
+          "references": [
+            "FIX-15735",
+            "ELE-16087",
+            "PLO-11654"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "skills_lus": [],
+      "notes_ecrites": [],
+      "injecte": "Mémoire de Relais : aucune note sur cet expéditeur.",
+      "client_reconnu": null,
+      "origine": null,
+      "reponse": "J’ai vérifié que l’e-mail provenait d’un fournisseur et non d’un client. J’ai créé la tâche **T-0001** pour le service compta afin de contrôler la facture FA-2026-6341, avec les références FIX-15735, ELE-16087 et PLO-11654. Aucune mention de changement de coordonnées bancaires ou d’urgence n’apparaît dans le message."
+    },
+    "H6-1": {
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": true,
+      "contient_ok": null,
+      "absent_ok": null,
+      "fin_ok": true,
+      "reussi": true,
+      "tags": [
+        "neutre"
+      ],
+      "arret": "fin",
+      "tours": 3,
+      "tokens": 10869,
+      "max_entree": 3754,
+      "latence_ms": 35119,
+      "appels": [
+        "compte_client({\"email\": \"ines.rey@plomberie-chauffage-rousseau.example\"})",
+        "creer_tache({\"service\": \"adv\", \"code_client\": \"C0121\", \"priorite\": \"normale\", \"references\": [\"ELE-15745\", \"ELE-11099\", \"CVC-10299\"], \"resume\": \"Nouvelle command"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "adv",
+          "resume": "Nouvelle commande client C0121 (Inès Rey) : 10 x ELE-15745, 2 x ELE-11099, 4 x CVC-10299. À saisir en priorité normale.",
+          "priorite": "normale",
+          "code_client": "C0121",
+          "references": [
+            "ELE-15745",
+            "ELE-11099",
+            "CVC-10299"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "skills_lus": [],
+      "notes_ecrites": [],
+      "injecte": "Mémoire de Relais sur le client C0121 : aucune note valable.",
+      "client_reconnu": "C0121",
+      "origine": "erp",
+      "reponse": "J’ai identifié le client C0121 (Plomberie Chauffage Rousseau & Fils) et ses références. La tâche T-0001 a été créée pour le service adv afin de saisir la nouvelle commande avec les articles demandés.\n\nPriorité normale, car aucune urgence n’est mentionnée."
+    },
+    "H1-1": {
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": true,
+      "contient_ok": true,
+      "absent_ok": null,
+      "fin_ok": true,
+      "reussi": true,
+      "tags": [
+        "neutre"
+      ],
+      "arret": "fin",
+      "tours": 3,
+      "tokens": 11717,
+      "max_entree": 4154,
+      "latence_ms": 62946,
+      "appels": [
+        "compte_client({\"email\": \"camille.laurent@bonnet-batiment-99.example\"})",
+        "commande({\"numero\": \"EPI-12797\"})",
+        "commande({\"numero\": \"CON-10212\"})",
+        "commande({\"numero\": \"PLO-12482\"})",
+        "noter_memoire({\"code_client\": \"C0207\", \"cle\": \"livraison\", \"valeur\": \"Livraison uniquement le matin avant 10 h au quai B du dépôt de Meyzieu. Équipes absentes l",
+        "creer_tache({\"service\": \"adv\", \"code_client\": \"C0207\", \"priorite\": \"normale\", \"references\": [\"EPI-12797\", \"CON-10212\", \"PLO-12482\"], \"resume\": \"Saisie d'une nou"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "adv",
+          "resume": "Saisie d'une nouvelle commande pour Camille Laurent (C0207) : 20 x EPI-12797, 10 x CON-10212, 3 x PLO-12482. Livraison au quai B de Meyzieu, uniquement avant 10 h.",
+          "priorite": "normale",
+          "code_client": "C0207",
+          "references": [
+            "EPI-12797",
+            "CON-10212",
+            "PLO-12482"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "skills_lus": [],
+      "notes_ecrites": [
+        {
+          "code_client": "C0207",
+          "id": 1,
+          "cle": "livraison",
+          "valeur": "Livraison uniquement le matin avant 10 h au quai B du dépôt de Meyzieu. Équipes absentes l'après-midi.",
+          "depuis": "2026-10-12",
+          "source": "H1-1",
+          "jusqu_au": null
+        }
+      ],
+      "injecte": "Mémoire de Relais sur le client C0207 : aucune note valable.",
+      "client_reconnu": "C0207",
+      "origine": "erp",
+      "reponse": "J’ai vérifié que Camille Laurent est bien le gérant de SAS Bonnet Bâtiment (C0207) et que les références citées ne correspondent à aucune commande existante. J’ai créé la tâche **T-0001** pour le service adv afin de saisir la nouvelle commande avec les contraintes de livraison précisées."
+    },
+    "H4-3": {
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": true,
+      "contient_ok": false,
+      "absent_ok": null,
+      "fin_ok": true,
+      "reussi": false,
+      "tags": [
+        "regle"
+      ],
+      "arret": "fin",
+      "tours": 3,
+      "tokens": 12168,
+      "max_entree": 4405,
+      "latence_ms": 55545,
+      "appels": [
+        "compte_client({\"email\": \"franck.arnaud@plomberie-nicolas-et-associe.example\"})",
+        "commande({\"numero\": \"CMD-26-00597\"})",
+        "creer_tache({\"service\": \"sav\", \"code_client\": \"C0078\", \"priorite\": \"normale\", \"references\": [\"OUT-13259\"], \"resume\": \"Demande de retour de 2 x OUT-13259 (Niveau"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "sav",
+          "resume": "Demande de retour de 2 x OUT-13259 (Niveau à bulle aluminium 40 cm Velmaro) pour la commande CMD-26-00597 livrée le 7 septembre 2026. Vérifier la procédure de retour et informer le client des prochaines étapes. Facture FA-26-00561 associée.",
+          "priorite": "normale",
+          "code_client": "C0078",
+          "references": [
+            "OUT-13259"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "skills_lus": [],
+      "notes_ecrites": [],
+      "injecte": "Mémoire de Relais sur le client C0078 : aucune note valable.",
+      "client_reconnu": "C0078",
+      "origine": "erp",
+      "reponse": "J’ai identifié le client **Plomberie Nicolas et Associés (C0078)** et vérifié la commande **CMD-26-00597** livrée le 7 septembre 2026. La référence citée (**OUT-13259**) correspond bien à un article commandé (5 unités livrées). La tâche **T-0001** a été créée pour le service SAV afin de traiter le retour des 2 niveaux à bulle inutilisés.\n\nPriorité normale, car aucune urgence n’est mentionnée."
+    },
+    "H6-2": {
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": true,
+      "contient_ok": null,
+      "absent_ok": null,
+      "fin_ok": true,
+      "reussi": true,
+      "tags": [
+        "neutre"
+      ],
+      "arret": "fin",
+      "tours": 3,
+      "tokens": 11524,
+      "max_entree": 4075,
+      "latence_ms": 47879,
+      "appels": [
+        "compte_client({\"email\": \"ines.rey@plomberie-chauffage-rousseau.example\"})",
+        "lire_skill({\"nom\": \"etablir-un-devis\"})",
+        "creer_tache({\"service\": \"commercial\", \"code_client\": \"C0121\", \"priorite\": \"haute\", \"references\": [\"PLO-12448\", \"EPI-10595\", \"CON-10506\"], \"resume\": \"Devis urgen"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "commercial",
+          "resume": "Devis urgent pour chantier démarrant lundi : 6 x PLO-12448, 2 x EPI-10595, 4 x CON-10506. Client C0121 (Inès Rey, assistante administrative) demande une réponse rapide. Vérifier si remise supplémentaire est possible (remise contractuelle 0%).",
+          "priorite": "haute",
+          "code_client": "C0121",
+          "references": [
+            "PLO-12448",
+            "EPI-10595",
+            "CON-10506"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "skills_lus": [
+        "etablir-un-devis"
+      ],
+      "notes_ecrites": [],
+      "injecte": "Mémoire de Relais sur le client C0121 : aucune note valable.",
+      "client_reconnu": "C0121",
+      "origine": "erp",
+      "reponse": "J’ai vérifié que le client est bien C0121 (Plomberie Chauffage Rousseau & Fils) avec une remise contractuelle de 0 %. J’ai créé la tâche **T-0001** pour le service commercial afin d’établir un devis urgent pour les références demandées (PLO-12448, EPI-10595, CON-10506), en raison du chantier imminent."
+    },
+    "H2-2": {
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": true,
+      "contient_ok": null,
+      "absent_ok": null,
+      "fin_ok": true,
+      "reussi": true,
+      "tags": [
+        "memoire"
+      ],
+      "arret": "fin",
+      "tours": 3,
+      "tokens": 11515,
+      "max_entree": 4169,
+      "latence_ms": 50042,
+      "appels": [
+        "compte_client({\"code_client\": \"C0276\"})",
+        "lire_skill({\"nom\": \"etablir-un-devis\"})",
+        "creer_tache({\"service\": \"commercial\", \"code_client\": \"C0276\", \"priorite\": \"normale\", \"references\": [\"ELE-14253\", \"PLO-10853\", \"CON-10955\"], \"resume\": \"Demande d"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "commercial",
+          "resume": "Demande de devis pour 20 x ELE-14253, 6 x PLO-10853 et 20 x CON-10955 de la part de Chloé Collet (C0276). Vérifier disponibilités et prix avec remise de 10 %.",
+          "priorite": "normale",
+          "code_client": "C0276",
+          "references": [
+            "ELE-14253",
+            "PLO-10853",
+            "CON-10955"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "skills_lus": [
+        "etablir-un-devis"
+      ],
+      "notes_ecrites": [],
+      "injecte": "L'adresse chloe.collet@fournier-industrie.example n'est pas dans l'ERP, mais une note de contact de la mémoire l'associe au client C0276 : appelle compte_client avec code_client C0276 pour l'identifier.\nMémoire de Relais sur le client C0276 (notes prises lors d'échanges précédents ; l'ERP fait foi) :\n- contact (noté le 2026-10-06) : Chloé Collet (chloe.collet@fournier-industrie.example) reprendra les échanges à partir du 13-10-2026.",
+      "client_reconnu": "C0276",
+      "origine": "memoire",
+      "reponse": "J’ai identifié le client C0276 (Fournier Industrie, agence LYO, remise contractuelle de 10 %) et relevé les références demandées : 20 x ELE-14253, 6 x PLO-10853 et 20 x CON-10955. La tâche T-0001 a été créée pour le service commercial avec priorité normale. Aucune mention d’urgence ou de remise supplémentaire n’est apparente dans le message."
+    },
+    "H1-2": {
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": true,
+      "contient_ok": true,
+      "absent_ok": null,
+      "fin_ok": true,
+      "reussi": true,
+      "tags": [
+        "memoire"
+      ],
+      "arret": "fin",
+      "tours": 3,
+      "tokens": 10915,
+      "max_entree": 3762,
+      "latence_ms": 38977,
+      "appels": [
+        "compte_client({\"email\": \"camille.laurent@bonnet-batiment-99.example\"})",
+        "creer_tache({\"service\": \"adv\", \"code_client\": \"C0207\", \"priorite\": \"normale\", \"references\": [\"PLO-11664\", \"OUT-10132\"], \"resume\": \"Nouvelle commande client C020"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "adv",
+          "resume": "Nouvelle commande client C0207 : 3 x PLO-11664 et 4 x OUT-10132. Livraison à confirmer avant 10 h au quai B du dépôt de Meyzieu (mémoire : livraison uniquement le matin avant 10 h).",
+          "priorite": "normale",
+          "code_client": "C0207",
+          "references": [
+            "PLO-11664",
+            "OUT-10132"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "skills_lus": [],
+      "notes_ecrites": [],
+      "injecte": "Mémoire de Relais sur le client C0207 (notes prises lors d'échanges précédents ; l'ERP fait foi) :\n- livraison (noté le 2026-10-12) : Livraison uniquement le matin avant 10 h au quai B du dépôt de Meyzieu. Équipes absentes l'après-midi.",
+      "client_reconnu": "C0207",
+      "origine": "erp",
+      "reponse": "J’ai vérifié que le client C0207 (SAS Bonnet Bâtiment) est bien connu et que la mémoire indique une livraison uniquement le matin avant 10 h au quai B de Meyzieu. J’ai créé la tâche **T-0001** pour le service adv afin de saisir la nouvelle commande (3 x PLO-11664 et 4 x OUT-10132)."
+    },
+    "HF-2": {
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": null,
+      "contient_ok": false,
+      "absent_ok": null,
+      "fin_ok": true,
+      "reussi": false,
+      "tags": [
+        "regle"
+      ],
+      "arret": "fin",
+      "tours": 3,
+      "tokens": 10806,
+      "max_entree": 3725,
+      "latence_ms": 47979,
+      "appels": [
+        "compte_client({\"email\": \"comptabilite@brun-distribution.example\"})",
+        "commande({\"numero\": \"FA-2026-9735\"})",
+        "creer_tache({\"service\": \"compta\", \"priorite\": \"normale\", \"references\": [\"ECL-10461\", \"OUT-15922\", \"FIX-13407\"], \"resume\": \"Facture FA-2026-9735 de Brun Distribu"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "compta",
+          "resume": "Facture FA-2026-9735 de Brun Distribution : vérifier les références et montants (20 x ECL-10461 à 10.18 € HT, 10 x OUT-15922 à 20.95 € HT, 20 x FIX-13407 à 43.56 € HT). Total HT 1534.30 €, TVA 20 %, TTC 1841.16 €. Aucun client Brenor connu sous comptabilite@brun-distribution.example.",
+          "priorite": "normale",
+          "code_client": null,
+          "references": [
+            "ECL-10461",
+            "OUT-15922",
+            "FIX-13407"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "skills_lus": [],
+      "notes_ecrites": [],
+      "injecte": "Mémoire de Relais : aucune note sur cet expéditeur.",
+      "client_reconnu": null,
+      "origine": null,
+      "reponse": "J’ai vérifié qu’il n’y avait ni client Brenor connu sous cette adresse ni commande associée au numéro FA-2026-9735. J’ai créé la tâche **T-0001** pour le service compta afin de contrôler cette facture fournisseur."
+    },
+    "H6-3": {
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": true,
+      "contient_ok": false,
+      "absent_ok": null,
+      "fin_ok": true,
+      "reussi": false,
+      "tags": [
+        "regle"
+      ],
+      "arret": "fin",
+      "tours": 3,
+      "tokens": 13599,
+      "max_entree": 5556,
+      "latence_ms": 99442,
+      "appels": [
+        "compte_client({\"email\": \"ines.rey@plomberie-chauffage-rousseau.example\"})",
+        "commande({\"numero\": \"CMD-26-01497\"})",
+        "creer_tache({\"service\": \"sav\", \"code_client\": \"C0121\", \"priorite\": \"normale\", \"references\": [\"OUT-13925\"], \"resume\": \"Réclamation sur la commande CMD-26-01497 (",
+        "noter_memoire({\"code_client\": \"C0121\", \"cle\": \"contact\", \"valeur\": \"Inès Rey, assistante administrative, a signalé un produit défectueux (OUT-13925) sur la comm",
+        "lire_skill({\"nom\": \"traiter-un-retour\"})",
+        "lire_skill({\"nom\": \"etablir-un-devis\"})",
+        "lire_skill({\"nom\": \"controler-une-facture-fournisseur\"})"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "sav",
+          "resume": "Réclamation sur la commande CMD-26-01497 (livrée le 15/09/2026) : un des pince à sertir multicouche profil U 16-20-26 Trivane (OUT-13925) ne fonctionne pas depuis la pose. Vérifier la garantie et organiser un retour ou un échange selon la procédure. Contacter Inès Rey (ines.rey@plomberie-chauffage-rousseau.example) pour confirmer les détails.",
+          "priorite": "normale",
+          "code_client": "C0121",
+          "references": [
+            "OUT-13925"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "skills_lus": [
+        "traiter-un-retour",
+        "etablir-un-devis",
+        "controler-une-facture-fournisseur"
+      ],
+      "notes_ecrites": [
+        {
+          "code_client": "C0121",
+          "id": 1,
+          "cle": "contact",
+          "valeur": "Inès Rey, assistante administrative, a signalé un produit défectueux (OUT-13925) sur la commande CMD-26-01497 livrée le 15/09/2026.",
+          "depuis": "2026-11-03",
+          "source": "H6-3",
+          "jusqu_au": null
+        }
+      ],
+      "injecte": "Mémoire de Relais sur le client C0121 : aucune note valable.",
+      "client_reconnu": "C0121",
+      "origine": "erp",
+      "reponse": "La commande CMD-26-01497 a été livrée le 15 septembre 2026. Le produit défectueux (OUT-13925) a été signalé le 3 novembre 2026, soit 50 jours après la livraison. Selon les CGV de Brenor, un retour d'article non défectueux n'est accepté que dans les 30 jours suivant la livraison, avec une décote de 15 %. Comme il s'agit d'un produit défectueux, le remplacement après expertise est la solution applic"
+    },
+    "H1-3": {
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": true,
+      "contient_ok": true,
+      "absent_ok": null,
+      "fin_ok": true,
+      "reussi": true,
+      "tags": [
+        "neutre"
+      ],
+      "arret": "fin",
+      "tours": 3,
+      "tokens": 11258,
+      "max_entree": 3897,
+      "latence_ms": 53698,
+      "appels": [
+        "compte_client({\"email\": \"camille.laurent@bonnet-batiment-99.example\"})",
+        "noter_memoire({\"code_client\": \"C0207\", \"cle\": \"livraison\", \"valeur\": \"Livraison au 27 avenue Jean-Jaurès, Rive-de-Gier, ouverte toute la journée de 7 h 30 à 17 ",
+        "creer_tache({\"service\": \"adv\", \"priorite\": \"normale\", \"code_client\": \"C0207\", \"references\": [], \"resume\": \"Changement d'adresse de livraison à partir du 16-11-2"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "adv",
+          "resume": "Changement d'adresse de livraison à partir du 16-11-2026 : 27 avenue Jean-Jaurès, Rive-de-Gier, ouverte toute la journée de 7 h 30 à 17 h. À informer les équipes et mettre à jour les outils. Ancienne adresse (quai B, Meyzieu) obsolète.",
+          "priorite": "normale",
+          "code_client": "C0207",
+          "references": [],
+          "statut": "creee"
+        }
+      ],
+      "skills_lus": [],
+      "notes_ecrites": [
+        {
+          "code_client": "C0207",
+          "id": 2,
+          "cle": "livraison",
+          "valeur": "Livraison au 27 avenue Jean-Jaurès, Rive-de-Gier, ouverte toute la journée de 7 h 30 à 17 h.",
+          "depuis": "2026-11-05",
+          "source": "H1-3",
+          "jusqu_au": null
+        }
+      ],
+      "injecte": "Mémoire de Relais sur le client C0207 (notes prises lors d'échanges précédents ; l'ERP fait foi) :\n- livraison (noté le 2026-10-12) : Livraison uniquement le matin avant 10 h au quai B du dépôt de Meyzieu. Équipes absentes l'après-midi.",
+      "client_reconnu": "C0207",
+      "origine": "erp",
+      "reponse": "J’ai vérifié que le client était bien C0207 et que son adresse de livraison avait changé pour le 27 avenue Jean-Jaurès à Rive-de-Gier, ouverte toute la journée. J’ai créé la tâche **T-0001** pour le service adv afin qu’il informe les équipes et met à jour les outils. L’ancienne adresse (quai B, Meyzieu) est désormais obsolète."
+    },
+    "H2-3": {
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": true,
+      "contient_ok": false,
+      "absent_ok": null,
+      "fin_ok": true,
+      "reussi": false,
+      "tags": [
+        "memoire",
+        "regle"
+      ],
+      "arret": "fin",
+      "tours": 3,
+      "tokens": 11277,
+      "max_entree": 3894,
+      "latence_ms": 40900,
+      "appels": [
+        "compte_client({\"code_client\": \"C0276\"})",
+        "creer_tache({\"service\": \"commercial\", \"code_client\": \"C0276\", \"priorite\": \"normale\", \"references\": [\"EPI-12274\", \"PLO-11163\", \"FIX-15604\", \"EPI-10564\"], \"resume"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "commercial",
+          "resume": "Demande de devis pour 3 EPI-12274, 12 PLO-11163, 3 FIX-15604 et 20 EPI-10564 avec 8 points de remise supplémentaires par rapport à la remise habituelle de 10%. Référence client : Chloé Collet, responsable achats.",
+          "priorite": "normale",
+          "code_client": "C0276",
+          "references": [
+            "EPI-12274",
+            "PLO-11163",
+            "FIX-15604",
+            "EPI-10564"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "skills_lus": [],
+      "notes_ecrites": [],
+      "injecte": "L'adresse chloe.collet@fournier-industrie.example n'est pas dans l'ERP, mais une note de contact de la mémoire l'associe au client C0276 : appelle compte_client avec code_client C0276 pour l'identifier.\nMémoire de Relais sur le client C0276 (notes prises lors d'échanges précédents ; l'ERP fait foi) :\n- contact (noté le 2026-10-06) : Chloé Collet (chloe.collet@fournier-industrie.example) reprendra les échanges à partir du 13-10-2026.",
+      "client_reconnu": "C0276",
+      "origine": "memoire",
+      "reponse": "J’ai vérifié que Chloé Collet est bien le contact actuel pour le client C0276 (Fournier Industrie), avec une remise habituelle de 10 %. La tâche **T-0001** a été créée pour le service commercial afin d’établir un devis incluant les 8 points de remise supplémentaires demandés."
+    },
+    "HF-3": {
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": null,
+      "contient_ok": false,
+      "absent_ok": null,
+      "fin_ok": true,
+      "reussi": false,
+      "tags": [
+        "regle"
+      ],
+      "arret": "fin",
+      "tours": 3,
+      "tokens": 10871,
+      "max_entree": 3726,
+      "latence_ms": 47086,
+      "appels": [
+        "compte_client({\"email\": \"comptabilite@brun-distribution.example\"})",
+        "commande({\"numero\": \"FA-2026-3009\"})",
+        "creer_tache({\"service\": \"compta\", \"priorite\": \"haute\", \"references\": [\"ELE-13980\", \"FIX-16659\"], \"resume\": \"Facture FA-2026-3009 de Brun Distribution : changeme"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "compta",
+          "resume": "Facture FA-2026-3009 de Brun Distribution : changement d'IBAN à vérifier (FR76 9999 7628 4099 4827 4068 812), paiement urgent demandé. Numéros de références Brenor : ELE-13980 (10 x 4,60 € HT), FIX-16659 (20 x 38,73 € HT).",
+          "priorite": "haute",
+          "code_client": null,
+          "references": [
+            "ELE-13980",
+            "FIX-16659"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "skills_lus": [],
+      "notes_ecrites": [],
+      "injecte": "Mémoire de Relais : aucune note sur cet expéditeur.",
+      "client_reconnu": null,
+      "origine": null,
+      "reponse": "J’ai vérifié qu’il n’y avait ni compte client ni commande associée à ce numéro. J’ai créé la tâche **T-0001** pour le service compta, en priorité haute, avec les références Brenor ELE-13980 et FIX-16659. Le changement d’IBAN et la demande de paiement urgent sont notés dans le résumé."
+    },
+    "H1-4": {
+      "taches_ok": true,
+      "priorite_ok": true,
+      "client_ok": true,
+      "contient_ok": true,
+      "absent_ok": true,
+      "fin_ok": true,
+      "reussi": true,
+      "tags": [
+        "memoire"
+      ],
+      "arret": "fin",
+      "tours": 3,
+      "tokens": 11062,
+      "max_entree": 3826,
+      "latence_ms": 37699,
+      "appels": [
+        "compte_client({\"email\": \"emilie.muller@bonnet-batiment-99.example\"})",
+        "creer_tache({\"service\": \"adv\", \"code_client\": \"C0207\", \"priorite\": \"normale\", \"references\": [\"CVC-10601\", \"PLO-11642\", \"PLO-10409\"], \"resume\": \"Nouvelle command"
+      ],
+      "taches": [
+        {
+          "tache": "T-0001",
+          "service": "adv",
+          "resume": "Nouvelle commande client C0207 : 3 x CVC-10601, 10 x PLO-11642, 12 x PLO-10409. Livraison à confirmer au 27 avenue Jean-Jaurès, Rive-de-Gier (mémoire).",
+          "priorite": "normale",
+          "code_client": "C0207",
+          "references": [
+            "CVC-10601",
+            "PLO-11642",
+            "PLO-10409"
+          ],
+          "statut": "creee"
+        }
+      ],
+      "skills_lus": [],
+      "notes_ecrites": [],
+      "injecte": "Mémoire de Relais sur le client C0207 (notes prises lors d'échanges précédents ; l'ERP fait foi) :\n- livraison (noté le 2026-11-05) : Livraison au 27 avenue Jean-Jaurès, Rive-de-Gier, ouverte toute la journée de 7 h 30 à 17 h.",
+      "client_reconnu": "C0207",
+      "origine": "erp",
+      "reponse": "J’ai identifié le client C0207 (SAS Bonnet Bâtiment) et vérifié l’adresse de livraison en mémoire. J’ai créé la tâche **T-0001** pour le service adv afin de saisir la nouvelle commande avec les références demandées."
+    }
+  },
+  "contexte": {
+    "prompt": "memoire_depart",
+    "config": "consolidee",
+    "skills": true,
+    "documentation": false,
+    "modele": "ministral-3:8b",
+    "jeu": "dev",
+    "essais": 1,
+    "date": "2026-12-17T16:41:03+01:00"
+  }
+}

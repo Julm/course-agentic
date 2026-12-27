@@ -1,0 +1,13 @@
+{
+ "entrees": [
+  {
+   "id": 1,
+   "cle": "contact",
+   "valeur": "Lucie Morin (lucie.morin@usinage-mercier-et-cie.example), acheteuse, à partir du 27 octobre 2026",
+   "depuis": "2026-10-13",
+   "source": "T2-1",
+   "jusqu_au": null
+  }
+ ],
+ "archives": []
+}

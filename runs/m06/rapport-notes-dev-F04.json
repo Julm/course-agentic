@@ -1,0 +1,89 @@
+{
+  "metriques": {
+    "exactitude": 0.4,
+    "dossiers_parfaits": 0.0,
+    "dans_budget": 1.0,
+    "appels_par_fil": 9.0,
+    "tokens_par_fil": 25544.0,
+    "max_entree_appel": 2520,
+    "latence_par_fil_s": 871.097,
+    "echecs": 0.0,
+    "appels_tronques": 0
+  },
+  "par_question": {
+    "q1": 1.0,
+    "q2": 0.0,
+    "q3": 1.0,
+    "q4": 1.0,
+    "q5": 0.0,
+    "q6": 0.0,
+    "q7": 0.0,
+    "q8": 0.0,
+    "q9": 1.0,
+    "q10": 0.0
+  },
+  "par_longueur": {
+    "60": 0.4
+  },
+  "fils": {
+    "F04": [
+      {
+        "tronques": 0,
+        "correct": {
+          "q1": true,
+          "q2": false,
+          "q3": true,
+          "q4": true,
+          "q5": false,
+          "q6": false,
+          "q7": false,
+          "q8": false,
+          "q9": true,
+          "q10": false
+        },
+        "reponses": {
+          "q1": "ACH-98638",
+          "q2": null,
+          "q3": 46,
+          "q4": "Jeudi 10 décembre 2026",
+          "q5": null,
+          "q6": null,
+          "q7": null,
+          "q8": null,
+          "q9": "TA6232419933FR",
+          "q10": null
+        },
+        "appels": 9,
+        "tokens_entree": 19889,
+        "tokens_sortie": 5655,
+        "entrees": [
+          2225,
+          2469,
+          2450,
+          2520,
+          2206,
+          2496,
+          2359,
+          1394,
+          1770
+        ],
+        "latence_ms": 871097,
+        "erreur": null,
+        "detail": "Voici le **résumé mis à jour du dossier Commande ACH-98638 (CMD-26-01427)** avec les nouvelles informations intégrées (à la date du **6 décembre 2026**), incluant la réponse de Marie Meunier du **30/11** :\n\n---\n\n### **Résumé mis à jour du dossier**\n**Commande initiale** :\n- Référence : **ACH-98638** (votre référence : **CMD-26-01427**)\n- Date de livraison initiale : **2 novembre 2026** (reportée en raison des problèmes de livraison).\n\n---\n\n### **Articles commandés et statut**\n- **10 x ELE-14110** (Prise 2P+T 16A blanc Nordel) – **Livrés** (sans problème).\n- **2 x ELE-15507** (Tableau électrique 1 rangée 13 modules Quenor) – **Livrés** (sans problème).\n- **100 x OUT-10942** (Foret béton SDS+ Ø12x210 mm Sorelio) :\n  - **Statut global** :\n    - **Livrés** : 54 unités (42 + 12).\n    - **Manquants** : **46 unités** (objectif : 100).\n  - **Livraisons complémentaires** :\n    - **1ère livraison complémentaire** (12/11) : **12 unités** (au lieu des 58 attendues).\n    - **2ème livraison complémentaire** :\n      - **Numéro de suivi** : **TA6232419933FR** (remplace TA9332629351FR, annulé ou non confirmé précédemment).\n      - **Livraison estimée** : **Jeudi 10 décembre 2026** (confirmé par TransAlpes Logistique le **27/11**).\n      - **Statut actuel (6/12)** : En cours de livraison (dernière mise à jour : **27/11**).\n      - **46 unités manquantes** toujours en attente (livraison en cours).\n  - **Urgence** :\n    - **Nouvelle date de pose** : **Vendredi 4 décembre** (chantier de la résidence **Les Cèdres**).\n    - **46 forets manquants** nécessaires pour la mise en service.\n    - **Relances récentes** :\n      - **26/11** : Sophie Garnier (Brenor) interroge sur le stock à Lyon.\n      - **27/11** : Confirmation de livraison par TransAlpes (TA6232419933FR).\n      - **27/11** : Marie Meunier relance pour confirmer la livraison avant le **4/12**.\n      - **30/11** : **Réponse de Marie Meunier** :\n        > *\"Bien noté.\"* ("
+      }
+    ]
+  },
+  "contexte": {
+    "prompt": "notes",
+    "strategie": "notes",
+    "empreinte": "b825d97b99bb",
+    "notes": "notes_depart",
+    "bloc": 8,
+    "budget": 5000,
+    "fournisseur": "open_weights",
+    "modele": "ministral-3:8b",
+    "jeu": "dev",
+    "essais": 1,
+    "date": "2026-12-06T23:50:40"
+  }
+}

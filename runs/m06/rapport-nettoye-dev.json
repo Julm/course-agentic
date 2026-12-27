@@ -1,0 +1,198 @@
+{
+  "metriques": {
+    "exactitude": 0.725,
+    "dossiers_parfaits": 0.0,
+    "dans_budget": 0.5,
+    "appels_par_fil": 1.0,
+    "tokens_par_fil": 5303.25,
+    "max_entree_appel": 7503,
+    "latence_par_fil_s": 84.274,
+    "echecs": 0.0,
+    "appels_tronques": 1
+  },
+  "par_question": {
+    "q1": 1.0,
+    "q2": 0.75,
+    "q3": 0.25,
+    "q4": 1.0,
+    "q5": 0.75,
+    "q6": 0.75,
+    "q7": 0.75,
+    "q8": 0.75,
+    "q9": 0.5,
+    "q10": 0.75
+  },
+  "par_longueur": {
+    "15": 0.9,
+    "30": 0.9,
+    "45": 0.8,
+    "60": 0.3
+  },
+  "fils": {
+    "F01": [
+      {
+        "tronques": 0,
+        "correct": {
+          "q1": true,
+          "q2": true,
+          "q3": false,
+          "q4": true,
+          "q5": true,
+          "q6": true,
+          "q7": true,
+          "q8": true,
+          "q9": true,
+          "q10": true
+        },
+        "reponses": {
+          "q1": "BC-79519",
+          "q2": 40,
+          "q3": 0,
+          "q4": "jeudi 19 novembre",
+          "q5": "RET-26-8109",
+          "q6": 7,
+          "q7": 213.96,
+          "q8": "Nadia Ferrand",
+          "q9": "TA9024853079FR",
+          "q10": "Émilie André"
+        },
+        "appels": 1,
+        "tokens_entree": 3709,
+        "tokens_sortie": 130,
+        "entrees": [
+          3709
+        ],
+        "latence_ms": 65693,
+        "erreur": null,
+        "detail": ""
+      }
+    ],
+    "F02": [
+      {
+        "tronques": 0,
+        "correct": {
+          "q1": true,
+          "q2": true,
+          "q3": false,
+          "q4": true,
+          "q5": true,
+          "q6": true,
+          "q7": true,
+          "q8": true,
+          "q9": true,
+          "q10": true
+        },
+        "reponses": {
+          "q1": "BC-57803",
+          "q2": 20,
+          "q3": 0,
+          "q4": "lundi 23 novembre",
+          "q5": "RET-26-1369",
+          "q6": 8,
+          "q7": 73.56,
+          "q8": "Nadia Ferrand",
+          "q9": "TA9773849985FR",
+          "q10": "Karim Guérin"
+        },
+        "appels": 1,
+        "tokens_entree": 5377,
+        "tokens_sortie": 130,
+        "entrees": [
+          5377
+        ],
+        "latence_ms": 78755,
+        "erreur": null,
+        "detail": ""
+      }
+    ],
+    "F03": [
+      {
+        "tronques": 0,
+        "correct": {
+          "q1": true,
+          "q2": true,
+          "q3": false,
+          "q4": true,
+          "q5": true,
+          "q6": true,
+          "q7": true,
+          "q8": true,
+          "q9": false,
+          "q10": true
+        },
+        "reponses": {
+          "q1": "BC-13383",
+          "q2": 12,
+          "q3": 0,
+          "q4": "mardi 8 décembre",
+          "q5": "RET-26-7480",
+          "q6": 6,
+          "q7": 464.62,
+          "q8": "Nadia Ferrand",
+          "q9": "TA4154538482FR",
+          "q10": "Nadia Girard"
+        },
+        "appels": 1,
+        "tokens_entree": 7503,
+        "tokens_sortie": 128,
+        "entrees": [
+          7503
+        ],
+        "latence_ms": 115719,
+        "erreur": null,
+        "detail": ""
+      }
+    ],
+    "F04": [
+      {
+        "tronques": 1,
+        "correct": {
+          "q1": true,
+          "q2": false,
+          "q3": true,
+          "q4": true,
+          "q5": false,
+          "q6": false,
+          "q7": false,
+          "q8": false,
+          "q9": false,
+          "q10": false
+        },
+        "reponses": {
+          "q1": "ACH-98638",
+          "q2": 46,
+          "q3": 46,
+          "q4": "jeudi 10 décembre",
+          "q5": "Non attribué (pas de mention explicite dans les messages)",
+          "q6": "Non applicable (pas de mention d'avoir dans les échanges)",
+          "q7": "Non applicable",
+          "q8": "Non applicable",
+          "q9": "TA9332629351FR",
+          "q10": "Sophie Garnier"
+        },
+        "appels": 1,
+        "tokens_entree": 4099,
+        "tokens_sortie": 137,
+        "entrees": [
+          4099
+        ],
+        "latence_ms": 76929,
+        "erreur": null,
+        "detail": ""
+      }
+    ]
+  },
+  "contexte": {
+    "prompt": "nettoye",
+    "strategie": "nettoye",
+    "empreinte": "d5faddd59651",
+    "notes": null,
+    "bloc": 8,
+    "budget": 5000,
+    "fournisseur": "open_weights",
+    "modele": "ministral-3:8b",
+    "jeu": "dev",
+    "essais": 1,
+    "date": "2026-12-06T17:54:29"
+  }
+}

@@ -1,0 +1,15 @@
+{
+ "entrees": [],
+ "archives": [
+  {
+   "id": 1,
+   "cle": "absence",
+   "valeur": "Aurélie Martin (aurelie.martin@renovation-boyer-47.example) remplace Céline Moreau du 4 au 18 septembre inclus.",
+   "depuis": "2026-08-31",
+   "source": "H3-1",
+   "jusqu_au": "2026-09-18",
+   "motif": "expirée",
+   "archive_le": "2026-10-02"
+  }
+ ]
+}

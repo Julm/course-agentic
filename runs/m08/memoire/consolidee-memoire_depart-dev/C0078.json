@@ -1,0 +1,13 @@
+{
+ "entrees": [
+  {
+   "id": 1,
+   "cle": "preference",
+   "valeur": "Demande systématique de 7 % de remise supplémentaire sur les commandes ponctuelles, même si la remise contractuelle est de 3 %.",
+   "depuis": "2026-09-14",
+   "source": "H4-1",
+   "jusqu_au": null
+  }
+ ],
+ "archives": []
+}
